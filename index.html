@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14306B">
+<title>Kettanga: Missed Sales Register</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;800&family=Noto+Sans+Tamil:wght@400;600;800&family=Noto+Sans+Devanagari:wght@400;600;800&family=Noto+Sans+Telugu:wght@400;600;800&family=Noto+Sans+Kannada:wght@400;600;800&family=Noto+Sans+Malayalam:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14306B;--saf:#FF9933;--green:#138808;--red:#C0392B;--bg:#F2F6FB;--card:#fff;--ink:#14213D;--mut:#5B6B85;--line:#DCE4F0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans','Noto Sans Tamil','Noto Sans Devanagari','Noto Sans Telugu','Noto Sans Kannada','Noto Sans Malayalam',system-ui,sans-serif;font-size:18px}
+body.onboard #sumCard,body.onboard #sendCard,body.onboard #nav,body.onboard #ex{display:none}
+body.onboard #app{padding-bottom:20px}
+.regstep{display:flex;gap:6px;margin-bottom:10px}.regstep i{flex:1;height:8px;border-radius:5px;background:#DCE4F0}.regstep i.on{background:var(--green)}
+.chips.six{max-width:520px}
+/* tour */
+#tour{position:fixed;inset:0;z-index:100;display:none}
+#spot{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(10,20,50,.78);border:4px solid var(--saf);transition:all .35s ease;pointer-events:none;animation:glow 1.4s infinite}
+@keyframes glow{0%,100%{border-color:var(--saf)}50%{border-color:#fff}}
+#tbub{position:fixed;left:50%;transform:translateX(-50%);width:min(92vw,480px);background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 14px 40px rgba(0,0,0,.45);z-index:101}
+#tbub .th{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;color:var(--navy)}
+#tbub .th em{font-style:normal;font-size:34px}
+#tbub p{margin:8px 0 12px;font-size:18px;line-height:1.45}
+#tbub .tb{display:flex;gap:8px}#tbub .tb button{flex:1;border-radius:12px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:800;padding:12px 6px;font-size:16px}
+#tbub .tb .nx{background:var(--navy);color:#fff}
+.dots{display:flex;gap:5px;margin-bottom:6px}.dots i{width:9px;height:9px;border-radius:50%;background:#DCE4F0}.dots i.on{background:var(--saf)}
+button{font:inherit;cursor:pointer}
+.flag{height:5px;background:linear-gradient(90deg,var(--saf) 33%,#fff 33% 66%,var(--green) 66%)}
+/* welcome */
+#welcome{position:fixed;inset:0;z-index:50;background:#fff;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:28px 20px 40px;text-align:center}
+#welcome h1{font-size:44px;margin:10px 0 0;color:var(--navy);font-weight:800}
+#welcome .ta{font-size:22px;color:var(--mut)}
+.steps{display:flex;gap:10px;margin:22px 0;max-width:560px;width:100%}
+.step{flex:1;background:var(--bg);border-radius:18px;padding:14px 6px;border:1px solid var(--line)}
+.step b{display:block;font-size:34px}
+.step span{font-size:14px;line-height:1.3;display:block;margin-top:4px}
+.bigbtn{background:var(--navy);color:#fff;border:0;border-radius:16px;padding:18px 34px;font-size:24px;font-weight:800;box-shadow:0 8px 22px rgba(20,48,107,.3)}
+.chips{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.chip{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:30px;padding:8px 18px;font-weight:600}
+.chip.on{background:var(--navy);color:#fff}
+.note{max-width:520px;color:var(--mut);font-size:15px;margin-top:18px}
+/* app */
+#app{max-width:640px;margin:0 auto;min-height:100vh;padding-bottom:96px}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:3px solid var(--navy)}
+.hrow{display:flex;align-items:center;gap:8px;padding:8px 12px}
+.logo{width:40px;height:40px}
+.hrow .t{flex:1;line-height:1.1}
+.hrow .t b{font-size:22px;color:var(--navy)} .hrow .t small{display:block;color:var(--mut);font-size:12px}
+.ib{border:1px solid var(--line);background:#fff;border-radius:12px;min-width:44px;height:44px;font-size:20px;padding:0 10px}
+main{padding:12px}
+.page[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.card.top{border-top:5px solid var(--saf)}
+.sum{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.sum .lbl{color:var(--mut);font-size:15px}
+.sum .big{font-size:44px;font-weight:800;color:var(--red);line-height:1}
+.sum .n{font-size:40px;font-weight:800;color:var(--navy);text-align:right;line-height:1}
+/* mic */
+.micwrap{text-align:center;padding:22px 10px 16px;background:linear-gradient(#fff,#EAF1FB)}
+.mic{width:150px;height:150px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:64px;box-shadow:0 12px 30px rgba(20,48,107,.35);position:relative;transition:.2s}
+.mic.listen{background:var(--green);animation:pulse 1.3s infinite}
+.mic.think{background:var(--saf)}
+.mic.talk{background:#6B4FBB}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(19,136,8,.55)}100%{box-shadow:0 0 0 38px rgba(19,136,8,0)}}
+.wave{display:flex;gap:5px;justify-content:center;height:30px;align-items:center;margin-top:14px}
+.wave i{width:7px;height:8px;border-radius:4px;background:#AAB8D2;display:block}
+.listen~.wave i,.wave.on i{background:var(--green);animation:w .8s infinite ease-in-out}
+.wave i:nth-child(2n){animation-delay:.15s!important}.wave i:nth-child(3n){animation-delay:.3s!important}
+@keyframes w{0%,100%{height:8px}50%{height:28px}}
+.state{font-size:22px;font-weight:800;color:var(--navy);margin-top:10px;min-height:30px}
+.say{margin:10px auto 0;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:20px;line-height:1.35;max-width:520px;text-align:left}
+.say small{display:block;color:var(--mut);font-size:13px;margin-bottom:2px}
+.heard{color:var(--mut);font-size:16px;margin-top:8px;min-height:22px}
+.ex{margin-top:10px;font-size:15px;color:var(--mut)}
+.ex b{color:var(--navy)}
+/* pending */
+.pend{border:3px solid var(--saf);background:#FFF9F0}
+.pend h3{margin:0 0 8px;font-size:22px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:2px solid var(--navy);color:var(--navy);border-radius:14px;padding:14px;font-size:20px;font-weight:700}
+.opt i{font-style:normal;background:var(--navy);color:#fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;flex:none}
+.yn{display:flex;gap:10px;margin-top:10px}
+.yn button{flex:1;border:0;border-radius:14px;padding:16px;font-size:24px;font-weight:800;color:#fff}
+.yes{background:var(--green)}.no{background:var(--red)}
+.ent{display:flex;gap:14px;align-items:center}
+.ent .em{font-size:46px}.ent b{font-size:24px;display:block}.ent span{color:var(--mut)}
+.qtyb{margin-left:auto;text-align:center;background:var(--navy);color:#fff;border-radius:14px;padding:6px 14px}
+.qtyb b{font-size:30px;color:#fff}.qtyb span{color:#fff;font-size:12px}
+.digits{font-size:30px;letter-spacing:3px;font-weight:800;color:var(--navy);margin:6px 0}
+/* send */
+.sendcard{border:2px solid var(--green);background:#F1FBF0}
+.wa{width:100%;border:0;border-radius:16px;background:#25D366;color:#073B1A;font-size:22px;font-weight:800;padding:16px;margin-top:8px}
+.warn{background:#FDF1EF;border-left:5px solid var(--red);padding:12px 14px;border-radius:12px;margin-bottom:12px;font-size:16px;line-height:1.4}
+.fall{display:flex;gap:8px;margin-top:10px}
+.fall input{flex:1;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit}
+.fall button{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:12px;padding:0 14px;font-weight:700}
+/* lists */
+h2{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin:16px 2px 8px}
+.bar{margin:8px 0}.bar .r{display:flex;justify-content:space-between;font-weight:700}.bar .b{height:12px;border-radius:7px;background:var(--navy);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 4px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:#EEF3FA;color:var(--navy)}
+td small{color:var(--mut)}
+.x{border:0;background:none;color:var(--red);font-size:18px}
+.ord{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ord:last-child{border:0}.ord .em{font-size:32px}.ord .m{flex:1;line-height:1.25}.ord .m b{font-size:19px}
+.badge{background:var(--navy);color:#fff;border-radius:12px;padding:4px 12px;font-weight:800;font-size:20px;text-align:center}
+.hot{background:#FFE9D2;color:#8A3B00;border-radius:8px;padding:1px 8px;font-size:13px;font-weight:700}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;padding:2px 12px}
+summary{padding:12px 0;font-weight:800;font-size:18px;cursor:pointer}
+.vr{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:16px}
+.vr .l{flex:1}.vr small{color:var(--mut)}
+.sw{width:54px;height:30px;border-radius:20px;background:#C9D3E3;border:0;position:relative;flex:none}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--green)}.sw.on::after{left:27px}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin:22px 0 10px}
+.foot a{color:var(--mut)}
+.ghost{background:#fff;border:2px solid var(--navy);color:var(--navy);border-radius:14px;padding:12px 18px;font-weight:800;font-size:17px}
+/* nav */
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:3px solid var(--navy);display:flex;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:#fff;padding:8px 2px 8px;font-size:13px;font-weight:700;color:var(--navy);border-top:4px solid transparent}
+nav button b{display:block;font-size:24px}
+nav button.on{background:#EEF3FA;border-top-color:var(--saf)}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--green);color:#fff;border-radius:30px;padding:12px 22px;font-weight:800;z-index:60;font-size:18px;display:none}
+</style>
+</head>
+<body>
+
+<div id="welcome">
+  <div class="flag" style="position:absolute;top:0;left:0;right:0"></div>
+  <svg class="logo" style="width:92px;height:92px" viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="14" fill="#FF9933"/><rect x="6" y="6" width="52" height="14" fill="none" stroke="#14306B" stroke-width="4"/><rect x="24" y="8" width="16" height="10" fill="#fff"/><rect x="40" y="8" width="16" height="10" fill="#138808"/><rect x="6" y="20" width="52" height="38" fill="#fff" stroke="#14306B" stroke-width="4"/><rect x="18" y="36" width="5" height="12" rx="2" fill="#14306B"/><rect x="29" y="30" width="5" height="18" rx="2" fill="#14306B"/><rect x="40" y="38" width="5" height="10" rx="2" fill="#14306B"/></svg>
+  <h1>Kettanga</h1>
+  <div class="ta">கேட்டாங்க = “they asked”</div>
+  <div class="steps">
+    <div class="step"><b>🧍❓</b><span data-i="w1"></span></div>
+    <div class="step"><b>🎤</b><span data-i="w2"></span></div>
+    <div class="step"><b>📲</b><span data-i="w3"></span></div>
+  </div>
+  <button class="bigbtn" id="startBtn">Start · தொடங்கு · शुरू<br><small style="font-size:15px;font-weight:600">ప్రారంభం · ಶುರು · തുടങ്ങൂ</small></button>
+  <div class="chips six" id="wlang"></div>
+  <div class="note" id="fileWarn" hidden></div>
+  <div class="note" data-i="wnote"></div>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <div class="flag"></div>
+    <div class="hrow">
+      <svg class="logo" viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="14" fill="#FF9933"/><rect x="6" y="6" width="52" height="14" fill="none" stroke="#14306B" stroke-width="4"/><rect x="24" y="8" width="16" height="10" fill="#fff"/><rect x="40" y="8" width="16" height="10" fill="#138808"/><rect x="6" y="20" width="52" height="38" fill="#fff" stroke="#14306B" stroke-width="4"/><rect x="18" y="36" width="5" height="12" rx="2" fill="#14306B"/><rect x="29" y="30" width="5" height="18" rx="2" fill="#14306B"/><rect x="40" y="38" width="5" height="10" rx="2" fill="#14306B"/></svg>
+      <div class="t"><b>Kettanga</b> <span style="color:var(--mut)">கேட்டாங்க</span><small data-i="sub"></small></div>
+      <button class="ib" id="bHelp" title="Help">?</button>
+      <button class="ib" id="bLang">🌐</button>
+      <button class="ib" id="bMute">🔊</button>
+    </div>
+  </header>
+  <main>
+    <section class="page" id="p-home">
+      <div class="card top sum" id="sumCard">
+        <div><div class="lbl" data-i="lostLbl"></div><div class="big" id="sLoss">₹0</div></div>
+        <div><div class="n" id="sCust">0</div><div class="lbl" data-i="custLbl"></div></div>
+      </div>
+      <div class="card micwrap">
+        <button class="mic" id="mic" aria-label="Microphone">🎤</button>
+        <div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="state" id="state"></div>
+        <div class="say" id="sayBox" hidden><small data-i="appSays"></small><span id="sayTxt"></span></div>
+        <div class="heard" id="heard"></div>
+        <div class="ex" id="ex"></div>
+      </div>
+      <div id="pend"></div>
+      <div id="blocked"></div>
+      <div class="card sendcard" id="sendCard"></div>
+      <div class="fall"><input id="typed" data-ph="typePh"><button id="typedGo">➤</button></div>
+    </section>
+
+    <section class="page" id="p-reg" hidden>
+      <div class="card" id="regSum"></div>
+      <div id="regBars"></div>
+      <h2 data-i="register"></h2>
+      <div class="card" id="regTable" style="overflow-x:auto"></div>
+      <button class="ghost" id="bShare"></button>
+    </section>
+
+    <section class="page" id="p-ord" hidden>
+      <h2 data-i="orderTitle"></h2>
+      <div class="card" id="ordList"></div>
+      <div class="card" id="ordNum"></div>
+      <button class="wa" id="bSend2"></button>
+    </section>
+
+    <section class="page" id="p-price" hidden>
+      <div class="warn" style="border-color:var(--green);background:#F1FBF0" data-i="stockNote"></div>
+      <div id="priceList"></div>
+    </section>
+
+    <div class="foot"><div style="height:4px;width:140px;margin:0 auto 10px;background:linear-gradient(90deg,#FF9933 33%,#ddd 33% 66%,#138808 66%)"></div><span data-i="foot"></span> <a href="#" id="clearData" data-i="clear"></a></div>
+  </main>
+  <nav id="nav"></nav>
+</div>
+<div class="toast" id="toast"></div>
+<div id="tour"><div id="spot"></div><div id="tbub"></div></div>
+
+<script>
+/*CORE-START*/
+const LANGS={ta:{sr:'ta-IN',tts:'ta-IN',name:'தமிழ்'},en:{sr:'en-IN',tts:'en-IN',name:'English'},hi:{sr:'hi-IN',tts:'hi-IN',name:'हिन्दी'},
+ te:{sr:'te-IN',tts:'te-IN',name:'తెలుగు'},kn:{sr:'kn-IN',tts:'kn-IN',name:'ಕನ್ನಡ'},ml:{sr:'ml-IN',tts:'ml-IN',name:'മലയാളം'}};
+const LI={en:1,ta:2,hi:3};
+
+// id: [emoji, en, ta, hi, spoken words]
+const CATS={
+ milk:['🥛','Milk','பால்','दूध','milk|paal|paalu|pal|paul|powell|pall|doodh|dudh|பால|दूध|పాలు|పాల|ಹಾಲು|ಹಾಲ|പാൽ|പാല|பாலு'],
+ curd:['🍶','Curd','தயிர்','दही','curd|dahi|thayir|tayir|perugu|mosaru|yogurt|தயிர்|दही|పెరుగు|ಮೊಸರು|തൈര്'],
+ dairy:['🧈','Butter / Ghee','வெண்ணெய் / நெய்','मक्खन / घी','butter|ghee|nei|venna|வெண்ணெய்|நெய்|मक्खन|घी|వెన్న|నెయ్యి|ಬೆಣ್ಣೆ|ತುಪ್ಪ|വെണ്ണ|നെയ്യ്'],
+ tea:['☕','Tea & Coffee','டீ / காபி','चाय / कॉफी','tea|chai|chaha|coffee|டீ|தேநீர்|காபி|காப்பி|चाय|कॉफी|టీ|టీ పొడి|కాఫీ|ಚಹಾ|ಟೀ|ಕಾಫಿ|ചായ|ടീ|കാപ്പി|കോഫി'],
+ health:['🥤','Health drink','ஹெல்த் டிரிங்க்','हेल्थ ड्रिंक','health drink|ஹெல்த் டிரிங்க்|ஹெல்த் ட்ரிங்க்|हेल्थ ड्रिंक|హెల్త్ డ్రింక్|ಹೆಲ್ತ್ ಡ್ರಿಂಕ್|ഹെൽത്ത് ഡ്രിങ്ക്'],
+ biscuit:['🍪','Biscuits','பிஸ்கட்','बिस्कुट','biscuit|biscuits|biscuts|cookies|பிஸ்கட்|பிஸ்கெட்|बिस्कुट|बिस्किट|బిస్కెట్|బిస్కట్|ಬಿಸ್ಕತ್|ಬಿಸ್ಕೆಟ್|ബിസ്കറ്റ്'],
+ noodles:['🍜','Noodles','நூடுல்ஸ்','नूडल्स','noodles|noodle|நூடுல்ஸ்|नूडल्स|నూడుల్స్|ನೂಡಲ್ಸ್|നൂഡിൽസ്'],
+ snacks:['🥔','Chips & Snacks','சிப்ஸ்','चिप्स','chips|snacks|snack|சிப்ஸ்|स्नैक्स|चिप्स|చిప్స్|ಚಿಪ್ಸ್|ചിപ്സ്'],
+ drinks:['🧃','Cool drinks','கூல் டிரிங்க்ஸ்','कोल्ड ड्रिंक','cool drink|cold drink|soda|soft drink|juice|கூல் டிரிங்க்|கூல்டிரிங்க்|கூல் ட்ரிங்க்|ஜூஸ்|कोल्ड ड्रिंक|కూల్ డ్రింక్|ಕೂಲ್ ಡ್ರಿಂಕ್|കൂൾ ഡ്രിങ്ക്'],
+ choco:['🍫','Chocolate','சாக்லேட்','चॉकलेट','chocolate|choco|சாக்லேட்|சாக்லெட்|चॉकलेट|చాక్లెట్|ಚಾಕೊಲೇಟ್|ചോക്ലേറ്റ്'],
+ soap:['🧼','Soap','சோப்பு','साबुन','soap|சோப்பு|சோப்|साबुन|సబ్బు|ಸೋಪು|ಸಾಬೂನು|സോപ്പ്'],
+ wash:['🧺','Detergent','சலவைத்தூள்','डिटर्जेंट','detergent|washing powder|சலவை|डिटर्जेंट|డిటర్జెంట్|ಡಿಟರ್ಜೆಂಟ್|ഡിറ്റർജന്റ്'],
+ paste:['🪥','Toothpaste','பற்பசை','टूथपेस्ट','toothpaste|paste|பேஸ்ட்|பற்பசை|टूथपेस्ट|టూత్ పేస్ట్|పేస్ట్|ಪೇಸ್ಟ್|പേസ്റ്റ്'],
+ oil:['🛢️','Oil','எண்ணெய்','तेल','oil|ennai|எண்ணெய்|எண்ணை|तेल|నూనె|ಎಣ್ಣೆ|എണ്ണ'],
+ grocery:['🧂','Atta / Salt','மாவு / உப்பு','आटा / नमक','atta|salt|flour|உப்பு|மாவு|आटा|नमक|ఉప్పు|పిండి|ಉಪ್ಪು|ಹಿಟ್ಟು|ഉപ്പ്|മാവ്'],
+ spice:['🌶️','Masala','மசாலா','मसाला','masala|chilli powder|மசாலா|மிளகாய் தூள்|मसाला|మసాలా|ಮಸಾಲೆ|മസാല'],
+ bread:['🍞','Bread','பிரெட்','ब्रेड','bread|பிரெட்|ப்ரெட்|ब्रेड|బ్రెడ్|ಬ್ರೆಡ್|ബ്രെഡ്'],
+};
+const SUBS={sugarfree:'sugar free|sugarfree|சுகர் ஃப்ரீ|சுகர் பிரீ|சுகர் ப்ரீ|शुगर फ्री|షుగర్ ఫ్రీ|ಶುಗರ್ ಫ್ರೀ|ഷുഗർ ഫ്രീ',cream:'cream|கிரீம்|क्रीम|క్రీమ్|ಕ್ರೀಮ್|ക്രീം'};
+
+// [cat, brand, name, spoken aliases (| separated), sub, variants "label:size:unit:approxPrice,..."]
+const RAW=[
+['milk','Aavin','Aavin Milk','aavin|avin|ஆவின்|आविन','','500 ml packet:500:ml:27,1 litre packet:1000:ml:52'],
+['milk','Amul','Amul Gold Milk','amul gold|amul|அமுல்|अमूल','','500 ml packet:500:ml:35,1 litre packet:1000:ml:70'],
+['milk','Amul','Amul Taaza Milk','amul taaza|amul|taaza|அமுல்|अमूल','','500 ml packet:500:ml:28,1 litre packet:1000:ml:56'],
+['milk','Nandini','Nandini Milk','nandini|நந்தினி|नंदिनी','','500 ml packet:500:ml:25,1 litre packet:1000:ml:50'],
+['milk','Arokya','Arokya Milk','arokya|aarokya|ஆரோக்யா|आरोग्य','','500 ml packet:500:ml:31,1 litre packet:1000:ml:62'],
+['milk','Heritage','Heritage Milk','heritage|ஹெரிடேஜ்|हेरिटेज','','500 ml packet:500:ml:30,1 litre packet:1000:ml:60'],
+['milk','Mother Dairy','Mother Dairy Milk','mother dairy|மதர் டெய்ரி|मदर डेयरी','','500 ml packet:500:ml:30,1 litre packet:1000:ml:60'],
+['curd','Aavin','Aavin Curd','aavin|avin|ஆவின்|आविन','','200 g cup:200:g:15,500 g packet:500:g:35'],
+['curd','Arokya','Arokya Curd','arokya|aarokya|ஆரோக்யா','','200 g cup:200:g:16,500 g packet:500:g:36'],
+['curd','Amul','Amul Masti Dahi','amul masti|amul|masti|அமுல்|अमूल','','400 g cup:400:g:35,1 kg packet:1000:g:80'],
+['dairy','Amul','Amul Butter','amul butter|amul|அமுல்|अमूल','','100 g pack:100:g:58,500 g pack:500:g:285'],
+['dairy','Aavin','Aavin Ghee','aavin ghee|aavin|avin|ஆவின்','','200 ml pack:200:ml:140,500 ml pack:500:ml:310'],
+['tea','Tata','Tata Tea Gold','tata tea|tata gold|டாடா டீ|टाटा टी|tata','','100 g pack:100:g:65,250 g pack:250:g:140,500 g pack:500:g:270'],
+['tea','Brooke Bond','Red Label Tea','red label|brooke bond|ரெட் லேபிள்|रेड लेबल','','250 g pack:250:g:130,500 g pack:500:g:255'],
+['tea','3 Roses','3 Roses Tea','3 roses|three roses|த்ரீ ரோசஸ்|थ्री रोसेस','','250 g pack:250:g:125'],
+['tea','Bru','Bru Instant Coffee','bru|பரூ|ப்ரூ|ब्रू','','₹10 sachet:10:rs:10,50 g bottle:50:g:95'],
+['tea','Nescafe','Nescafe Classic','nescafe|nescafé|நெஸ்கஃபே|நெஸ்கேஃப்|नेस्कैफे','','₹10 sachet:10:rs:10,50 g bottle:50:g:170'],
+['health','Horlicks','Horlicks','horlicks|horlics|ஹார்லிக்ஸ்|ஹார்லிக்ஸ|हॉर्लिक्स|होर्लिक्स','','₹10 sachet:10:rs:10,200 g bottle:200:g:140,500 g bottle:500:g:285'],
+['health','Boost','Boost','boost|பூஸ்ட்|बूस्ट','','₹5 sachet:5:rs:5,200 g bottle:200:g:140,500 g bottle:500:g:285'],
+['health','Bournvita','Bournvita','bournvita|bornvita|bourn vita|போர்ன்விட்டா|பூர்ன்விட்டா|बॉर्नविटा','','₹10 sachet:10:rs:10,200 g bottle:200:g:100,500 g bottle:500:g:270'],
+['health','Complan','Complan','complan|காம்ப்ளான்|காம்பிளான்|कॉम्प्लान','','₹10 sachet:10:rs:10,500 g bottle:500:g:290'],
+['biscuit','Parle','Parle-G','parle g|parle-g|parleg|parle|பார்லே ஜி|பார்லே|पारले','plain','₹5 pack:5:rs:5,₹10 pack:10:rs:10,800 g family pack:800:g:80'],
+['biscuit','Parle','Parle Monaco','monaco|மொனாகோ|मोनाको','plain','₹10 pack:10:rs:10,₹20 pack:20:rs:20'],
+['biscuit','Britannia','Britannia Marie Gold','marie gold|marie|மேரி கோல்ட்|மேரி|मैरी','plain','₹10 pack:10:rs:10,250 g pack:250:g:40'],
+['biscuit','Britannia','Britannia Milk Bikis','milk bikis|bikis|மில்க் பிக்கிஸ்|मिल्क बिकिस','plain','₹10 pack:10:rs:10,₹20 pack:20:rs:20'],
+['biscuit','Britannia','Britannia Tiger','tiger|டைகர்|टाइगर','plain','₹5 pack:5:rs:5,₹10 pack:10:rs:10'],
+['biscuit','Britannia','Britannia Good Day','good day|goodday|குட் டே|குட்டே|गुड डे','cookie','₹10 pack:10:rs:10,₹35 pack:35:rs:35'],
+['biscuit','Britannia','Britannia 50-50','50-50|50 50|fifty fifty|பிப்டி பிப்டி|फिफ्टी फिफ्टी','plain','₹10 pack:10:rs:10,₹20 pack:20:rs:20'],
+['biscuit','Sunfeast','Sunfeast Mom\'s Magic','moms magic|mom\'s magic|மாம்ஸ் மேஜிக்|मॉम्स मैजिक','cookie','₹10 pack:10:rs:10,₹30 pack:30:rs:30'],
+['biscuit','Oreo','Oreo','oreo|ஓரியோ|ஓரியோ|ओरियो','cream','₹10 pack:10:rs:10,₹30 pack:30:rs:30'],
+['biscuit','Britannia','Britannia Bourbon','bourbon|burbon|போர்பன்|பர்பன்|बॉर्बन','cream','₹10 pack:10:rs:10,₹35 pack:35:rs:35'],
+['biscuit','Britannia','Britannia Jim Jam','jim jam|jimjam|ஜிம் ஜாம்|जिम जैम','cream','₹10 pack:10:rs:10,₹30 pack:30:rs:30'],
+['biscuit','Parle','Parle Hide & Seek','hide and seek|hide & seek|hide n seek|ஹைட் அண்ட் சீக்|हाइड एंड सीक','cream','₹10 pack:10:rs:10,₹30 pack:30:rs:30'],
+['biscuit','Sunfeast','Sunfeast Dark Fantasy','dark fantasy|டார்க் பேண்டசி|डार्क फैंटसी','cream','₹10 pack:10:rs:10,₹35 pack:35:rs:35'],
+['biscuit','Britannia','Britannia NutriChoice Sugar Free','nutrichoice|nutri choice|நியூட்ரிசாய்ஸ்|न्यूट्रीचॉइस','sugarfree','100 g pack:100:g:45,200 g pack:200:g:80'],
+['biscuit','Unibic','Unibic Sugar Free Cookies','unibic|யூனிபிக்|यूनिबिक','sugarfree','75 g pack:75:g:60,150 g pack:150:g:110'],
+['biscuit','Sunfeast','Sunfeast Farmlite Sugar Free','farmlite|farm lite|ஃபார்ம்லைட்|फार्मलाइट','sugarfree','75 g pack:75:g:40,150 g pack:150:g:75'],
+['noodles','Maggi','Maggi Noodles','maggi|maggie|maggy|magi|மேகி|மாகி|மேகீ|मैगी|మ్యాగీ|మ్యాగి|మాగీ|ಮ್ಯಾಗಿ|ಮ್ಯಾಗೀ|ಮ್ಯಾಗಿ|മാഗി|മാഗീ|മാഗ്ഗി','','70 g pack:70:g:14,140 g pack:140:g:28,280 g family pack:280:g:56'],
+['noodles','Yippee','Yippee Noodles','yippee|yipee|யிப்பீ|இப்பி|यिप्पी','','70 g pack:70:g:14,280 g family pack:280:g:56'],
+['noodles','Nissin','Top Ramen','top ramen|டாப் ராமென்|टॉप रामेन','','70 g pack:70:g:14'],
+['snacks','Lay\'s','Lay\'s Chips','lays|lay\'s|லேஸ்|लेज़|लेस','','₹10 pack:10:rs:10,₹20 pack:20:rs:20'],
+['snacks','Kurkure','Kurkure','kurkure|குர்குரே|कुरकुरे','','₹10 pack:10:rs:10,₹20 pack:20:rs:20'],
+['snacks','Bingo','Bingo Chips','bingo|பிங்கோ|बिंगो','','₹10 pack:10:rs:10,₹20 pack:20:rs:20'],
+['drinks','Pepsi','Pepsi','pepsi|பெப்சி|पेप्सी','','250 ml bottle:250:ml:20,600 ml bottle:600:ml:40,2 litre bottle:2000:ml:95'],
+['drinks','Coca-Cola','Coca-Cola','coca cola|cocacola|coke|கோகோ கோலா|கோக்|कोका कोला|कोक','','250 ml bottle:250:ml:20,600 ml bottle:600:ml:40,2 litre bottle:2000:ml:95'],
+['drinks','Sprite','Sprite','sprite|ஸ்பிரைட்|स्प्राइट','','250 ml bottle:250:ml:20,600 ml bottle:600:ml:40'],
+['drinks','Thums Up','Thums Up','thums up|thumbs up|தம்ஸ் அப்|थम्स अप','','250 ml bottle:250:ml:20,600 ml bottle:600:ml:40'],
+['drinks','Maaza','Maaza','maaza|mazaa|மாசா|माज़ा','','250 ml bottle:250:ml:20,600 ml bottle:600:ml:40'],
+['drinks','Frooti','Frooti','frooti|ஃப்ரூட்டி|ஃபுரூட்டி|फ्रूटी','','₹10 pack:10:rs:10,160 ml pack:160:ml:15'],
+['drinks','Bovonto','Bovonto','bovonto|pavonto|போவோண்டோ|பொவோண்டோ','','250 ml bottle:250:ml:20,600 ml bottle:600:ml:40'],
+['choco','Cadbury','Cadbury Dairy Milk','dairy milk|cadbury|டெய்ரி மில்க்|கேட்பரி|डेयरी मिल्क','','₹10 bar:10:rs:10,₹20 bar:20:rs:20,₹40 bar:40:rs:40'],
+['choco','Cadbury','Cadbury 5 Star','5 star|five star|பைவ் ஸ்டார்|फाइव स्टार','','₹10 bar:10:rs:10,₹20 bar:20:rs:20'],
+['choco','Nestle','KitKat','kitkat|kit kat|கிட்கேட்|किटकैट','','₹10 bar:10:rs:10,₹20 bar:20:rs:20'],
+['soap','Lux','Lux Soap','lux|லக்ஸ்|लक्स','','100 g bar:100:g:40'],
+['soap','Lifebuoy','Lifebuoy Soap','lifebuoy|life buoy|லைஃப்பாய்|லைப்பாய்|लाइफबॉय','','100 g bar:100:g:35'],
+['soap','Santoor','Santoor Soap','santoor|சந்தூர்|संतूर','','100 g bar:100:g:42'],
+['soap','Mysore Sandal','Mysore Sandal Soap','mysore sandal|மைசூர் சாண்டல்|मैसूर सैंडल','','75 g bar:75:g:45'],
+['wash','Surf Excel','Surf Excel','surf excel|surf|சர்ஃப் எக்செல்|சர்ஃப்|सर्फ एक्सेल|सर्फ','','₹10 sachet:10:rs:10,500 g pack:500:g:75,1 kg pack:1000:g:140'],
+['wash','Ariel','Ariel','ariel|ஏரியல்|एरियल','','₹10 sachet:10:rs:10,1 kg pack:1000:g:230'],
+['wash','Tide','Tide','tide|டைட்|टाइड','','₹10 sachet:10:rs:10,1 kg pack:1000:g:130'],
+['paste','Colgate','Colgate','colgate|கோல்கேட்|कोलगेट','','₹10 pack:10:rs:10,100 g tube:100:g:60,200 g tube:200:g:110'],
+['paste','Pepsodent','Pepsodent','pepsodent|பெப்சோடென்ட்|पेप्सोडेंट','','₹10 pack:10:rs:10,100 g tube:100:g:55'],
+['oil','Gold Winner','Gold Winner Sunflower Oil','gold winner|goldwinner|கோல்ட் வின்னர்|गोल्ड विनर','','500 ml pouch:500:ml:85,1 litre pouch:1000:ml:165'],
+['oil','Idhayam','Idhayam Gingelly Oil','idhayam|ithayam|இதயம்|இதயம|इदयम','','500 ml pouch:500:ml:290,1 litre bottle:1000:ml:560'],
+['oil','Fortune','Fortune Sunflower Oil','fortune|ஃபார்ச்சூன்|फॉर्च्यून','','500 ml pouch:500:ml:85,1 litre pouch:1000:ml:165'],
+['oil','Parachute','Parachute Coconut Oil','parachute|பாராசூட்|पैराशूट','','₹10 sachet:10:rs:10,100 ml bottle:100:ml:55,500 ml bottle:500:ml:240'],
+['grocery','Aashirvaad','Aashirvaad Atta','aashirvaad|ashirvad|aashirwad|ஆசீர்வாத்|आशीर्वाद','','1 kg pack:1000:g:60,5 kg pack:5000:g:290'],
+['grocery','Tata','Tata Salt','tata salt|டாடா உப்பு|टाटा नमक|tata','','1 kg pack:1000:g:28'],
+['spice','Aachi','Aachi Masala','aachi|achi|ஆச்சி|आची','','₹10 sachet:10:rs:10,100 g pack:100:g:55'],
+['spice','Sakthi','Sakthi Masala','sakthi|shakthi|சக்தி|शक्ति','','₹10 sachet:10:rs:10,100 g pack:100:g:60'],
+['spice','Everest','Everest Masala','everest|எவரெஸ்ட்|एवरेस्ट','','₹10 sachet:10:rs:10,100 g pack:100:g:70'],
+['bread','Modern','Modern Bread','modern|மாடர்ன்|मॉडर्न','','400 g pack:400:g:45'],
+['bread','Britannia','Britannia Bread','britannia bread|ப்ரிட்டானியா பிரெட்|ब्रिटानिया ब्रेड','','400 g pack:400:g:45']
+];
+const P=RAW.map((r,i)=>({id:'p'+i,cat:r[0],brand:r[1],name:r[2],al:r[3].split('|'),sub:r[4],
+  variants:r[5].split(',').map((s,j)=>{const a=s.split(':');return{k:'p'+i+'|'+j,l:a[0],s:+a[1],u:a[2],p:+a[3]}})}));
+const PBYID=Object.fromEntries(P.map(p=>[p.id,p]));
+
+const TD={'౦':0,'౧':1,'౨':2,'౩':3,'౪':4,'౫':5,'౬':6,'౭':7,'౮':8,'౯':9,'೦':0,'೧':1,'೨':2,'೩':3,'೪':4,'೫':5,'೬':6,'೭':7,'೮':8,'೯':9,'൦':0,'൧':1,'൨':2,'൩':3,'൪':4,'൫':5,'൬':6,'൭':7,'൮':8,'൯':9,'௦':0,'௧':1,'௨':2,'௩':3,'௪':4,'௫':5,'௬':6,'௭':7,'௮':8,'௯':9,'०':0,'१':1,'२':2,'३':3,'४':4,'५':5,'६':6,'७':7,'८':8,'९':9};
+const NW={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,
+'ஒரு':1,'ஒன்று':1,'ஒன்னு':1,'ஒண்ணு':1,'இரண்டு':2,'ரெண்டு':2,'மூன்று':3,'மூணு':3,'நான்கு':4,'நாலு':4,'ஐந்து':5,'அஞ்சு':5,'ஆறு':6,'ஏழு':7,'எட்டு':8,'ஒன்பது':9,'ஒம்பது':9,'பத்து':10,
+ek:1,do:2,teen:3,char:4,paanch:5,panch:5,chhe:6,saat:7,aath:8,nau:9,das:10,'एक':1,'दो':2,'तीन':3,'चार':4,'पांच':5,'पाँच':5,'छह':6,'सात':7,'आठ':8,'नौ':9,'दस':10,
+'ఒకటి':1,'ఒక':1,'రెండు':2,'ఇద్దరు':2,'మూడు':3,'ముగ్గురు':3,'నాలుగు':4,'నలుగురు':4,'ఐదు':5,'ఆరు':6,'ఏడు':7,'ఎనిమిది':8,'తొమ్మిది':9,'పది':10,
+'ಒಂದು':1,'ಆರು':6,'ಎರಡು':2,'ಇಬ್ಬರು':2,'ಮೂರು':3,'ಮೂವರು':3,'ನಾಲ್ಕು':4,'ಐದು':5,'ಏಳು':7,'ಎಂಟು':8,'ಒಂಬತ್ತು':9,'ಹತ್ತು':10,
+'ഒന്ന്':1,'ഒരു':1,'രണ്ട്':2,'രണ്ടു':2,'മൂന്ന്':3,'നാല്':4,'നാലു':4,'അഞ്ച്':5,'ആറ്':6,'ഏഴ്':7,'എട്ട്':8,'ഒമ്പത്':9,'ഒൻപത്':9,'പത്ത്':10};
+const DW={zero:0,oh:0,'பூஜ்யம்':0,'ஜீரோ':0,'சைபர்':0,shunya:0,'शून्य':0,'जीरो':0,'సున్న':0,'జీరో':0,'ಸೊನ್ನೆ':0,'ಜೀರೋ':0,'പൂജ്യം':0,'സീറോ':0};
+const STOP='customer customers customer\'s asked ask for wanted want needed need not available no stock none there was were came looking they he she one packet packets pack pouch sachet bottle bottles pcs people persons person of the a an and i don\'t have out sir is in it also please brand item items'.split(' ');
+const STOPTA=['கஸ்டமர்','கேட்ட','வேண்','வேணு','இல்ல','இல்லை','பேர்','பேரு','வந்த','பாக்கெட்','பாட்டில்','ஒரு','கிடையா','சொன்ன','இருக்கா','கடையில','கடைல'];
+const STOPHI=['ग्राहक','माँगा','मांगा','चाहिए','नहीं','था','थी','है','का','की','के','पैकेट','लोग','ने','को','और','एक'];
+
+function norm(s){s=(s||'').toLowerCase();s=s.replace(/[௦-௯०-९]/g,c=>TD[c]);return s.replace(/[’‘`]/g,"'").replace(/[.,!?;:"()]/g,' ').replace(/\s+/g,' ').trim()}
+function squish(s){return s.replace(/[\s\-'&]/g,'')}
+function numNorm(s){return norm(s).split(' ').map(w=>NW[w]!=null?String(NW[w]):w).join(' ')}
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+const LAT=/^[a-z0-9 '\-&]+$/;
+function has(t,tsq,alias){
+  const a=norm(alias); if(!a)return false;
+  if(LAT.test(a)){const asq=squish(a); if(asq.length<5) return new RegExp('(^| )'+esc(a)+'( |$)').test(t); return tsq.includes(asq)}
+  return t.includes(a);
+}
+function digitsFrom(s){
+  let t=norm(s).split(' ').map(w=>DW[w]!=null?String(DW[w]):(NW[w]!=null&&NW[w]<10?String(NW[w]):w)).join(' ');
+  return t.replace(/\D/g,'');
+}
+/* ---- phonetic key: script-independent sound skeleton (Latin, Tamil, Devanagari, Telugu, Kannada, Malayalam) ---- */
+const ICL='KKKKNSSSSNTTTTNTTTTNNPPPPM-RRLLLVSSS-';
+const TAMC={0xB95:'K',0xB99:'N',0xB9A:'S',0xB9E:'N',0xB9F:'T',0xBA3:'N',0xBA4:'T',0xBA8:'N',0xBAA:'P',0xBAE:'M',0xBAF:'-',0xBB0:'R',0xBB2:'L',0xBB5:'V',0xBB4:'L',0xBB3:'L',0xBB1:'R',0xBA9:'N',0xB9C:'S',0xBB7:'S',0xBB8:'S',0xBB9:'-'};
+function latKey(w){
+  w=w.replace(/ph/g,'f').replace(/sch|tch|ch|sh/g,'S').replace(/th|dh|bh|kh|gh/g,m=>({th:'T',dh:'T',bh:'P',kh:'K',gh:'K'}[m]))
+   .replace(/ck|q/g,'K').replace(/x/g,'KS').replace(/c(?=[eiy])/g,'S').replace(/c/g,'K').replace(/ng/g,'N');
+  let o='';const M={b:'P',p:'P',f:'P',v:'V',w:'V',k:'K',g:'K',d:'T',t:'T',j:'S',z:'S',s:'S',m:'M',n:'N',l:'L',r:'R',h:'',S:'S',T:'T',P:'P',K:'K',N:'N'};
+  for(const c of w){if('aeiouy'.includes(c)){o+='.';continue}if(M[c]!=null)o+=M[c]}
+  return o;
+}
+function pkey(str){
+  const s=norm(str).replace(/\s+/g,'');let out='',inh=false,buf='';
+  const cons=c=>{if(inh){out+='.';inh=false}if(c==='-'){out+='.'}else{out+=c;inh=true}};
+  const flush=()=>{if(buf){if(inh){out+='.';inh=false}out+=latKey(buf);buf=''}};
+  for(const ch of s){
+    if(/[a-z]/.test(ch)){buf+=ch;continue}
+    flush();const cp=ch.codePointAt(0);
+    if(cp>=0xB80&&cp<=0xBFF){
+      if(cp===0xBCD){inh=false;continue}
+      if(TAMC[cp]!=null){cons(TAMC[cp]);continue}
+      if((cp>=0xB85&&cp<=0xB94)||(cp>=0xBBE&&cp<=0xBCC)){inh=false;out+='.'}
+      continue;
+    }
+    const base=(cp>=0xD00&&cp<=0xD7F)?0xD00:(cp>=0xC80&&cp<=0xCFF)?0xC80:(cp>=0xC00&&cp<=0xC7F)?0xC00:(cp>=0x900&&cp<=0x97F)?0x900:0;
+    if(!base)continue;
+    const o=cp-base;
+    if(o>=0x15&&o<=0x39){cons(ICL[o-0x15]);continue}
+    if(o===0x4D){inh=false;continue}
+    if((o>=0x05&&o<=0x14)||(o>=0x3E&&o<=0x4C)){inh=false;out+='.';continue}
+    if(o===0x01||o===0x02){if(inh){out+='.';inh=false}out+='N';continue}
+    if(base===0xD00&&o>=0x7A&&o<=0x7F){if(inh){out+='.';inh=false}out+='NNRLLK'[o-0x7A];continue}
+    if(base===0x900&&o>=0x58&&o<=0x5F){cons('KKKSRRP-'[o-0x58]);continue}
+  }
+  flush();
+  return out.replace(/([A-Z])\1+/g,'$1').replace(/\./g,'');
+}
+const _pk={};function pkc(a){return _pk[a]||(_pk[a]=pkey(a))}
+function phonHit(t,alias){
+  const ak=pkc(alias);if(ak.length<3)return 0;
+  const toks=t.split(' ').filter(w=>w&&!/^\d+$/.test(w));
+  for(let i=0;i<toks.length;i++)for(let n=1;n<=3&&i+n<=toks.length;n++){
+    const win=toks.slice(i,i+n).join('');
+    if(/^[a-z0-9'\-&]+$/.test(win))continue; // Latin handled by exact+fuzzy; phonetics only for Indic script
+    const wk=pkey(win);
+    if(wk===ak||(ak.length>=5&&wk.length>=4&&lev(wk,ak)<=1))return ak.length+4;
+  }
+  return 0;
+}
+function removeAlias(rest,alias){
+  const a=norm(alias);const pat=a.split('').filter(c=>c!==' '&&c!=='-').map(esc).join("[\\s\\-']*");
+  try{return rest.replace(new RegExp(pat,'i'),' ')}catch(e){return rest}
+}
+function scoreP(p,t,tsq){
+  let best=0,al=null;
+  for(const a of p.al){
+    if(has(t,tsq,a)){const s=10+squish(norm(a)).length;if(s>best){best=s;al=a}}
+  }
+  if(best) return {score:best,alias:al};
+  const toks=t.split(' ').filter(w=>w.length>=5&&LAT.test(w));
+  for(const a of p.al){const n=norm(a);if(!LAT.test(n)||n.includes(' '))continue;const asq=squish(n);if(asq.length<5)continue;
+    for(const w of toks){const d=lev(w,asq);if(d<=(asq.length<=6?1:2)){const s=5+asq.length-d*2;if(s>best){best=s;al=a}}}}
+  if(best)return {score:best,alias:al};
+  for(const a of p.al){const s=phonHit(t,a);if(s>best){best=s;al=a}}
+  return {score:best,alias:al};
+}
+function catHits(t,tsq){const out=[];for(const id in CATS){const ws=CATS[id][4].split('|');
+  if(ws.some(w=>has(t,tsq,w)))out.push(id)}return out}
+function subHit(t,tsq){for(const k in SUBS){if(SUBS[k].split('|').some(w=>has(t,tsq,w)))return k}return null}
+function typeWords(t){const o=[];
+  if(/sachet|சாஷே|சாசே|pouch|सैशे|पाउच/.test(t))o.push(['sachet']);
+  if(/bottle|பாட்டில்|बोतल|jar|ஜார்/.test(t))o.push(['bottle']);
+  if(/packet|pkt|பாக்கெட்|பாக்கட்|पैकेट/.test(t))o.push(['pack','sachet']);
+  if(/family|பேமிலி/.test(t))o.push(['family']);
+  return o}
+function extractSize(t){
+  t=t.replace(/(half|அரை|आधा)\s*(litre|liter|லிட்டர்|लीटर)/,' 500 ml ');
+  let size=null,rs=null;
+  const m=t.match(/(\d+(?:\.\d+)?)\s*(ml|மில்லி|மிலி|मिली|litres?|liters?|ltr|லிட்டர்|लीटर|kgs?|kilos?|கிலோ|किलो|grams?|gms?|gm|கிராம்|ग्राम|g|l)(?![a-z])/);
+  if(m){const n=parseFloat(m[1]),u=m[2];
+    if(/^(l|ltr|lit|லிட்|लीटर)/.test(u))size={v:Math.round(n*1000),u:'ml'};
+    else if(/^(ml|மில்லி|மிலி|மிலி|मिली)/.test(u))size={v:n,u:'ml'};
+    else if(/^(kg|kilo|கிலோ|किलो)/.test(u))size={v:Math.round(n*1000),u:'g'};
+    else size={v:n,u:'g'};
+    t=t.replace(m[0],' ');}
+  const R1=/(?:₹|(?<![a-z])rs\.?|rupees?|ரூபாய்|ரூபா|ரூ|रुपये|रुपए|रु)\s*(\d+)/, R2=/(\d+)\s*(?:₹|rs(?![a-z])|rupees?|ரூபாய்|ரூபா|ரூ|रुपये|रुपए|रु)/;
+  let r=t.match(R2)||t.match(R1); if(r){rs=parseInt(r[1]);t=t.replace(r[0],' ')}
+  return {size,rs,rest:t.replace(/\s+/g,' ').trim()};
+}
+function analyze(raw){
+  let t=numNorm(raw), tsq=squish(t);
+  const sc=P.map(p=>({p,...scoreP(p,t,tsq)})).filter(x=>x.score>0);
+  const cats=catHits(t,tsq), sub=subHit(t,tsq);
+  let cands=[],alias=null;
+  if(sc.length){const mx=Math.max(...sc.map(x=>x.score));const top=sc.filter(x=>x.score===mx);cands=top.map(x=>x.p);alias=top[0].alias;
+    if(cands.length>1&&cats.length){const f=cands.filter(p=>cats.includes(p.cat));if(f.length)cands=f}
+    if(cands.length>1&&sub){const f=cands.filter(p=>p.sub===sub);if(f.length)cands=f}}
+  let rest=t; if(alias){rest=removeAlias(rest,alias)}
+  const ex=extractSize(rest); let size=ex.size,rs=ex.rs; rest=ex.rest;
+  const pool=cands.length?cands:P.filter(p=>cats.includes(p.cat));
+  const nums=(rest.match(/\d+/g)||[]).map(Number);
+  if(!size){const n=nums.find(n=>n>=50&&pool.some(p=>p.variants.some(v=>v.s===n&&v.u!=='rs')));
+    if(n){const v=pool.flatMap(p=>p.variants).find(v=>v.s===n&&v.u!=='rs');size={v:n,u:v.u}}}
+  const qn=nums.find(n=>n>=1&&n<=99&&!(size&&n===size.v));
+  if(cands.length>1&&size){const f=cands.filter(p=>p.variants.some(v=>v.u===size.u&&v.s===size.v));if(f.length)cands=f}
+  return {raw,t,cands,cats,sub,size,rs,qty:qn||null,types:typeWords(t),rest};
+}
+function pickVariants(p,e){
+  let vs=p.variants;
+  if(e.types&&e.types.length){const f=vs.filter(v=>e.types.some(tp=>tp.some(x=>v.l.toLowerCase().includes(x))));if(f.length)vs=f}
+  if(e.size){const f=vs.filter(v=>v.u===e.size.u&&v.s===e.size.v);if(f.length)vs=f;else return {custom:e.size.v+' '+e.size.u}}
+  else if(e.rs!=null){const f=vs.filter(v=>v.p===e.rs);if(f.length)vs=f;else return {custom:'₹'+e.rs+' pack'}}
+  return {vs};
+}
+function candidateOf(raw){
+  const t=numNorm(raw);
+  const ex=extractSize(t);
+  const catw=Object.values(CATS).flatMap(c=>c[4].split('|'));
+  return ex.rest.split(' ').filter(w=>w&&!/^\d+$/.test(w)&&!STOP.includes(w)&&!STOPTA.some(s=>w.startsWith(s))&&!STOPHI.includes(w)&&!catw.includes(w)).join(' ').trim();
+}
+/*CORE-END*/
+
+/* ================= STATE ================= */
+const KEY='kettanga.v2';
+const DEFSTOCK=['p0|0','p0|1','p21|0','p21|1','p21|2','p71|0'];
+let state=load();
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s)return s}catch(e){}
+  const st={}; ['p0|0','p21|0','p21|1','p55|0'].forEach(k=>st[k]=1);
+  return {lang:'ta',log:[],stock:st,supplier:'',muted:false}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+
+/* ================= TEXT ================= */
+const S={
+en:{
+ sub:'Missed Sales Register · Voice Assistant',lostLbl:'Estimated loss',custLbl:'Customers left without buying today',
+ tabs:['Today','Missed','Order','Prices'],
+ w1:'Customer asks for something you don\'t have',w2:'Just tell me. I note it',w3:'I send the list to your supplier on WhatsApp',
+ wnote:'Tap Start once. After that you only talk. Say things like: “Horlicks ₹10 sachet not available, 2 customers”. At the end say: “Send to supplier”.',
+ listening:'Listening… speak now',thinking:'Understanding…',speaking:'Talking…',idle:'Tap the mic once',appSays:'Kettanga says',heard:'I heard: ',
+ ex:'Say: <b>“Boost 500 g bottle, 2 customers”</b> · to send: <b>“Send to supplier”</b>',
+ pickBrand:'Which brand?',pickVariant:'Which one?',pickProduct:'Which one?',confirmQ:'Is this correct?',yes:'YES',no:'NO',
+ askNumber:'Say the supplier\'s 10 digit WhatsApp number',confNumber:'Is this number correct?',
+ sendTitle:'Send to supplier',sendBtn:'Send on WhatsApp',sendHint:'Say: “Send to supplier”',noNew:'Nothing to send yet. Note items customers ask for.',
+ newItems:n=>n+' new item(s) customers asked for this week',
+ regSum:(c,l)=>c+' customers · ₹'+l+' lost (priced items)',register:'Register',orderTitle:'Ask supplier for (last 7 days)',
+ dt:['Date','Time','Item','Heard','Size','Qty','₹ Loss'],share:'Share lost-sale receipt',empty:'Nothing noted yet.',
+ supNum:'Supplier WhatsApp',changeNum:'Say “change number”',notSet:'Not saved yet',hot:'🔥 many asked',cust:n=>n+' customer'+(n>1?'s':''),
+ stockNote:'These are things you ALREADY keep (switch ON). When a customer asks for something that is OFF or not in this list, it is noted as a missed sale. Prices are approximate. Say “I keep Oreo” to switch on.',
+ foot:'Made in India · Independent student prototype. Not a government service.',clear:'Clear saved data',
+ typePh:'No mic? Type here…',
+ blocked:'The microphone is blocked. Click the lock icon next to the address bar → Microphone → Allow, then reload.',
+ fileWarn:'⚠️ You opened this as a file. Browsers block the microphone for files. Run START-KETTANGA.bat, or put the file on any https website (see instructions).',
+ nosr:'This browser cannot listen. Please use Chrome or Edge.',
+ // spoken
+ welcome:'Welcome. Tell me what customers asked for that you did not have. For example: Horlicks ten rupees sachet, two customers. When done, say: send to supplier.',
+ help:'Say the item and how many customers asked. Example: Boost 500 gram bottle, 2 customers. I will repeat it and you say yes. To send the list say: send to supplier. To delete the last one say: delete last. To hear today\'s total say: read summary.',
+ sPickBrand:(c,l)=>'Which brand of '+c+'? '+l+'. Say the brand name, or say don\'t know.',
+ sPickVariant:(n,l)=>n+'. Which one? '+l,sPickProduct:(l)=>'Which one? '+l,
+ sConfirm:(d,v,q)=>d+', '+v+'. '+q+' customer'+(q>1?'s':'')+' asked. Is that correct?',
+ saved:(d,q)=>'Noted. '+d+', '+q+'.',cancelled:'Okay, not saved.',
+ notFound:n=>'Sorry. I could not find a brand called '+n+'. Not noted. Please say it again.',
+ notUnder:'I did not understand. Please say the item name again.',
+ sayEnglish:'This brand is not in my list. Please say its name in English.',
+ checking:n=>'Checking '+n+' online…',needNet:'I need internet to check a new brand. Not noted.',
+ verified:n=>n+' found online as a real brand.',
+ inStock:d=>d+' is in your shop already, so I did not note it. If you really want to note it, say: note anyway.',
+ askNum:'Say the supplier\'s ten digit WhatsApp number. Or say skip to choose in WhatsApp.',
+ badNum:n=>'I heard '+n.length+' digits. Please say all ten digits again.',
+ confNum:n=>'The number is '+n.split('').join(' ')+'. Is that correct?',
+ useSaved:n=>'Send to the saved number '+n.split('').join(' ')+'? Say yes, or say no to change.',
+ opening:'Opening WhatsApp. Press send there.',noItems:'There is nothing to send yet.',
+ deleted:'Last entry deleted.',nothingDel:'Nothing to delete.',
+ sum:(c,l,n)=>'This week '+c+' customers asked for '+n+' new items. Loss about '+l+' rupees.',
+ stockOn:d=>d+' marked as kept in your shop.',stockOff:d=>d+' marked as not kept.',
+ muted:'Sound off',langSet:'English selected',micBlocked:'Microphone is blocked',
+ msg:{intro:'Hello 🙏 Customers asked for these items at my shop in the last 7 days. I do not keep them now. Please send price and availability:',outro:'Thank you.',line:(i,n,v,q)=>i+'. '+n+' – '+v+' – '+q+' customer(s)'}
+},
+ta:{
+ sub:'தவறவிட்ட விற்பனை பதிவு · குரல் உதவி',lostLbl:'மொத்த இழப்பு ரூபாய்',custLbl:'இன்று வாங்காமல் சென்றவர்கள்',
+ tabs:['இன்று','இல்லாதவை','ஆர்டர்','விலைகள்'],
+ w1:'வாடிக்கையாளர் கேட்கிறார், உங்களிடம் இல்லை',w2:'என்னிடம் சொல்லுங்கள், நான் எழுதிக்கொள்கிறேன்',w3:'பட்டியலை சப்ளையருக்கு வாட்ஸ்அப்பில் அனுப்புவேன்',
+ wnote:'ஒரு முறை “தொடங்கு” தொடுங்கள். அப்புறம் பேசினால் போதும். உதாரணம்: “ஹார்லிக்ஸ் 10 ரூபாய் பாக்கெட் இல்ல, 2 பேர்”. முடிவில்: “சப்ளையருக்கு அனுப்பு”.',
+ listening:'கேட்கிறேன்… பேசுங்கள்',thinking:'புரிந்துகொள்கிறேன்…',speaking:'சொல்கிறேன்…',idle:'மைக்கை ஒருமுறை தொடுங்கள்',appSays:'கெட்டாங்கா சொல்கிறது',heard:'கேட்டது: ',
+ ex:'இப்படி சொல்லுங்கள்: <b>“பூஸ்ட் 500 கிராம் பாட்டில், 2 பேர்”</b> · அனுப்ப: <b>“சப்ளையருக்கு அனுப்பு”</b>',
+ pickBrand:'எந்த பிராண்ட்?',pickVariant:'எது?',pickProduct:'எது?',confirmQ:'சரியா?',yes:'ஆமா',no:'இல்ல',
+ askNumber:'சப்ளையரின் 10 இலக்க வாட்ஸ்அப் எண்ணை சொல்லுங்கள்',confNumber:'இந்த எண் சரியா?',
+ sendTitle:'சப்ளையருக்கு அனுப்பு',sendBtn:'வாட்ஸ்அப்பில் அனுப்பு',sendHint:'சொல்லுங்கள்: “சப்ளையருக்கு அனுப்பு”',noNew:'அனுப்ப இன்னும் எதுவுமில்லை. கஸ்டமர் கேட்டதை சொல்லுங்கள்.',
+ newItems:n=>'இந்த வாரம் '+n+' புதிய பொருட்கள் கேட்டிருக்கிறார்கள்',
+ regSum:(c,l)=>c+' பேர் · ₹'+l+' இழப்பு (விலை உள்ளவை)',register:'பதிவு',orderTitle:'சப்ளையரிடம் கேட்க (கடந்த 7 நாள்)',
+ dt:['தேதி','நேரம்','பொருள்','கேட்டது','அளவு','எண்','₹ இழப்பு'],share:'இழப்பு ரசீதை பகிர்',empty:'இன்னும் எதுவும் பதிவாகவில்லை.',
+ supNum:'சப்ளையர் வாட்ஸ்அப்',changeNum:'“எண்ணை மாற்று” என்று சொல்லுங்கள்',notSet:'இன்னும் சேமிக்கவில்லை',hot:'🔥 நிறைய பேர் கேட்டாங்க',cust:n=>n+' பேர்',
+ stockNote:'இவை உங்கள் கடையில் ஏற்கனவே இருப்பவை (ON). கஸ்டமர் கேட்ட பொருள் இங்கே OFF-ஆக இருந்தால் அல்லது பட்டியலில் இல்லையென்றால் மட்டுமே இழப்பாக பதிவாகும். விலைகள் தோராயம். “ஓரியோ இருக்கு” என்று சொல்லி ON செய்யலாம்.',
+ foot:'இந்தியாவில் உருவானது · சுயாதீன மாணவர் மாதிரி. அரசு சேவை அல்ல.',clear:'சேமித்ததை அழி',
+ typePh:'மைக் இல்லையா? இங்கே டைப் செய்யுங்கள்…',
+ blocked:'மைக் தடுக்கப்பட்டுள்ளது. முகவரிக்கு அருகில் உள்ள பூட்டு படம் → Microphone → Allow, பிறகு பக்கத்தை reload செய்யுங்கள்.',
+ fileWarn:'⚠️ இதை ஃபைலாக திறந்துள்ளீர்கள். ஃபைலில் மைக் தடுக்கப்படும். START-KETTANGA.bat ஐ இயக்குங்கள் அல்லது https இணையதளத்தில் வையுங்கள்.',
+ nosr:'இந்த பிரவுசரில் குரல் வேலை செய்யாது. Chrome அல்லது Edge பயன்படுத்துங்கள்.',
+ welcome:'வணக்கம். கடையில் இல்லாததால் கஸ்டமர் கேட்டதை சொல்லுங்கள். உதாரணம்: ஹார்லிக்ஸ் பத்து ரூபாய் பாக்கெட், ரெண்டு பேர். முடிந்ததும் சொல்லுங்கள்: சப்ளையருக்கு அனுப்பு.',
+ help:'பொருளின் பெயரையும் எத்தனை பேர் கேட்டாங்கன்னும் சொல்லுங்கள். உதாரணம்: பூஸ்ட் 500 கிராம் பாட்டில், 2 பேர். நான் திருப்பிச் சொல்வேன், நீங்கள் ஆமா என்று சொல்லுங்கள். பட்டியலை அனுப்ப: சப்ளையருக்கு அனுப்பு. கடைசியை நீக்க: கடைசியை நீக்கு. மொத்தம் கேட்க: சொல்லு.',
+ sPickBrand:(c,l)=>c+' எந்த பிராண்ட்? '+l+'. பிராண்ட் பெயரை சொல்லுங்கள், தெரியாது என்றும் சொல்லலாம்.',
+ sPickVariant:(n,l)=>n+'. எது? '+l,sPickProduct:(l)=>'எது? '+l,
+ sConfirm:(d,v,q)=>d+', '+v+'. '+q+' பேர் கேட்டாங்க. சரியா?',
+ saved:(d,q)=>'எழுதிக்கொண்டேன். '+d+', '+q+' பேர்.',cancelled:'சரி, பதிவு செய்யவில்லை.',
+ notFound:n=>'மன்னிக்கவும். '+n+' என்ற பிராண்ட் கிடைக்கவில்லை. பதிவு செய்யவில்லை. திரும்பச் சொல்லுங்கள்.',
+ notUnder:'புரியவில்லை. பொருளின் பெயரை திரும்பச் சொல்லுங்கள்.',
+ sayEnglish:'இந்த பிராண்ட் என் பட்டியலில் இல்லை. அதன் பெயரை ஆங்கிலத்தில் சொல்லுங்கள்.',
+ checking:n=>n+' இணையத்தில் சரிபார்க்கிறேன்…',needNet:'புதிய பிராண்டை சரிபார்க்க இணையம் வேண்டும். பதிவு செய்யவில்லை.',
+ verified:n=>n+' உண்மையான பிராண்ட் என்று இணையத்தில் கிடைத்தது.',
+ inStock:d=>d+' உங்கள் கடையில் ஏற்கனவே இருக்கிறது, அதனால் பதிவு செய்யவில்லை. அப்படியும் பதிவு செய்ய, பதிவு செய் என்று சொல்லுங்கள்.',
+ askNum:'சப்ளையரின் பத்து இலக்க வாட்ஸ்அப் எண்ணை சொல்லுங்கள். அல்லது வாட்ஸ்அப்பில் தேர்வு செய்ய, வேண்டாம் என்று சொல்லுங்கள்.',
+ badNum:n=>n.length+' இலக்கம் தான் கேட்டது. பத்து இலக்கமும் திரும்பச் சொல்லுங்கள்.',
+ confNum:n=>'எண்: '+n.split('').join(' ')+'. சரியா?',
+ useSaved:n=>'சேமித்த எண் '+n.split('').join(' ')+' க்கு அனுப்பவா? ஆமா என்று சொல்லுங்கள், மாற்ற இல்ல என்று சொல்லுங்கள்.',
+ opening:'வாட்ஸ்அப் திறக்கிறேன். அங்கே அனுப்பு அழுத்துங்கள்.',noItems:'அனுப்ப இன்னும் எதுவுமில்லை.',
+ deleted:'கடைசி பதிவு நீக்கப்பட்டது.',nothingDel:'நீக்க எதுவுமில்லை.',
+ sum:(c,l,n)=>'இந்த வாரம் '+c+' பேர் '+n+' புதிய பொருட்கள் கேட்டாங்க. இழப்பு சுமார் '+l+' ரூபாய்.',
+ stockOn:d=>d+' கடையில் இருப்பதாக குறித்தேன்.',stockOff:d=>d+' இல்லை என்று குறித்தேன்.',
+ muted:'ஒலி நிறுத்தம்',langSet:'தமிழ் தேர்வு',micBlocked:'மைக் தடுக்கப்பட்டுள்ளது',
+ msg:{intro:'வணக்கம் 🙏 Hello! கடந்த 7 நாட்களில் என் கடையில் வாடிக்கையாளர்கள் இந்த பொருட்களை கேட்டார்கள். இப்போது என்னிடம் இல்லை. Please send price & availability:',outro:'நன்றி / Thank you.',line:(i,n,v,q)=>i+'. '+n+' – '+v+' – '+q+' பேர்'}
+},
+hi:{
+ sub:'छूटी बिक्री रजिस्टर · आवाज़ सहायक',lostLbl:'अनुमानित नुकसान',custLbl:'आज बिना खरीदे लौटे ग्राहक',
+ tabs:['आज','छूटा','ऑर्डर','दाम'],
+ w1:'ग्राहक ऐसा सामान माँगता है जो आपके पास नहीं',w2:'बस मुझे बोलिए, मैं लिख लूँगा',w3:'लिस्ट सप्लायर को व्हाट्सएप पर भेजूँगा',
+ wnote:'एक बार “शुरू” दबाइए। फिर सिर्फ बोलिए। जैसे: “हॉर्लिक्स ₹10 पाउच नहीं था, 2 ग्राहक”. अंत में बोलिए: “सप्लायर को भेजो”.',
+ listening:'सुन रहा हूँ… बोलिए',thinking:'समझ रहा हूँ…',speaking:'बोल रहा हूँ…',idle:'माइक एक बार दबाइए',appSays:'केट्टांगा कहता है',heard:'सुना: ',
+ ex:'ऐसे बोलिए: <b>“बूस्ट 500 ग्राम बोतल, 2 ग्राहक”</b> · भेजने के लिए: <b>“सप्लायर को भेजो”</b>',
+ pickBrand:'कौन सा ब्रांड?',pickVariant:'कौन सा?',pickProduct:'कौन सा?',confirmQ:'सही है?',yes:'हाँ',no:'नहीं',
+ askNumber:'सप्लायर का 10 अंकों का व्हाट्सएप नंबर बोलिए',confNumber:'क्या यह नंबर सही है?',
+ sendTitle:'सप्लायर को भेजें',sendBtn:'व्हाट्सएप पर भेजें',sendHint:'बोलिए: “सप्लायर को भेजो”',noNew:'अभी भेजने को कुछ नहीं। ग्राहक ने जो माँगा वह बोलिए।',
+ newItems:n=>'इस हफ्ते '+n+' नई चीज़ें माँगी गईं',
+ regSum:(c,l)=>c+' ग्राहक · ₹'+l+' नुकसान',register:'रजिस्टर',orderTitle:'सप्लायर से माँगें (पिछले 7 दिन)',
+ dt:['तारीख','समय','सामान','सुना','साइज़','संख्या','₹ नुकसान'],share:'नुकसान रसीद भेजें',empty:'अभी कुछ दर्ज नहीं।',
+ supNum:'सप्लायर व्हाट्सएप',changeNum:'“नंबर बदलो” बोलिए',notSet:'अभी सेव नहीं',hot:'🔥 कई ने माँगा',cust:n=>n+' ग्राहक',
+ stockNote:'ये वो चीज़ें हैं जो आपके पास पहले से हैं (ON)। जो OFF है या लिस्ट में नहीं, उसे माँगने पर ही नुकसान दर्ज होगा। दाम अनुमानित हैं। “ओरियो है” बोलकर ON करें।',
+ foot:'भारत में बना · स्वतंत्र छात्र प्रोटोटाइप। सरकारी सेवा नहीं।',clear:'सेव डेटा मिटाएँ',
+ typePh:'माइक नहीं? यहाँ टाइप करें…',
+ blocked:'माइक बंद है। एड्रेस बार के पास ताला आइकन → Microphone → Allow, फिर रीलोड करें।',
+ fileWarn:'⚠️ आपने इसे फ़ाइल की तरह खोला है। फ़ाइल में माइक बंद रहता है। START-KETTANGA.bat चलाएँ या https वेबसाइट पर रखें।',
+ nosr:'यह ब्राउज़र सुन नहीं सकता। Chrome या Edge इस्तेमाल करें।',
+ welcome:'नमस्ते। जो सामान ग्राहक ने माँगा और आपके पास नहीं था, वह बोलिए। जैसे: हॉर्लिक्स दस रुपये का पाउच, दो ग्राहक। अंत में बोलिए: सप्लायर को भेजो।',
+ help:'सामान का नाम और कितने ग्राहकों ने माँगा बोलिए। जैसे: बूस्ट पाँच सौ ग्राम बोतल, दो ग्राहक। मैं दोहराऊँगा, आप हाँ बोलिए। लिस्ट भेजने के लिए: सप्लायर को भेजो। आखिरी हटाने के लिए: आखिरी हटाओ।',
+ sPickBrand:(c,l)=>c+' का कौन सा ब्रांड? '+l+'. ब्रांड का नाम बोलिए, या पता नहीं बोलिए।',
+ sPickVariant:(n,l)=>n+'. कौन सा? '+l,sPickProduct:(l)=>'कौन सा? '+l,
+ sConfirm:(d,v,q)=>d+', '+v+'. '+q+' ग्राहक ने माँगा। सही है?',
+ saved:(d,q)=>'लिख लिया। '+d+', '+q+' ग्राहक।',cancelled:'ठीक है, सेव नहीं किया।',
+ notFound:n=>'माफ़ कीजिए। '+n+' नाम का ब्रांड नहीं मिला। दर्ज नहीं किया। फिर से बोलिए।',
+ notUnder:'समझ नहीं आया। सामान का नाम फिर बोलिए।',
+ sayEnglish:'यह ब्रांड मेरी लिस्ट में नहीं है। कृपया उसका नाम अंग्रेज़ी में बोलिए।',
+ checking:n=>n+' इंटरनेट पर जाँच रहा हूँ…',needNet:'नया ब्रांड जाँचने के लिए इंटरनेट चाहिए। दर्ज नहीं किया।',
+ verified:n=>n+' असली ब्रांड मिला।',
+ inStock:d=>d+' आपके पास पहले से है, इसलिए दर्ज नहीं किया। फिर भी दर्ज करना हो तो बोलिए: दर्ज करो।',
+ askNum:'सप्लायर का दस अंकों का व्हाट्सएप नंबर बोलिए। या व्हाट्सएप में चुनने के लिए, छोड़ो बोलिए।',
+ badNum:n=>'मैंने '+n.length+' अंक सुने। दसों अंक फिर बोलिए।',
+ confNum:n=>'नंबर: '+n.split('').join(' ')+'. सही है?',
+ useSaved:n=>'सेव किए नंबर '+n.split('').join(' ')+' पर भेजूँ? हाँ बोलिए, बदलने के लिए नहीं बोलिए।',
+ opening:'व्हाट्सएप खोल रहा हूँ। वहाँ भेजें दबाइए।',noItems:'भेजने को अभी कुछ नहीं।',
+ deleted:'आखिरी एंट्री हटा दी।',nothingDel:'हटाने को कुछ नहीं।',
+ sum:(c,l,n)=>'इस हफ्ते '+c+' ग्राहकों ने '+n+' नई चीज़ें माँगी। नुकसान लगभग '+l+' रुपये।',
+ stockOn:d=>d+' आपके पास है, ऐसा दर्ज किया।',stockOff:d=>d+' नहीं है, ऐसा दर्ज किया।',
+ muted:'आवाज़ बंद',langSet:'हिन्दी चुनी',micBlocked:'माइक बंद है',
+ msg:{intro:'नमस्ते 🙏 Hello! पिछले 7 दिनों में मेरी दुकान पर ग्राहकों ने ये सामान माँगा। अभी मेरे पास नहीं है। Please send price & availability:',outro:'धन्यवाद / Thank you.',line:(i,n,v,q)=>i+'. '+n+' – '+v+' – '+q+' ग्राहक'}
+}};
+S.te={...S.en,
+ sub:'మిస్ అయిన అమ్మకాల రిజిస్టర్ · వాయిస్ అసిస్టెంట్',lostLbl:'అంచనా నష్టం',custLbl:'ఈ రోజు కొనకుండా వెళ్లినవారు',
+ tabs:['ఈ రోజు','లేనివి','ఆర్డర్','ధరలు'],
+ w1:'కస్టమర్ అడిగింది మీ దగ్గర లేదు',w2:'నాకు చెప్పండి, నేను రాసుకుంటాను',w3:'జాబితాను సప్లయర్‌కు వాట్సాప్‌లో పంపుతాను',
+ wnote:'ఒక్కసారి “మొదలుపెట్టు” నొక్కండి. తర్వాత మాట్లాడితే చాలు. ఉదాహరణ: “హార్లిక్స్ పది రూపాయల సాషే లేదు, ఇద్దరు”. చివరిలో: “సప్లయర్‌కు పంపు”.',
+ listening:'వింటున్నాను… చెప్పండి',thinking:'అర్థం చేసుకుంటున్నాను…',speaking:'చెబుతున్నాను…',idle:'మైక్ ఒకసారి నొక్కండి',appSays:'కెట్టాంగా చెబుతోంది',heard:'విన్నది: ',
+ ex:'ఇలా చెప్పండి: <b>“బూస్ట్ 500 గ్రాముల బాటిల్, ఇద్దరు”</b> · పంపడానికి: <b>“సప్లయర్‌కు పంపు”</b>',
+ pickBrand:'ఏ బ్రాండ్?',pickVariant:'ఏది?',pickProduct:'ఏది?',confirmQ:'సరైనదేనా?',yes:'అవును',no:'కాదు',
+ askNumber:'సప్లయర్ 10 అంకెల వాట్సాప్ నంబర్ చెప్పండి',confNumber:'ఈ నంబర్ సరైనదేనా?',
+ sendTitle:'సప్లయర్‌కు పంపండి',sendBtn:'వాట్సాప్‌లో పంపండి',sendHint:'చెప్పండి: “సప్లయర్‌కు పంపు”',noNew:'పంపడానికి ఇంకా ఏమీ లేదు. కస్టమర్ అడిగినవి చెప్పండి.',
+ newItems:n=>'ఈ వారం '+n+' కొత్త వస్తువులు అడిగారు',
+ regSum:(c,l)=>c+' మంది · ₹'+l+' నష్టం',register:'రిజిస్టర్',orderTitle:'సప్లయర్‌ను అడగాల్సినవి (గత 7 రోజులు)',
+ dt:['తేదీ','సమయం','వస్తువు','విన్నది','సైజు','సంఖ్య','₹ నష్టం'],share:'నష్టం రసీదు పంపండి',empty:'ఇంకా ఏమీ నమోదు కాలేదు.',
+ supNum:'సప్లయర్ వాట్సాప్',changeNum:'“నంబర్ మార్చు” అని చెప్పండి',notSet:'ఇంకా సేవ్ చేయలేదు',hot:'🔥 చాలామంది అడిగారు',cust:n=>n+' మంది',
+ stockNote:'ఇవి మీ షాపులో ఇప్పటికే ఉన్నవి (ON). కస్టమర్ అడిగినది OFF లో ఉంటే లేదా జాబితాలో లేకపోతే మాత్రమే నష్టంగా నమోదవుతుంది. ధరలు సుమారు.',
+ foot:'భారతదేశంలో తయారైంది · స్వతంత్ర విద్యార్థి ప్రోటోటైప్. ప్రభుత్వ సేవ కాదు.',clear:'సేవ్ చేసిన డేటా తొలగించు',
+ typePh:'మైక్ లేదా? ఇక్కడ టైప్ చేయండి…',
+ blocked:'మైక్ బ్లాక్ అయింది. అడ్రస్ బార్ దగ్గర తాళం గుర్తు → Microphone → Allow, తర్వాత రీలోడ్ చేయండి.',
+ nosr:'ఈ బ్రౌజర్ వినలేదు. Chrome లేదా Edge వాడండి.',
+ fileWarn:'⚠️ మీరు దీన్ని ఫైల్‌గా తెరిచారు. ఫైల్‌లో మైక్ బ్లాక్ అవుతుంది. START-KETTANGA.bat నడపండి లేదా https సైట్‌లో పెట్టండి.',
+ welcome:'నమస్కారం. మీ షాపులో లేనందున కస్టమర్ అడిగినవి చెప్పండి. ఉదాహరణ: హార్లిక్స్ పది రూపాయల సాషే, ఇద్దరు. పూర్తయ్యాక చెప్పండి: సప్లయర్‌కు పంపు.',
+ help:'వస్తువు పేరు, ఎంతమంది అడిగారో చెప్పండి. ఉదాహరణ: బూస్ట్ ఐదు వందల గ్రాముల బాటిల్, ఇద్దరు. నేను తిరిగి చెబుతాను, మీరు అవును అనండి. జాబితా పంపడానికి: సప్లయర్‌కు పంపు. చివరిది తొలగించడానికి: చివరిది తొలగించు.',
+ sPickBrand:(c,l)=>c+' ఏ బ్రాండ్? '+l+'. బ్రాండ్ పేరు చెప్పండి, లేదా తెలియదు అనండి.',
+ sPickVariant:(n,l)=>n+'. ఏది? '+l,sPickProduct:l=>'ఏది? '+l,
+ sConfirm:(d,v,q)=>d+', '+v+'. '+q+' మంది అడిగారు. సరైనదేనా?',
+ saved:(d,q)=>'రాసుకున్నాను. '+d+', '+q+' మంది.',cancelled:'సరే, సేవ్ చేయలేదు.',
+ notFound:n=>'క్షమించండి. '+n+' అనే బ్రాండ్ దొరకలేదు. నమోదు చేయలేదు. మళ్లీ చెప్పండి.',
+ notUnder:'అర్థం కాలేదు. వస్తువు పేరు మళ్లీ చెప్పండి.',
+ sayEnglish:'ఈ బ్రాండ్ నా జాబితాలో లేదు. దయచేసి దాని పేరు ఇంగ్లీష్‌లో చెప్పండి.',
+ checking:n=>n+' ఇంటర్నెట్‌లో చూస్తున్నాను…',needNet:'కొత్త బ్రాండ్ చూడడానికి ఇంటర్నెట్ కావాలి. నమోదు చేయలేదు.',
+ verified:n=>n+' నిజమైన బ్రాండ్‌గా దొరికింది.',
+ inStock:d=>d+' మీ షాపులో ఇప్పటికే ఉంది, అందుకే నమోదు చేయలేదు. అయినా నమోదు చేయాలంటే: నమోదు చేయి అనండి.',
+ askNum:'సప్లయర్ పది అంకెల వాట్సాప్ నంబర్ చెప్పండి. లేదా వాట్సాప్‌లో ఎంచుకోవడానికి, వద్దు అనండి.',
+ badNum:n=>n.length+' అంకెలే విన్నాను. పది అంకెలూ మళ్లీ చెప్పండి.',
+ confNum:n=>'నంబర్: '+n.split('').join(' ')+'. సరైనదేనా?',
+ useSaved:n=>'సేవ్ చేసిన నంబర్ '+n.split('').join(' ')+' కు పంపమంటారా? అవును అనండి, మార్చడానికి కాదు అనండి.',
+ opening:'వాట్సాప్ తెరుస్తున్నాను. అక్కడ పంపు నొక్కండి.',noItems:'పంపడానికి ఇంకా ఏమీ లేదు.',
+ deleted:'చివరి నమోదు తొలగించాను.',nothingDel:'తొలగించడానికి ఏమీ లేదు.',
+ sum:(c,l,n)=>'ఈ వారం '+c+' మంది '+n+' కొత్త వస్తువులు అడిగారు. నష్టం సుమారు '+l+' రూపాయలు.',
+ stockOn:d=>d+' షాపులో ఉన్నట్లు గుర్తించాను.',stockOff:d=>d+' లేనట్లు గుర్తించాను.',
+ muted:'శబ్దం ఆపివేశాను',langSet:'తెలుగు ఎంచుకున్నారు',micBlocked:'మైక్ బ్లాక్ అయింది',
+ msg:{intro:'నమస్కారం 🙏 Hello! గత 7 రోజుల్లో నా షాపులో కస్టమర్లు ఈ వస్తువులు అడిగారు. ప్రస్తుతం నా దగ్గర లేవు. Please send price & availability:',outro:'ధన్యవాదాలు / Thank you.',line:(i,n,v,q)=>i+'. '+n+' – '+v+' – '+q+' మంది'}
+};
+S.kn={...S.en,
+ sub:'ತಪ್ಪಿದ ಮಾರಾಟ ರಿಜಿಸ್ಟರ್ · ಧ್ವನಿ ಸಹಾಯಕ',lostLbl:'ಅಂದಾಜು ನಷ್ಟ',custLbl:'ಇಂದು ಖರೀದಿಸದೆ ಹೋದವರು',
+ tabs:['ಇಂದು','ಇಲ್ಲದವು','ಆರ್ಡರ್','ಬೆಲೆ'],
+ w1:'ಗ್ರಾಹಕರು ಕೇಳಿದ್ದು ನಿಮ್ಮ ಬಳಿ ಇಲ್ಲ',w2:'ನನಗೆ ಹೇಳಿ, ನಾನು ಬರೆದುಕೊಳ್ಳುತ್ತೇನೆ',w3:'ಪಟ್ಟಿಯನ್ನು ಸಪ್ಲೈಯರ್‌ಗೆ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಳುಹಿಸುತ್ತೇನೆ',
+ wnote:'ಒಮ್ಮೆ “ಶುರು” ಒತ್ತಿ. ನಂತರ ಮಾತನಾಡಿದರೆ ಸಾಕು. ಉದಾಹರಣೆ: “ಹಾರ್ಲಿಕ್ಸ್ ಹತ್ತು ರೂಪಾಯಿ ಸ್ಯಾಚೆ ಇಲ್ಲ, ಇಬ್ಬರು”. ಕೊನೆಗೆ: “ಸಪ್ಲೈಯರ್‌ಗೆ ಕಳುಹಿಸು”.',
+ listening:'ಕೇಳುತ್ತಿದ್ದೇನೆ… ಮಾತನಾಡಿ',thinking:'ಅರ್ಥಮಾಡಿಕೊಳ್ಳುತ್ತಿದ್ದೇನೆ…',speaking:'ಹೇಳುತ್ತಿದ್ದೇನೆ…',idle:'ಮೈಕ್ ಒಮ್ಮೆ ಒತ್ತಿ',appSays:'ಕೆಟ್ಟಂಗ ಹೇಳುತ್ತಿದೆ',heard:'ಕೇಳಿದ್ದು: ',
+ ex:'ಹೀಗೆ ಹೇಳಿ: <b>“ಬೂಸ್ಟ್ 500 ಗ್ರಾಂ ಬಾಟಲ್, ಇಬ್ಬರು”</b> · ಕಳುಹಿಸಲು: <b>“ಸಪ್ಲೈಯರ್‌ಗೆ ಕಳುಹಿಸು”</b>',
+ pickBrand:'ಯಾವ ಬ್ರಾಂಡ್?',pickVariant:'ಯಾವುದು?',pickProduct:'ಯಾವುದು?',confirmQ:'ಸರಿಯೇ?',yes:'ಹೌದು',no:'ಇಲ್ಲ',
+ askNumber:'ಸಪ್ಲೈಯರ್‌ನ 10 ಅಂಕಿಯ ವಾಟ್ಸಾಪ್ ಸಂಖ್ಯೆ ಹೇಳಿ',confNumber:'ಈ ಸಂಖ್ಯೆ ಸರಿಯೇ?',
+ sendTitle:'ಸಪ್ಲೈಯರ್‌ಗೆ ಕಳುಹಿಸಿ',sendBtn:'ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಕಳುಹಿಸಿ',sendHint:'ಹೇಳಿ: “ಸಪ್ಲೈಯರ್‌ಗೆ ಕಳುಹಿಸು”',noNew:'ಕಳುಹಿಸಲು ಇನ್ನೂ ಏನೂ ಇಲ್ಲ. ಗ್ರಾಹಕರು ಕೇಳಿದ್ದನ್ನು ಹೇಳಿ.',
+ newItems:n=>'ಈ ವಾರ '+n+' ಹೊಸ ವಸ್ತುಗಳನ್ನು ಕೇಳಿದ್ದಾರೆ',
+ regSum:(c,l)=>c+' ಜನ · ₹'+l+' ನಷ್ಟ',register:'ರಿಜಿಸ್ಟರ್',orderTitle:'ಸಪ್ಲೈಯರ್‌ನನ್ನು ಕೇಳಬೇಕಾದವು (ಕಳೆದ 7 ದಿನ)',
+ dt:['ದಿನಾಂಕ','ಸಮಯ','ವಸ್ತು','ಕೇಳಿದ್ದು','ಗಾತ್ರ','ಸಂಖ್ಯೆ','₹ ನಷ್ಟ'],share:'ನಷ್ಟ ರಸೀದಿ ಕಳುಹಿಸಿ',empty:'ಇನ್ನೂ ಏನೂ ದಾಖಲಾಗಿಲ್ಲ.',
+ supNum:'ಸಪ್ಲೈಯರ್ ವಾಟ್ಸಾಪ್',changeNum:'“ಸಂಖ್ಯೆ ಬದಲಿಸು” ಎಂದು ಹೇಳಿ',notSet:'ಇನ್ನೂ ಉಳಿಸಿಲ್ಲ',hot:'🔥 ಹಲವರು ಕೇಳಿದ್ದಾರೆ',cust:n=>n+' ಜನ',
+ stockNote:'ಇವು ನಿಮ್ಮ ಅಂಗಡಿಯಲ್ಲಿ ಈಗಾಗಲೇ ಇರುವವು (ON). ಗ್ರಾಹಕರು ಕೇಳಿದ್ದು OFF ಆಗಿದ್ದರೆ ಅಥವಾ ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲದಿದ್ದರೆ ಮಾತ್ರ ನಷ್ಟವಾಗಿ ದಾಖಲಾಗುತ್ತದೆ. ಬೆಲೆಗಳು ಅಂದಾಜು.',
+ foot:'ಭಾರತದಲ್ಲಿ ತಯಾರಾಗಿದೆ · ಸ್ವತಂತ್ರ ವಿದ್ಯಾರ್ಥಿ ಮಾದರಿ. ಸರ್ಕಾರಿ ಸೇವೆ ಅಲ್ಲ.',clear:'ಉಳಿಸಿದ ಡೇಟಾ ಅಳಿಸಿ',
+ typePh:'ಮೈಕ್ ಇಲ್ಲವೇ? ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ…',
+ blocked:'ಮೈಕ್ ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ. ವಿಳಾಸ ಪಟ್ಟಿಯ ಪಕ್ಕದ ಬೀಗ ಚಿಹ್ನೆ → Microphone → Allow, ನಂತರ ರೀಲೋಡ್ ಮಾಡಿ.',
+ nosr:'ಈ ಬ್ರೌಸರ್ ಕೇಳಲಾರದು. Chrome ಅಥವಾ Edge ಬಳಸಿ.',
+ fileWarn:'⚠️ ನೀವು ಇದನ್ನು ಫೈಲ್ ಆಗಿ ತೆರೆದಿದ್ದೀರಿ. ಫೈಲ್‌ನಲ್ಲಿ ಮೈಕ್ ನಿರ್ಬಂಧಿತ. START-KETTANGA.bat ಚಲಾಯಿಸಿ ಅಥವಾ https ಸೈಟ್‌ನಲ್ಲಿ ಇಡಿ.',
+ welcome:'ನಮಸ್ಕಾರ. ನಿಮ್ಮ ಅಂಗಡಿಯಲ್ಲಿ ಇಲ್ಲದ್ದರಿಂದ ಗ್ರಾಹಕರು ಕೇಳಿದ್ದನ್ನು ಹೇಳಿ. ಉದಾಹರಣೆ: ಹಾರ್ಲಿಕ್ಸ್ ಹತ್ತು ರೂಪಾಯಿ ಸ್ಯಾಚೆ, ಇಬ್ಬರು. ಮುಗಿದ ಮೇಲೆ ಹೇಳಿ: ಸಪ್ಲೈಯರ್‌ಗೆ ಕಳುಹಿಸು.',
+ help:'ವಸ್ತುವಿನ ಹೆಸರು ಮತ್ತು ಎಷ್ಟು ಜನ ಕೇಳಿದರು ಎಂದು ಹೇಳಿ. ಉದಾಹರಣೆ: ಬೂಸ್ಟ್ ಐನೂರು ಗ್ರಾಂ ಬಾಟಲ್, ಇಬ್ಬರು. ನಾನು ಮರಳಿ ಹೇಳುತ್ತೇನೆ, ನೀವು ಹೌದು ಎನ್ನಿ. ಪಟ್ಟಿ ಕಳುಹಿಸಲು: ಸಪ್ಲೈಯರ್‌ಗೆ ಕಳುಹಿಸು. ಕೊನೆಯದನ್ನು ತೆಗೆಯಲು: ಕೊನೆಯದು ಅಳಿಸು.',
+ sPickBrand:(c,l)=>c+' ಯಾವ ಬ್ರಾಂಡ್? '+l+'. ಬ್ರಾಂಡ್ ಹೆಸರು ಹೇಳಿ, ಅಥವಾ ಗೊತ್ತಿಲ್ಲ ಎನ್ನಿ.',
+ sPickVariant:(n,l)=>n+'. ಯಾವುದು? '+l,sPickProduct:l=>'ಯಾವುದು? '+l,
+ sConfirm:(d,v,q)=>d+', '+v+'. '+q+' ಜನ ಕೇಳಿದರು. ಸರಿಯೇ?',
+ saved:(d,q)=>'ಬರೆದುಕೊಂಡೆ. '+d+', '+q+' ಜನ.',cancelled:'ಸರಿ, ಉಳಿಸಿಲ್ಲ.',
+ notFound:n=>'ಕ್ಷಮಿಸಿ. '+n+' ಎಂಬ ಬ್ರಾಂಡ್ ಸಿಗಲಿಲ್ಲ. ದಾಖಲಿಸಿಲ್ಲ. ಮತ್ತೆ ಹೇಳಿ.',
+ notUnder:'ಅರ್ಥವಾಗಲಿಲ್ಲ. ವಸ್ತುವಿನ ಹೆಸರು ಮತ್ತೆ ಹೇಳಿ.',
+ sayEnglish:'ಈ ಬ್ರಾಂಡ್ ನನ್ನ ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲ. ದಯವಿಟ್ಟು ಅದರ ಹೆಸರನ್ನು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಹೇಳಿ.',
+ checking:n=>n+' ಇಂಟರ್ನೆಟ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸುತ್ತಿದ್ದೇನೆ…',needNet:'ಹೊಸ ಬ್ರಾಂಡ್ ಪರಿಶೀಲಿಸಲು ಇಂಟರ್ನೆಟ್ ಬೇಕು. ದಾಖಲಿಸಿಲ್ಲ.',
+ verified:n=>n+' ನಿಜವಾದ ಬ್ರಾಂಡ್ ಎಂದು ಸಿಕ್ಕಿತು.',
+ inStock:d=>d+' ನಿಮ್ಮ ಅಂಗಡಿಯಲ್ಲಿ ಈಗಾಗಲೇ ಇದೆ, ಆದ್ದರಿಂದ ದಾಖಲಿಸಿಲ್ಲ. ಆದರೂ ದಾಖಲಿಸಲು: ದಾಖಲಿಸು ಎನ್ನಿ.',
+ askNum:'ಸಪ್ಲೈಯರ್‌ನ ಹತ್ತು ಅಂಕಿಯ ವಾಟ್ಸಾಪ್ ಸಂಖ್ಯೆ ಹೇಳಿ. ಅಥವಾ ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಆರಿಸಲು, ಬೇಡ ಎನ್ನಿ.',
+ badNum:n=>n.length+' ಅಂಕಿ ಮಾತ್ರ ಕೇಳಿಸಿತು. ಹತ್ತೂ ಅಂಕಿ ಮತ್ತೆ ಹೇಳಿ.',
+ confNum:n=>'ಸಂಖ್ಯೆ: '+n.split('').join(' ')+'. ಸರಿಯೇ?',
+ useSaved:n=>'ಉಳಿಸಿದ ಸಂಖ್ಯೆ '+n.split('').join(' ')+' ಗೆ ಕಳುಹಿಸಲೇ? ಹೌದು ಎನ್ನಿ, ಬದಲಿಸಲು ಇಲ್ಲ ಎನ್ನಿ.',
+ opening:'ವಾಟ್ಸಾಪ್ ತೆರೆಯುತ್ತಿದ್ದೇನೆ. ಅಲ್ಲಿ ಕಳುಹಿಸು ಒತ್ತಿ.',noItems:'ಕಳುಹಿಸಲು ಇನ್ನೂ ಏನೂ ಇಲ್ಲ.',
+ deleted:'ಕೊನೆಯ ದಾಖಲೆ ಅಳಿಸಿದೆ.',nothingDel:'ಅಳಿಸಲು ಏನೂ ಇಲ್ಲ.',
+ sum:(c,l,n)=>'ಈ ವಾರ '+c+' ಜನ '+n+' ಹೊಸ ವಸ್ತುಗಳನ್ನು ಕೇಳಿದರು. ನಷ್ಟ ಸುಮಾರು '+l+' ರೂಪಾಯಿ.',
+ stockOn:d=>d+' ಅಂಗಡಿಯಲ್ಲಿದೆ ಎಂದು ಗುರುತಿಸಿದೆ.',stockOff:d=>d+' ಇಲ್ಲ ಎಂದು ಗುರುತಿಸಿದೆ.',
+ muted:'ಶಬ್ದ ನಿಲ್ಲಿಸಿದೆ',langSet:'ಕನ್ನಡ ಆಯ್ಕೆಯಾಗಿದೆ',micBlocked:'ಮೈಕ್ ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ',
+ msg:{intro:'ನಮಸ್ಕಾರ 🙏 Hello! ಕಳೆದ 7 ದಿನಗಳಲ್ಲಿ ನನ್ನ ಅಂಗಡಿಯಲ್ಲಿ ಗ್ರಾಹಕರು ಈ ವಸ್ತುಗಳನ್ನು ಕೇಳಿದರು. ಈಗ ನನ್ನ ಬಳಿ ಇಲ್ಲ. Please send price & availability:',outro:'ಧನ್ಯವಾದ / Thank you.',line:(i,n,v,q)=>i+'. '+n+' – '+v+' – '+q+' ಜನ'}
+};
+S.ml={...S.en,
+ sub:'നഷ്ടപ്പെട്ട വിൽപ്പന രജിസ്റ്റർ · ശബ്ദ സഹായി',lostLbl:'കണക്കാക്കിയ നഷ്ടം',custLbl:'ഇന്ന് വാങ്ങാതെ പോയവർ',
+ tabs:['ഇന്ന്','ഇല്ലാത്തവ','ഓർഡർ','വില'],
+ w1:'ഉപഭോക്താവ് ചോദിച്ചത് നിങ്ങളുടെ കയ്യിൽ ഇല്ല',w2:'എന്നോട് പറയൂ, ഞാൻ എഴുതിവെക്കാം',w3:'ലിസ്റ്റ് സപ്ലയർക്ക് വാട്ട്സ്ആപ്പിൽ അയക്കാം',
+ wnote:'ഒരു തവണ “തുടങ്ങൂ” അമർത്തൂ. പിന്നെ സംസാരിച്ചാൽ മതി. ഉദാഹരണം: “ഹോർലിക്സ് പത്തു രൂപ സാഷെ ഇല്ല, രണ്ടു പേർ”. അവസാനം: “സപ്ലയർക്ക് അയക്കൂ”.',
+ listening:'കേൾക്കുന്നു… പറയൂ',thinking:'മനസ്സിലാക്കുന്നു…',speaking:'പറയുന്നു…',idle:'മൈക്ക് ഒരു തവണ അമർത്തൂ',appSays:'കെട്ടാങ്ക പറയുന്നു',heard:'കേട്ടത്: ',
+ ex:'ഇങ്ങനെ പറയൂ: <b>“ബൂസ്റ്റ് 500 ഗ്രാം ബോട്ടിൽ, രണ്ടു പേർ”</b> · അയക്കാൻ: <b>“സപ്ലയർക്ക് അയക്കൂ”</b>',
+ pickBrand:'ഏത് ബ്രാൻഡ്?',pickVariant:'ഏതാണ്?',pickProduct:'ഏതാണ്?',confirmQ:'ശരിയാണോ?',yes:'അതെ',no:'അല്ല',
+ askNumber:'സപ്ലയറുടെ 10 അക്ക വാട്ട്സ്ആപ്പ് നമ്പർ പറയൂ',confNumber:'ഈ നമ്പർ ശരിയാണോ?',
+ sendTitle:'സപ്ലയർക്ക് അയക്കുക',sendBtn:'വാട്ട്സ്ആപ്പിൽ അയക്കുക',sendHint:'പറയൂ: “സപ്ലയർക്ക് അയക്കൂ”',noNew:'അയക്കാൻ ഇതുവരെ ഒന്നുമില്ല. ഉപഭോക്താക്കൾ ചോദിച്ചത് പറയൂ.',
+ newItems:n=>'ഈ ആഴ്ച '+n+' പുതിയ സാധനങ്ങൾ ചോദിച്ചു',
+ regSum:(c,l)=>c+' പേർ · ₹'+l+' നഷ്ടം',register:'രജിസ്റ്റർ',orderTitle:'സപ്ലയറോട് ചോദിക്കേണ്ടവ (കഴിഞ്ഞ 7 ദിവസം)',
+ dt:['തീയതി','സമയം','സാധനം','കേട്ടത്','വലിപ്പം','എണ്ണം','₹ നഷ്ടം'],share:'നഷ്ട രസീത് അയക്കൂ',empty:'ഇതുവരെ ഒന്നും രേഖപ്പെടുത്തിയിട്ടില്ല.',
+ supNum:'സപ്ലയർ വാട്ട്സ്ആപ്പ്',changeNum:'“നമ്പർ മാറ്റൂ” എന്ന് പറയൂ',notSet:'ഇതുവരെ സേവ് ചെയ്തിട്ടില്ല',hot:'🔥 കുറേ പേർ ചോദിച്ചു',cust:n=>n+' പേർ',
+ stockNote:'ഇവ നിങ്ങളുടെ കടയിൽ ഇപ്പോൾ തന്നെ ഉള്ളവയാണ് (ON). ഉപഭോക്താവ് ചോദിച്ചത് OFF ആണെങ്കിലോ ലിസ്റ്റിൽ ഇല്ലെങ്കിലോ മാത്രമേ നഷ്ടമായി രേഖപ്പെടുത്തൂ. വിലകൾ ഏകദേശം.',
+ foot:'ഇന്ത്യയിൽ നിർമ്മിച്ചത് · സ്വതന്ത്ര വിദ്യാർത്ഥി മാതൃക. സർക്കാർ സേവനമല്ല.',clear:'സേവ് ചെയ്ത ഡാറ്റ മായ്ക്കുക',
+ typePh:'മൈക്ക് ഇല്ലേ? ഇവിടെ ടൈപ്പ് ചെയ്യൂ…',
+ blocked:'മൈക്ക് തടഞ്ഞിരിക്കുന്നു. അഡ്രസ് ബാറിനടുത്തുള്ള പൂട്ട് ചിഹ്നം → Microphone → Allow, എന്നിട്ട് റീലോഡ് ചെയ്യൂ.',
+ nosr:'ഈ ബ്രൗസറിന് കേൾക്കാൻ കഴിയില്ല. Chrome അല്ലെങ്കിൽ Edge ഉപയോഗിക്കൂ.',
+ fileWarn:'⚠️ നിങ്ങൾ ഇത് ഫയലായി തുറന്നു. ഫയലിൽ മൈക്ക് തടയപ്പെടും. START-KETTANGA.bat പ്രവർത്തിപ്പിക്കൂ അല്ലെങ്കിൽ https സൈറ്റിൽ വെക്കൂ.',
+ welcome:'നമസ്കാരം. നിങ്ങളുടെ കടയിൽ ഇല്ലാത്തതിനാൽ ഉപഭോക്താവ് ചോദിച്ചത് പറയൂ. ഉദാഹരണം: ഹോർലിക്സ് പത്തു രൂപ സാഷെ, രണ്ടു പേർ. കഴിഞ്ഞാൽ പറയൂ: സപ്ലയർക്ക് അയക്കൂ.',
+ help:'സാധനത്തിന്റെ പേരും എത്ര പേർ ചോദിച്ചു എന്നും പറയൂ. ഉദാഹരണം: ബൂസ്റ്റ് അഞ്ഞൂറ് ഗ്രാം ബോട്ടിൽ, രണ്ടു പേർ. ഞാൻ തിരിച്ചു പറയും, നിങ്ങൾ അതെ എന്ന് പറയൂ. ലിസ്റ്റ് അയക്കാൻ: സപ്ലയർക്ക് അയക്കൂ. അവസാനത്തേത് കളയാൻ: അവസാനത്തേത് നീക്കൂ.',
+ sPickBrand:(c,l)=>c+' ഏത് ബ്രാൻഡ്? '+l+'. ബ്രാൻഡിന്റെ പേര് പറയൂ, അല്ലെങ്കിൽ അറിയില്ല എന്ന് പറയൂ.',
+ sPickVariant:(n,l)=>n+'. ഏതാണ്? '+l,sPickProduct:l=>'ഏതാണ്? '+l,
+ sConfirm:(d,v,q)=>d+', '+v+'. '+q+' പേർ ചോദിച്ചു. ശരിയാണോ?',
+ saved:(d,q)=>'എഴുതിവെച്ചു. '+d+', '+q+' പേർ.',cancelled:'ശരി, സേവ് ചെയ്തിട്ടില്ല.',
+ notFound:n=>'ക്ഷമിക്കണം. '+n+' എന്ന ബ്രാൻഡ് കണ്ടെത്താനായില്ല. രേഖപ്പെടുത്തിയിട്ടില്ല. ഒന്നുകൂടി പറയൂ.',
+ notUnder:'മനസ്സിലായില്ല. സാധനത്തിന്റെ പേര് ഒന്നുകൂടി പറയൂ.',
+ sayEnglish:'ഈ ബ്രാൻഡ് എന്റെ ലിസ്റ്റിൽ ഇല്ല. ദയവായി അതിന്റെ പേര് ഇംഗ്ലീഷിൽ പറയൂ.',
+ checking:n=>n+' ഇന്റർനെറ്റിൽ പരിശോധിക്കുന്നു…',needNet:'പുതിയ ബ്രാൻഡ് പരിശോധിക്കാൻ ഇന്റർനെറ്റ് വേണം. രേഖപ്പെടുത്തിയിട്ടില്ല.',
+ verified:n=>n+' യഥാർത്ഥ ബ്രാൻഡ് ആണെന്ന് കണ്ടെത്തി.',
+ inStock:d=>d+' നിങ്ങളുടെ കടയിൽ ഇപ്പോൾ തന്നെ ഉണ്ട്, അതിനാൽ രേഖപ്പെടുത്തിയില്ല. എന്നാലും രേഖപ്പെടുത്താൻ: രേഖപ്പെടുത്തൂ എന്ന് പറയൂ.',
+ askNum:'സപ്ലയറുടെ പത്തക്ക വാട്ട്സ്ആപ്പ് നമ്പർ പറയൂ. അല്ലെങ്കിൽ വാട്ട്സ്ആപ്പിൽ തിരഞ്ഞെടുക്കാൻ, വേണ്ട എന്ന് പറയൂ.',
+ badNum:n=>n.length+' അക്കങ്ങൾ മാത്രമേ കേട്ടുള്ളൂ. പത്തക്കവും ഒന്നുകൂടി പറയൂ.',
+ confNum:n=>'നമ്പർ: '+n.split('').join(' ')+'. ശരിയാണോ?',
+ useSaved:n=>'സേവ് ചെയ്ത നമ്പർ '+n.split('').join(' ')+' ലേക്ക് അയക്കട്ടെ? അതെ എന്ന് പറയൂ, മാറ്റാൻ അല്ല എന്ന് പറയൂ.',
+ opening:'വാട്ട്സ്ആപ്പ് തുറക്കുന്നു. അവിടെ അയക്കുക അമർത്തൂ.',noItems:'അയക്കാൻ ഇതുവരെ ഒന്നുമില്ല.',
+ deleted:'അവസാന രേഖ നീക്കി.',nothingDel:'നീക്കാൻ ഒന്നുമില്ല.',
+ sum:(c,l,n)=>'ഈ ആഴ്ച '+c+' പേർ '+n+' പുതിയ സാധനങ്ങൾ ചോദിച്ചു. നഷ്ടം ഏകദേശം '+l+' രൂപ.',
+ stockOn:d=>d+' കടയിൽ ഉണ്ടെന്ന് അടയാളപ്പെടുത്തി.',stockOff:d=>d+' ഇല്ലെന്ന് അടയാളപ്പെടുത്തി.',
+ muted:'ശബ്ദം നിർത്തി',langSet:'മലയാളം തിരഞ്ഞെടുത്തു',micBlocked:'മൈക്ക് തടഞ്ഞിരിക്കുന്നു',
+ msg:{intro:'നമസ്കാരം 🙏 Hello! കഴിഞ്ഞ 7 ദിവസത്തിൽ എന്റെ കടയിൽ ഉപഭോക്താക്കൾ ഈ സാധനങ്ങൾ ചോദിച്ചു. ഇപ്പോൾ എന്റെ കയ്യിൽ ഇല്ല. Please send price & availability:',outro:'നന്ദി / Thank you.',line:(i,n,v,q)=>i+'. '+n+' – '+v+' – '+q+' പേർ'}
+};
+const X={
+en:{regTitle:'Register',regAsk:'Welcome to Kettanga. First, please say your 10 digit mobile number, slowly.',regDone:'Thank you. You are registered. Now I will show you around.',tNext:'Next ▶',tSkip:'Skip',tDone:'Start ✔',
+ tour:[['Microphone','I am always listening. Just speak. Tap this big button to pause me, and tap again to wake me. It turns green when I am listening, orange when I am thinking, and purple when I am talking.'],
+ ['Your loss today','Here you see how many customers left without buying today, and the money you lost. Both numbers go up when you note a missed sale.'],
+ ['Send to supplier','When you are ready, say: send to supplier. I open WhatsApp with the whole list written for you. You only press send there. You can also tap this green button.'],
+ ['Help button','This question mark button explains everything again. Tap it any time.'],
+ ['Language button','This globe changes the language. You can also just say the language name, like Tamil, Hindi or English.'],
+ ['Sound button','This speaker button turns my voice on or off. If it is off, you can still read my words on the screen.'],
+ ['Bottom menu','These four buttons are pages. Today is your home. Missed shows everything customers asked for. Order is the supplier list. Prices shows what you already keep in your shop. You do not need them to use the app. Everything works by voice.']]},
+ta:{regTitle:'பதிவு',regAsk:'கெட்டாங்காவுக்கு வரவேற்கிறேன். முதலில் உங்கள் பத்து இலக்க மொபைல் எண்ணை மெதுவாக சொல்லுங்கள்.',regDone:'நன்றி. பதிவு முடிந்தது. இப்போது எல்லாவற்றையும் காட்டுகிறேன்.',tNext:'அடுத்து ▶',tSkip:'தவிர்',tDone:'தொடங்கு ✔',
+ tour:[['மைக்','நான் எப்போதும் கேட்டுக்கொண்டிருப்பேன். நீங்கள் பேசினால் போதும். இந்த பெரிய பட்டனை தொட்டால் நிறுத்தும், மறுபடி தொட்டால் தொடங்கும். நான் கேட்கும்போது பச்சை, யோசிக்கும்போது ஆரஞ்சு, பேசும்போது ஊதா நிறம்.'],
+ ['இன்றைய இழப்பு','இன்று எத்தனை பேர் வாங்காமல் போனார்கள், எவ்வளவு ரூபாய் இழப்பு என்பது இங்கே தெரியும். நீங்கள் ஒன்றை பதிவு செய்தால் இந்த எண்கள் கூடும்.'],
+ ['சப்ளையருக்கு அனுப்பு','தயாரானதும் சொல்லுங்கள்: சப்ளையருக்கு அனுப்பு. முழு பட்டியலுடன் வாட்ஸ்அப் திறக்கும். அங்கே அனுப்பு மட்டும் அழுத்துங்கள். இந்த பச்சை பட்டனையும் தொடலாம்.'],
+ ['உதவி பட்டன்','இந்த கேள்விக்குறி பட்டன் எல்லாவற்றையும் மறுபடி விளக்கும். எப்போது வேண்டுமானாலும் தொடுங்கள்.'],
+ ['மொழி பட்டன்','இந்த உருண்டை பட்டன் மொழியை மாற்றும். தமிழ், இந்தி, ஆங்கிலம் என்று பெயரை சொல்லியும் மாற்றலாம்.'],
+ ['ஒலி பட்டன்','இந்த ஸ்பீக்கர் பட்டன் என் குரலை நிறுத்தும் அல்லது தொடங்கும். நிறுத்தினாலும் என் வார்த்தைகளை திரையில் படிக்கலாம்.'],
+ ['கீழ் மெனு','இந்த நான்கு பட்டன்கள் பக்கங்கள். இன்று என்பது முகப்பு. இல்லாதவை, கஸ்டமர் கேட்ட எல்லாவற்றையும் காட்டும். ஆர்டர் என்பது சப்ளையர் பட்டியல். விலைகள், உங்கள் கடையில் ஏற்கனவே இருப்பதை காட்டும். இவை இல்லாமலும் எல்லாம் குரலிலேயே வேலை செய்யும்.']]},
+hi:{regTitle:'रजिस्टर',regAsk:'केट्टांगा में स्वागत है। सबसे पहले अपना दस अंकों का मोबाइल नंबर धीरे धीरे बोलिए।',regDone:'धन्यवाद। आपका रजिस्ट्रेशन हो गया। अब मैं सब दिखाता हूँ।',tNext:'आगे ▶',tSkip:'छोड़ें',tDone:'शुरू ✔',
+ tour:[['माइक','मैं हमेशा सुनता रहता हूँ। आप बस बोलिए। इस बड़े बटन को दबाने से मैं रुक जाता हूँ, फिर दबाने से शुरू हो जाता हूँ। सुनते समय हरा, सोचते समय नारंगी और बोलते समय बैंगनी रंग होता है।'],
+ ['आज का नुकसान','यहाँ दिखता है कि आज कितने ग्राहक बिना खरीदे लौटे और कितने रुपये का नुकसान हुआ। आप कुछ दर्ज करेंगे तो ये संख्याएँ बढ़ेंगी।'],
+ ['सप्लायर को भेजें','तैयार होने पर बोलिए: सप्लायर को भेजो। पूरी लिस्ट के साथ व्हाट्सएप खुल जाएगा। वहाँ बस भेजें दबाइए। यह हरा बटन भी दबा सकते हैं।'],
+ ['मदद बटन','यह सवालिया निशान वाला बटन सब कुछ फिर से समझाता है। कभी भी दबाइए।'],
+ ['भाषा बटन','यह गोला भाषा बदलता है। आप तमिल, हिन्दी या अंग्रेज़ी बोलकर भी बदल सकते हैं।'],
+ ['आवाज़ बटन','यह स्पीकर बटन मेरी आवाज़ चालू या बंद करता है। बंद होने पर भी आप स्क्रीन पर मेरे शब्द पढ़ सकते हैं।'],
+ ['नीचे का मेन्यू','ये चार बटन पेज हैं। आज होम है। छूटा में ग्राहकों के माँगे सब सामान दिखते हैं। ऑर्डर सप्लायर की लिस्ट है। दाम में वो सामान है जो आपके पास पहले से है। इनके बिना भी सब कुछ आवाज़ से चलता है।']]}
+};
+X.te={regTitle:'నమోదు',regAsk:'కెట్టాంగాకు స్వాగతం. ముందుగా మీ పది అంకెల మొబైల్ నంబర్ నెమ్మదిగా చెప్పండి.',regDone:'ధన్యవాదాలు. నమోదు పూర్తయింది. ఇప్పుడు అన్నీ చూపిస్తాను.',tNext:'తర్వాత ▶',tSkip:'వదిలేయి',tDone:'మొదలుపెట్టు ✔',
+ tour:[['మైక్','నేను ఎప్పుడూ వింటూనే ఉంటాను. మీరు మాట్లాడితే చాలు. ఈ పెద్ద బటన్ నొక్కితే ఆగుతాను, మళ్లీ నొక్కితే మొదలవుతాను. వింటున్నప్పుడు ఆకుపచ్చ, ఆలోచిస్తున్నప్పుడు నారింజ, మాట్లాడుతున్నప్పుడు ఊదా రంగు.'],
+ ['ఈ రోజు నష్టం','ఈ రోజు ఎంతమంది కొనకుండా వెళ్లారో, ఎంత డబ్బు నష్టమో ఇక్కడ కనిపిస్తుంది. మీరు నమోదు చేస్తే ఈ అంకెలు పెరుగుతాయి.'],
+ ['సప్లయర్‌కు పంపు','సిద్ధమైనప్పుడు చెప్పండి: సప్లయర్‌కు పంపు. పూర్తి జాబితాతో వాట్సాప్ తెరుచుకుంటుంది. అక్కడ పంపు మాత్రమే నొక్కండి. ఈ ఆకుపచ్చ బటన్ కూడా నొక్కవచ్చు.'],
+ ['సహాయం బటన్','ఈ ప్రశ్నార్థక బటన్ అన్నీ మళ్లీ వివరిస్తుంది. ఎప్పుడైనా నొక్కండి.'],
+ ['భాష బటన్','ఈ గ్లోబ్ భాషను మారుస్తుంది. తెలుగు, హిందీ, ఇంగ్లీష్ అని పేరు చెప్పి కూడా మార్చవచ్చు.'],
+ ['శబ్ద బటన్','ఈ స్పీకర్ బటన్ నా గొంతును ఆన్ లేదా ఆఫ్ చేస్తుంది. ఆఫ్ లో ఉన్నా నా మాటలను స్క్రీన్ మీద చదవవచ్చు.'],
+ ['కింది మెనూ','ఈ నాలుగు బటన్లు పేజీలు. ఈ రోజు హోమ్. లేనివి కస్టమర్లు అడిగినవన్నీ చూపిస్తుంది. ఆర్డర్ సప్లయర్ జాబితా. ధరలు మీ షాపులో ఇప్పటికే ఉన్నవి చూపిస్తుంది. ఇవి లేకుండానే అన్నీ వాయిస్‌తో పనిచేస్తాయి.']]};
+X.kn={regTitle:'ನೋಂದಣಿ',regAsk:'ಕೆಟ್ಟಂಗಕ್ಕೆ ಸ್ವಾಗತ. ಮೊದಲು ನಿಮ್ಮ ಹತ್ತು ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಿಧಾನವಾಗಿ ಹೇಳಿ.',regDone:'ಧನ್ಯವಾದ. ನೋಂದಣಿ ಆಯಿತು. ಈಗ ಎಲ್ಲವನ್ನೂ ತೋರಿಸುತ್ತೇನೆ.',tNext:'ಮುಂದೆ ▶',tSkip:'ಬಿಟ್ಟುಬಿಡಿ',tDone:'ಶುರು ✔',
+ tour:[['ಮೈಕ್','ನಾನು ಯಾವಾಗಲೂ ಕೇಳುತ್ತಿರುತ್ತೇನೆ. ನೀವು ಮಾತನಾಡಿದರೆ ಸಾಕು. ಈ ದೊಡ್ಡ ಬಟನ್ ಒತ್ತಿದರೆ ನಿಲ್ಲುತ್ತೇನೆ, ಮತ್ತೆ ಒತ್ತಿದರೆ ಶುರುವಾಗುತ್ತೇನೆ. ಕೇಳುವಾಗ ಹಸಿರು, ಯೋಚಿಸುವಾಗ ಕಿತ್ತಳೆ, ಮಾತನಾಡುವಾಗ ನೇರಳೆ ಬಣ್ಣ.'],
+ ['ಇಂದಿನ ನಷ್ಟ','ಇಂದು ಎಷ್ಟು ಜನ ಖರೀದಿಸದೆ ಹೋದರು ಮತ್ತು ಎಷ್ಟು ಹಣ ನಷ್ಟ ಎಂದು ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ. ನೀವು ದಾಖಲಿಸಿದರೆ ಈ ಸಂಖ್ಯೆಗಳು ಹೆಚ್ಚುತ್ತವೆ.'],
+ ['ಸಪ್ಲೈಯರ್‌ಗೆ ಕಳುಹಿಸಿ','ಸಿದ್ಧವಾದಾಗ ಹೇಳಿ: ಸಪ್ಲೈಯರ್‌ಗೆ ಕಳುಹಿಸು. ಪೂರ್ಣ ಪಟ್ಟಿಯೊಂದಿಗೆ ವಾಟ್ಸಾಪ್ ತೆರೆಯುತ್ತದೆ. ಅಲ್ಲಿ ಕಳುಹಿಸು ಮಾತ್ರ ಒತ್ತಿ. ಈ ಹಸಿರು ಬಟನ್ ಕೂಡ ಒತ್ತಬಹುದು.'],
+ ['ಸಹಾಯ ಬಟನ್','ಈ ಪ್ರಶ್ನೆ ಚಿಹ್ನೆಯ ಬಟನ್ ಎಲ್ಲವನ್ನೂ ಮತ್ತೆ ವಿವರಿಸುತ್ತದೆ. ಯಾವಾಗ ಬೇಕಾದರೂ ಒತ್ತಿ.'],
+ ['ಭಾಷಾ ಬಟನ್','ಈ ಗೋಳ ಭಾಷೆಯನ್ನು ಬದಲಿಸುತ್ತದೆ. ಕನ್ನಡ, ಹಿಂದಿ, ಇಂಗ್ಲಿಷ್ ಎಂದು ಹೆಸರು ಹೇಳಿಯೂ ಬದಲಿಸಬಹುದು.'],
+ ['ಧ್ವನಿ ಬಟನ್','ಈ ಸ್ಪೀಕರ್ ಬಟನ್ ನನ್ನ ಧ್ವನಿಯನ್ನು ಆನ್ ಅಥವಾ ಆಫ್ ಮಾಡುತ್ತದೆ. ಆಫ್ ಇದ್ದರೂ ನನ್ನ ಮಾತುಗಳನ್ನು ಪರದೆಯಲ್ಲಿ ಓದಬಹುದು.'],
+ ['ಕೆಳಗಿನ ಮೆನು','ಈ ನಾಲ್ಕು ಬಟನ್‌ಗಳು ಪುಟಗಳು. ಇಂದು ಮುಖಪುಟ. ಇಲ್ಲದವು ಗ್ರಾಹಕರು ಕೇಳಿದ್ದೆಲ್ಲ ತೋರಿಸುತ್ತದೆ. ಆರ್ಡರ್ ಸಪ್ಲೈಯರ್ ಪಟ್ಟಿ. ಬೆಲೆ ನಿಮ್ಮ ಅಂಗಡಿಯಲ್ಲಿ ಈಗಾಗಲೇ ಇರುವುದನ್ನು ತೋರಿಸುತ್ತದೆ. ಇವು ಇಲ್ಲದೆಯೂ ಎಲ್ಲವೂ ಧ್ವನಿಯಿಂದ ನಡೆಯುತ್ತದೆ.']]};
+X.ml={regTitle:'രജിസ്ട്രേഷൻ',regAsk:'കെട്ടാങ്കയിലേക്ക് സ്വാഗതം. ആദ്യം നിങ്ങളുടെ പത്തക്ക മൊബൈൽ നമ്പർ പതുക്കെ പറയൂ.',regDone:'നന്ദി. രജിസ്ട്രേഷൻ കഴിഞ്ഞു. ഇനി എല്ലാം കാണിച്ചുതരാം.',tNext:'അടുത്തത് ▶',tSkip:'ഒഴിവാക്കൂ',tDone:'തുടങ്ങൂ ✔',
+ tour:[['മൈക്ക്','ഞാൻ എപ്പോഴും കേട്ടുകൊണ്ടിരിക്കും. നിങ്ങൾ സംസാരിച്ചാൽ മതി. ഈ വലിയ ബട്ടൺ അമർത്തിയാൽ ഞാൻ നിർത്തും, വീണ്ടും അമർത്തിയാൽ തുടങ്ങും. കേൾക്കുമ്പോൾ പച്ച, ആലോചിക്കുമ്പോൾ ഓറഞ്ച്, സംസാരിക്കുമ്പോൾ പർപ്പിൾ നിറം.'],
+ ['ഇന്നത്തെ നഷ്ടം','ഇന്ന് എത്ര പേർ വാങ്ങാതെ പോയി, എത്ര രൂപ നഷ്ടമായി എന്ന് ഇവിടെ കാണാം. നിങ്ങൾ രേഖപ്പെടുത്തുമ്പോൾ ഈ സംഖ്യകൾ കൂടും.'],
+ ['സപ്ലയർക്ക് അയക്കുക','തയ്യാറായാൽ പറയൂ: സപ്ലയർക്ക് അയക്കൂ. മുഴുവൻ ലിസ്റ്റോടെ വാട്ട്സ്ആപ്പ് തുറക്കും. അവിടെ അയക്കുക മാത്രം അമർത്തൂ. ഈ പച്ച ബട്ടണും അമർത്താം.'],
+ ['സഹായ ബട്ടൺ','ഈ ചോദ്യചിഹ്ന ബട്ടൺ എല്ലാം വീണ്ടും വിശദീകരിക്കും. എപ്പോൾ വേണമെങ്കിലും അമർത്തൂ.'],
+ ['ഭാഷാ ബട്ടൺ','ഈ ഗോളം ഭാഷ മാറ്റും. മലയാളം, ഹിന്ദി, ഇംഗ്ലീഷ് എന്ന് പേര് പറഞ്ഞും മാറ്റാം.'],
+ ['ശബ്ദ ബട്ടൺ','ഈ സ്പീക്കർ ബട്ടൺ എന്റെ ശബ്ദം ഓണോ ഓഫോ ആക്കും. ഓഫ് ആയാലും എന്റെ വാക്കുകൾ സ്ക്രീനിൽ വായിക്കാം.'],
+ ['താഴത്തെ മെനു','ഈ നാല് ബട്ടണുകൾ പേജുകളാണ്. ഇന്ന് ഹോം ആണ്. ഇല്ലാത്തവ ഉപഭോക്താക്കൾ ചോദിച്ചതെല്ലാം കാണിക്കും. ഓർഡർ സപ്ലയർ ലിസ്റ്റ്. വില നിങ്ങളുടെ കടയിൽ ഇപ്പോൾ തന്നെ ഉള്ളത് കാണിക്കും. ഇവ ഇല്ലാതെയും എല്ലാം ശബ്ദം കൊണ്ട് പ്രവർത്തിക്കും.']]};
+for(const l in X)Object.assign(S[l],X[l]);
+const T=()=>S[state.lang];
+const L=()=>state.lang;
+const catName=id=>CATS[id][LI[L()]||1];
+
+/* ================= SPEECH ================= */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,listening=false,speaking=false,busy=false,wantListen=false,blocked=false,srLang=null,speakTok=0,started=false;
+let ctx=null,ctxTimer=null;
+
+function setUI(){
+  const m=document.getElementById('mic'),w=document.getElementById('wave'),st=document.getElementById('state');
+  m.className='mic'+(speaking?' talk':busy?' think':listening?' listen':'');
+  w.className='wave'+(listening&&!speaking?' on':'');
+  st.textContent=blocked?T().micBlocked:speaking?T().speaking:busy?T().thinking:listening?T().listening:T().idle;
+  m.textContent=speaking?'🔊':busy?'⏳':'🎤';
+}
+function caption(txt){const b=document.getElementById('sayBox');b.hidden=!txt;document.getElementById('sayTxt').textContent=txt||''}
+function startRec(){
+  if(!SR||!wantListen||listening||speaking||busy||blocked)return;
+  try{
+    rec=new SR();rec.lang=srLang||LANGS[L()].sr;rec.interimResults=true;rec.maxAlternatives=5;rec.continuous=false;
+    rec.onstart=()=>{listening=true;setUI()};
+    rec.onresult=e=>{const r=e.results[e.results.length-1];
+      if(r.isFinal){const alts=[...r].map(a=>a.transcript).filter(Boolean);document.getElementById('heard').textContent=T().heard+'“'+alts[0]+'”';onSpeech(alts)}
+      else document.getElementById('heard').textContent='… '+r[0].transcript};
+    rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){blocked=true;wantListen=false;renderBlocked();setUI()}};
+    rec.onend=()=>{listening=false;setUI();if(wantListen&&!speaking&&!busy)setTimeout(startRec,250)};
+    rec.start();
+  }catch(e){listening=false}
+}
+function stopRec(){try{rec&&rec.abort()}catch(e){}listening=false}
+function resumeRec(){if(wantListen&&!speaking&&!busy&&!listening)setTimeout(startRec,300);setUI()}
+let voices=[];function loadVoices(){voices=speechSynthesis.getVoices()}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function pickVoice(l){return voices.find(v=>v.lang===l)||voices.find(v=>v.lang.startsWith(l.slice(0,2)))}
+function say(text){
+  return new Promise(res=>{
+    caption(text);
+    if(state.muted||!('speechSynthesis' in window)){res();setTimeout(resumeRec,400);return}
+    speaking=true;stopRec();setUI();const tok=++speakTok;speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);u.lang=LANGS[L()].tts;const v=pickVoice(u.lang);if(v)u.voice=v;u.rate=.95;
+    let done=false;const fin=()=>{if(done)return;done=true;if(tok===speakTok){speaking=false;setUI();res();resumeRec()}else res()};
+    u.onend=fin;u.onerror=fin;setTimeout(fin,Math.max(2500,text.length*100));
+    speechSynthesis.speak(u);
+  });
+}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2200)}
+
+/* ================= COMMANDS ================= */
+const RE={
+ yes:/(^|\s)(yes|yeah|yep|ok|okay|correct|right|sure|haan|han|ha|theek|sahi)(\s|$)|ஆமா|ஆம்|ஆமாம்|சரி|ஓகே|हाँ|हां|ठीक|सही/i,
+ no:/(^|\s)(no|nope|nahi|wrong|cancel|stop)(\s|$)|இல்ல|இல்லை|வேண்டாம்|தப்பு|தவறு|नहीं|गलत/i,
+ send:/(send|share|whats ?app|supplier)|அனுப்|சப்ளை|வாட்ஸ்|வாட்ஸ|भेज|सप्लाय|व्हाट्स|वॉट्स/i,
+ del:/(delete|remove|undo).*(last|previous|it)?|கடைசி.*(நீக்கு|அழி)|நீக்கு|அழி|हटा/i,
+ read:/(read|summary|total|report)|சொல்லு|படி|மொத்தம்|बताओ|सारांश|कुल/i,
+ help:/(^|\s)(help)(\s|$)|உதவி|मदद|मदत/i,
+ chnum:/(change|new).*(number)|எண்ணை மாற்று|எண் மாற்று|नंबर बदल/i,
+ stockAdd:/(i keep|i have|add to stock|stock add|in stock)|இருக்கு.*(ஸ்டாக்)|ஸ்டாக.*(சேர்|இருக்கு)|வச்சிருக்கேன்|வைத்திருக்கிறேன்|मेरे पास है|स्टॉक में जोड़/i,
+ stockDel:/(don'?t keep|do not keep|stop keeping|remove from stock|stock remove|out of stock)|ஸ்டாக.*(நீக்கு|இல்ல)|வச்சிருக்கல|मेरे पास नहीं रखता|स्टॉक से हटा/i,
+ anyway:/(anyway|note it|save)|பதிவு செய்|दर्ज करो|note/i,
+ skip:/(skip|later|choose)|வேண்டாம்|தெரியாது|छोड़|बाद में/i,
+ noBrand:/(don'?t know|dont know|any|no brand|doesn'?t matter|whatever)|தெரியாது|எதுவும்|ஏதாவது|पता नहीं|कोई भी/i,
+ eng:/(^|\s)english(\s|$)|இங்கிலீஷ்|ஆங்கிலம்|अंग्रेज़ी|अंग्रेजी/i,
+ tam:/(^|\s)tamil(\s|$)|தமிழ்|तमिल/i,
+ hin:/(^|\s)hindi(\s|$)|ஹிந்தி|இந்தி|हिंदी|हिन्दी/i
+};
+const REX={
+ yes:'అవును|సరే|ఓకే|సరైనది|ಹೌದು|ಸರಿ|ಓಕೆ|അതെ|ശരി|ഓകെ',
+ no:'కాదు|వద్దు|లేదు|తప్పు|ಇಲ್ಲ|ಬೇಡ|ತಪ್ಪು|അല്ല|വേണ്ട|തെറ്റ്',
+ send:'పంపు|సప్లయర్|వాట్సాప్|ಕಳುಹಿಸು|ಸಪ್ಲೈಯರ್|ವಾಟ್ಸಾಪ್|അയക്ക|സപ്ലയർ|വാട്ട്സ്ആപ്പ്|വാട്സ്ആപ്പ്',
+ del:'తొలగించు|తీసేయ్|ಅಳಿಸು|ತೆಗೆ|നീക്ക|കളയ',
+ read:'మొత్తం|ಒಟ್ಟು|ആകെ|ಹೇಳು|പറയൂ',
+ help:'సహాయం|ಸಹಾಯ|സഹായം',
+ chnum:'నంబర్ మార్చు|ಸಂಖ್ಯೆ ಬದಲಿಸು|നമ്പർ മാറ്റ',
+ anyway:'నమోదు చేయి|ದಾಖಲಿಸು|രേഖപ്പെടുത്തൂ',
+ skip:'వద్దు|తెలియదు|ಬೇಡ|ಗೊತ್ತಿಲ್ಲ|വേണ്ട|അറിയില്ല',
+ noBrand:'తెలియదు|ఏదైనా|ಗೊತ್ತಿಲ್ಲ|ಯಾವುದಾದರೂ|അറിയില്ല|ഏതെങ്കിലും',
+ stockAdd:'షాపులో ఉంది|ಅಂಗಡಿಯಲ್ಲಿದೆ|കടയിൽ ഉണ്ട്',
+ stockDel:'షాపులో లేదు|ಅಂಗಡಿಯಲ್ಲಿ ಇಲ್ಲ|കടയിൽ ഇല്ല'
+};
+for(const k in REX)RE[k]=new RegExp(RE[k].source+'|'+REX[k],'i');
+RE.tel=/(^|\s)telugu(\s|$)|తెలుగు/i;RE.kan=/(^|\s)kannada(\s|$)|ಕನ್ನಡ/i;RE.mal=/(^|\s)malayalam(\s|$)|മലയാളം/i;
+const SENDP={en:'send to supplier',ta:'சப்ளையருக்கு அனுப்பு',hi:'सप्लायर को भेजो',te:'సప్లయర్‌కు పంపు',kn:'ಸಪ್ಲೈಯರ್‌ಗೆ ಕಳುಹಿಸು',ml:'സപ്ലയർക്ക് അയക്കൂ'};
+const ORD=[/(^|\s)(1|first|1st)(\s|$)|முதல|पहला|पहली/,/(^|\s)(2|second|2nd)(\s|$)|இரண்டாவ|दूसरा|दूसरी/,/(^|\s)(3|third|3rd)(\s|$)|மூன்றாவ|तीसरा/,/(^|\s)(4|fourth|4th)(\s|$)|நான்காவ|चौथा/,/(^|\s)(5|fifth|5th)(\s|$)|ஐந்தாவ|पांचवा/,/(^|\s)(6|sixth|6th)(\s|$)/];
+
+function yn(alts){for(const a of alts){const t=numNorm(a);if(RE.no.test(t))return false;if(RE.yes.test(t))return true}return null}
+function setCtx(c){ctx=c;clearTimeout(ctxTimer);if(c&&!/^reg/.test(c.type))ctxTimer=setTimeout(()=>{ctx=null;srLang=null;renderPending()},90000);renderPending()}
+function disp(e){return e.prod?e.prod.name:e.custom.name}
+function vlabel(e){return e.variant?e.variant.l:(e.custom&&e.custom.size)||'—'}
+function emojiOf(e){return CATS[(e.prod?e.prod.cat:e.cat)||'']?CATS[e.prod?e.prod.cat:e.cat][0]:'🛒'}
+
+async function onSpeech(alts){
+  if(busy)return;
+  busy=true;setUI();
+  try{await dispatch(alts)}catch(err){console.error(err);await say(T().notUnder)}
+  busy=false;setUI();resumeRec();
+}
+async function dispatch(alts){
+  const a0=numNorm(alts[0]);
+  // language switch (short phrases only)
+  if(a0.split(' ').length<=4){
+    for(const [re,l] of [[RE.eng,'en'],[RE.tam,'ta'],[RE.hin,'hi'],[RE.tel,'te'],[RE.kan,'kn'],[RE.mal,'ml']]) if(alts.some(a=>re.test(norm(a)))){setLang(l);return say(T().langSet)}
+  }
+  if(ctx){const r=await handleCtx(alts);if(r!=='fallthrough')return}
+  const any=re=>alts.some(a=>re.test(numNorm(a)));
+  if(any(RE.help))return say(T().help);
+  if(any(RE.chnum)){return askNumber()}
+  if(any(RE.send)&&!any(RE.stockAdd))return sendFlow();
+  if(any(RE.stockAdd)||any(RE.stockDel))return stockCmd(alts,any(RE.stockAdd)&&!any(RE.stockDel));
+  if(any(RE.del)&&a0.split(' ').length<=4){if(!state.log.length)return say(T().nothingDel);state.log.pop();save();render();return say(T().deleted)}
+  if(any(RE.read)&&a0.split(' ').length<=4){const w=weekAgg();return say(T().sum(w.reduce((s,x)=>s+x.qty,0),'₹'+lossTotal(7),w.length))}
+  return newItem(alts);
+}
+
+/* ---- adding an item ---- */
+async function newItem(alts){
+  let best=null;
+  for(const a of alts){const r=analyze(a);if(r.cands.length||r.cats.length){best=r;break}}
+  const r=best||analyze(alts[0]);
+  const e={heard:alts[0],qty:r.qty||1,size:r.size,rs:r.rs,types:r.types,prod:null,custom:null,variant:null,cat:r.cats[0]||null,sub:r.sub};
+  if(r.cands.length===1){e.prod=r.cands[0];return advance(e)}
+  if(r.cands.length>1){const opts=r.cands.slice(0,5);setCtx({type:'product',entry:e,opts});return say(T().sPickProduct(opts.map((p,i)=>(i+1)+', '+p.name).join('. ')))}
+  if(r.cats.length){
+    let opts=P.filter(p=>r.cats.includes(p.cat));if(r.sub){const f=opts.filter(p=>p.sub===r.sub);if(f.length)opts=f}
+    const seen=new Set();opts=opts.filter(p=>!seen.has(p.brand)&&seen.add(p.brand)).slice(0,6);
+    e.cat=r.cats[0];e.catOpts=opts;
+    setCtx({type:'brand',entry:e,opts});return say(T().sPickBrand(catName(e.cat),opts.map(p=>p.brand).join(', ')));
+  }
+  return unknownFlow(e,alts);
+}
+async function unknownFlow(e,alts,second){
+  const cand=candidateOf(alts[0]);
+  if(!cand||cand.length<3){setCtx(null);srLang=(srLang==='en-IN'||L()==='en')?null:'en-IN';return say(T().notUnder)}
+  if(!LAT.test(cand)){
+    if(second){setCtx(null);srLang=null;return say(T().notFound(cand))}
+    srLang='en-IN';setCtx({type:'newbrand',entry:e});return say(T().sayEnglish);
+  }
+  srLang=null;
+  caption(T().checking(cand));
+  const res=await verifyBrand(cand);
+  if(res.error){setCtx(null);return say(T().needNet)}
+  if(!res.found){setCtx(null);return say(T().notFound(cand))}
+  e.custom={brand:res.brand,name:res.brand+(e.cat?' ('+catName(e.cat)+')':''),verified:true};
+  if(e.size)e.custom.size=e.size.v+' '+e.size.u;else if(e.rs!=null)e.custom.size='₹'+e.rs+' pack';
+  await say(T().verified(res.brand));
+  return advance(e);
+}
+async function verifyBrand(q){
+  const url='https://world.openfoodfacts.org/cgi/search.pl?search_terms='+encodeURIComponent(q)+'&search_simple=1&action=process&json=1&page_size=24&fields=brands,product_name&tagtype_0=countries&tag_contains_0=contains&tag_0=india';
+  try{
+    const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),8000);
+    const r=await fetch(url,{signal:ctl.signal});clearTimeout(to);if(!r.ok)return{error:1};
+    const j=await r.json();const toks=[squish(norm(q)),...norm(q).split(' ').filter(w=>w.length>=4)];
+    for(const pr of j.products||[]){
+      for(const b of (pr.brands||'').split(',').map(s=>s.trim()).filter(Boolean)){
+        const bs=squish(norm(b));
+        if(toks.some(k=>bs===k||(k.length>=6&&bs.length>=6&&lev(bs,k)<=1)))return{found:true,brand:b.replace(/\b\w/g,c=>c.toUpperCase())};
+      }
+    }
+    return{found:false};
+  }catch(err){return{error:1}}
+}
+async function advance(e){
+  if(e.prod&&!e.variant){
+    const pv=pickVariants(e.prod,e);
+    if(pv.custom){e.variant={k:e.prod.id+'|x',l:pv.custom,s:null,u:null,p:null}}
+    else if(pv.vs.length===1)e.variant=pv.vs[0];
+    else{setCtx({type:'variant',entry:e,opts:pv.vs});return say(T().sPickVariant(e.prod.name,pv.vs.map((v,i)=>(i+1)+', '+v.l).join('. ')))}
+  }
+  if(e.custom&&!e.variant)e.variant={k:'c',l:e.custom.size||'any size',s:null,u:null,p:null};
+  if(e.prod&&e.variant&&state.stock[e.variant.k]&&!e.force){setCtx({type:'force',entry:e});return say(T().inStock(e.prod.name))}
+  setCtx({type:'confirm',entry:e});
+  return say(T().sConfirm(disp(e),e.variant.l,e.qty));
+}
+function saveEntry(e){
+  const d=new Date();
+  state.log.push({id:Date.now(),ts:d.getTime(),heard:e.heard,item:disp(e),brand:e.prod?e.prod.brand:e.custom.brand,cat:e.prod?e.prod.cat:(e.cat||'other'),
+    variant:e.variant.l,vk:e.variant.k,qty:e.qty,price:e.variant.p||null,verified:!!e.custom});
+  save();srLang=null;setCtx(null);render();toast('✔ '+disp(e));
+  return say(T().saved(disp(e),e.qty));
+}
+async function handleCtx(alts){
+  const c=ctx,e=c.entry;
+  if(c.type==='confirm'){const y=yn(alts);if(y===true)return saveEntry(e);if(y===false){setCtx(null);return say(T().cancelled)}setCtx(null);return 'fallthrough'}
+  if(c.type==='force'){const y=yn(alts);if(alts.some(a=>RE.anyway.test(norm(a)))||y===true){e.force=true;setCtx(null);return advance(e)}setCtx(null);return y===false?say(T().cancelled):'fallthrough'}
+  if(c.type==='variant'){const i=optIndex(alts,c.opts,v=>v.l,'variant');if(i>=0){e.variant=c.opts[i];setCtx(null);return advance(e)}return say(T().sPickVariant(e.prod.name,c.opts.map((v,i)=>(i+1)+', '+v.l).join('. ')))}
+  if(c.type==='product'){const i=optIndex(alts,c.opts,p=>p.name,'product');if(i>=0){e.prod=c.opts[i];setCtx(null);return advance(e)}return say(T().sPickProduct(c.opts.map((p,i)=>(i+1)+', '+p.name).join('. ')))}
+  if(c.type==='brand'){
+    if(alts.some(a=>RE.noBrand.test(numNorm(a)))){e.custom={brand:'',name:catName(e.cat)+' ('+({en:'brand not known',ta:'பிராண்ட் தெரியாது',hi:'ब्रांड पता नहीं',te:'బ్రాండ్ తెలియదు',kn:'ಬ್ರಾಂಡ್ ಗೊತ್ತಿಲ್ಲ',ml:'ബ്രാൻഡ് അറിയില്ല'})[L()]+')'};if(e.size)e.custom.size=e.size.v+' '+e.size.u;setCtx(null);return advance(e)}
+    for(const a of alts){const r=analyze(a);if(r.cands.length){const pool=r.cands.filter(p=>p.cat===e.cat);const cand=pool.length?pool:r.cands;
+      if(cand.length===1){e.prod=cand[0];if(r.size&&!e.size){e.size=r.size}setCtx(null);return advance(e)}
+      setCtx({type:'product',entry:e,opts:cand.slice(0,5)});return say(T().sPickProduct(cand.slice(0,5).map((p,i)=>(i+1)+', '+p.name).join('. ')))}}
+    const i=optIndex(alts,c.opts,p=>p.brand,'brand');if(i>=0){const p=c.opts[i];const same=P.filter(x=>x.brand===p.brand&&x.cat===e.cat);
+      if(same.length===1){e.prod=same[0];setCtx(null);return advance(e)}
+      setCtx({type:'product',entry:e,opts:same.slice(0,5)});return say(T().sPickProduct(same.slice(0,5).map((p,i)=>(i+1)+', '+p.name).join('. ')))}
+    setCtx(null);return unknownFlow(e,alts);
+  }
+  if(c.type==='newbrand'){srLang=null;setCtx(null);return unknownFlow(e,alts,true)}
+  if(c.type==='regnum'){
+    for(const a of alts){let d=digitsFrom(a);if(d.length===12&&d.startsWith('91'))d=d.slice(2);if(d.length===11&&d[0]==='0')d=d.slice(1);
+      if(d.length===10&&/^[6-9]/.test(d)){setCtx({type:'regconf',num:d});return say(T().confNum(d))}}
+    const dd=digitsFrom(alts[0]);return say(dd.length?T().badNum(dd):T().regAsk);
+  }
+  if(c.type==='regconf'){
+    for(const a of alts){let d=digitsFrom(a);if(d.length===12&&d.startsWith('91'))d=d.slice(2);if(d.length===10&&/^[6-9]/.test(d)&&d!==c.num){setCtx({type:'regconf',num:d});return say(T().confNum(d))}}
+    const y=yn(alts);
+    if(y===true){state.phone=c.num;save();setCtx(null);render();await say(T().regDone);return startTour(0)}
+    setCtx({type:'regnum'});return say(T().regAsk)}
+  if(c.type==='number'){
+    if(alts.some(a=>RE.skip.test(norm(a)))){setCtx(null);return openWA('')}
+    for(const a of alts){let d=digitsFrom(a);if(d.length===12&&d.startsWith('91'))d=d.slice(2);if(d.length===11&&d[0]==='0')d=d.slice(1);
+      if(d.length===10&&/^[6-9]/.test(d)){setCtx({type:'confnum',num:d});return say(T().confNum(d))}}
+    return say(T().badNum(digitsFrom(alts[0])));
+  }
+  if(c.type==='confnum'){const y=yn(alts);if(y===true){state.supplier=c.num;save();setCtx(null);render();return openWA(c.num)}if(y===false){return askNumber()}setCtx(null);return 'fallthrough'}
+  if(c.type==='usesaved'){const y=yn(alts);if(y===true){setCtx(null);return openWA(state.supplier)}if(y===false)return askNumber();setCtx(null);return 'fallthrough'}
+  setCtx(null);return 'fallthrough';
+}
+function optIndex(alts,opts,labelFn,kind){
+  for(const a of alts){
+    const t=numNorm(a),tsq=squish(t);
+    if(kind==='variant'){const x=extractSize(t);
+      if(x.size){const i=opts.findIndex(v=>v.u===x.size.u&&v.s===x.size.v);if(i>=0)return i}
+      if(x.rs!=null){const i=opts.findIndex(v=>v.p===x.rs);if(i>=0)return i}
+      const tw=typeWords(t);if(tw.length){const m=opts.map((v,i)=>[v,i]).filter(([v])=>tw.some(w=>w.some(k=>v.l.toLowerCase().includes(k))));if(m.length===1)return m[0][1]}}
+    for(let i=0;i<opts.length&&i<ORD.length;i++){if(ORD[i].test(t)&&!/\d{2,}/.test(t))return i}
+    for(let i=0;i<opts.length;i++){const l=norm(labelFn(opts[i]));
+      const al=kind==='variant'?[]:[...(opts[i].al||[]),l];
+      if(al.some(w=>has(t,tsq,w)))return i}
+    if(kind==='brand'){const s=opts.map((p,i)=>({i,s:scoreP(p,t,tsq).score})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);if(s.length)return s[0].i}
+  }
+  return -1;
+}
+function pickOption(i){ // tapped
+  if(!ctx)return;const c=ctx,e=c.entry;
+  if(c.type==='variant'){e.variant=c.opts[i];setCtx(null);advance(e)}
+  else if(c.type==='product'){e.prod=c.opts[i];setCtx(null);advance(e)}
+  else if(c.type==='brand'){const p=c.opts[i];const same=P.filter(x=>x.brand===p.brand&&x.cat===e.cat);if(same.length===1){e.prod=same[0];setCtx(null);advance(e)}else{setCtx({type:'product',entry:e,opts:same.slice(0,5)});say(T().sPickProduct(same.slice(0,5).map((p,i)=>(i+1)+', '+p.name).join('. ')))}}
+}
+function tapYN(y){if(!ctx)return;const f=alt=>onSpeech([alt]);f(y?'yes':'no')}
+
+/* ---- stock commands ---- */
+async function stockCmd(alts,add){
+  for(const a of alts){const r=analyze(a);if(r.cands.length){let n=0;
+    for(const p of r.cands){let vs=p.variants;const pv=pickVariants(p,r);if(pv.vs)vs=pv.vs;vs.forEach(v=>{if(add)state.stock[v.k]=1;else delete state.stock[v.k];n++})}
+    save();render();return say((add?T().stockOn:T().stockOff)(r.cands.map(p=>p.name).join(', ')))}}
+  return say(T().notUnder);
+}
+
+/* ---- supplier & WhatsApp ---- */
+function weekAgg(days=7){
+  const since=Date.now()-days*86400000,m={};
+  for(const x of state.log){if(x.ts<since)continue;const k=x.item+'|'+x.variant;
+    const o=m[k]||(m[k]={item:x.item,variant:x.variant,cat:x.cat,qty:0,price:x.price,last:0});o.qty+=x.qty;o.last=Math.max(o.last,x.ts)}
+  return Object.values(m).sort((a,b)=>b.qty-a.qty);
+}
+function lossTotal(days){const since=days===1?new Date().setHours(0,0,0,0):Date.now()-days*86400000;return state.log.filter(x=>x.ts>=since&&x.price).reduce((s,x)=>s+x.price*x.qty,0)}
+function buildMsg(){
+  const w=weekAgg(),m=T().msg;
+  return m.intro+'\n\n'+w.map((x,i)=>m.line(i+1,x.item,x.variant,x.qty)).join('\n')+'\n\n'+m.outro;
+}
+async function sendFlow(){
+  if(!weekAgg().length)return say(T().noItems);
+  if(state.supplier){setCtx({type:'usesaved'});return say(T().useSaved(state.supplier))}
+  return askNumber();
+}
+async function askNumber(){setCtx({type:'number'});return say(T().askNum)}
+async function openWA(num){
+  const url='https://wa.me/'+(num?'91'+num:'')+'?text='+encodeURIComponent(buildMsg());
+  await say(T().opening);
+  const w=window.open(url,'_blank');if(!w)location.href=url;
+}
+
+/* ================= RENDER ================= */
+const $=id=>document.getElementById(id);
+let page='home';
+function fmtT(ts){const d=new Date(ts);return d.toLocaleDateString('en-GB')+'|'+d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}
+function render(){
+  document.documentElement.lang=L();document.body.classList.toggle('onboard',!state.phone);
+  document.querySelectorAll('[data-i]').forEach(e=>{const v=T()[e.dataset.i];if(typeof v==='string')e.textContent=v});
+  $('ex').innerHTML=T().ex;$('typed').placeholder=T().typePh;
+  $('bLang').textContent='🌐 '+LANGS[L()].name;$('bMute').textContent=state.muted?'🔇':'🔊';
+  $('nav').innerHTML=['home','reg','ord','price'].map((p,i)=>'<button class="'+(page===p?'on':'')+'" data-p="'+p+'"><b>'+['🏠','📋','📦','🏷️'][i]+'</b>'+T().tabs[i]+'</button>').join('');
+  document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+  ['home','reg','ord','price'].forEach(p=>$('p-'+p).hidden=page!==p);
+  const today=new Date().setHours(0,0,0,0);
+  $('sLoss').textContent='₹'+lossTotal(1);$('sCust').textContent=state.log.filter(x=>x.ts>=today).reduce((s,x)=>s+x.qty,0);
+  renderSend();renderPending();renderBlocked();renderReg();renderOrd();renderPrice();setUI();
+}
+function go(p){page=p;render();window.scrollTo(0,0)}
+function renderBlocked(){
+  let h='';
+  if(blocked)h+='<div class="warn">🎤 '+T().blocked+'</div>';
+  if(!SR)h+='<div class="warn">'+T().nosr+'</div>';
+  $('blocked').innerHTML=h;
+}
+function renderSend(){
+  const w=weekAgg();
+  $('sendCard').innerHTML='<b style="font-size:20px">📲 '+T().sendTitle+'</b><div style="color:var(--mut);margin-top:4px">'+(w.length?T().newItems(w.length):T().noNew)+'</div>'+
+   (w.length?'<button class="wa" id="bSend">💬 '+T().sendBtn+'</button>':'')+'<div class="ex">'+T().sendHint+'</div>';
+  const b=$('bSend');if(b)b.onclick=()=>{wantListen=true;onSpeech([SENDP[L()]])};
+}
+function renderPending(){
+  const el=$('pend');if(!ctx){el.innerHTML='';return}
+  const c=ctx,e=c.entry;let h='<div class="card pend">';
+  if(c.type==='confirm'){
+    h+='<h3>'+T().confirmQ+'</h3><div class="ent"><div class="em">'+emojiOf(e)+'</div><div><b>'+disp(e)+'</b><span>'+vlabel(e)+'</span>'+(e.custom&&e.custom.verified?'<span> ✔ online</span>':'')+'</div><div class="qtyb"><b>'+e.qty+'</b><span>'+T().cust(e.qty).replace(/^\d+\s*/,'')+'</span></div></div>'+
+     '<div class="yn"><button class="yes" data-y="1">✔ '+T().yes+'</button><button class="no" data-y="0">✖ '+T().no+'</button></div>';
+  }else if(c.type==='force'){h+='<h3>'+disp(e)+'</h3><div>'+T().inStock(disp(e))+'</div><div class="yn"><button class="yes" data-y="1">✔ '+T().yes+'</button><button class="no" data-y="0">✖ '+T().no+'</button></div>'}
+  else if(c.type==='variant'||c.type==='product'||c.type==='brand'){
+    h+='<h3>'+(c.type==='brand'?T().pickBrand:c.type==='variant'?T().pickVariant:T().pickProduct)+'</h3><div class="opts">'+c.opts.map((o,i)=>'<button class="opt" data-o="'+i+'"><i>'+(i+1)+'</i>'+(c.type==='variant'?o.l:c.type==='brand'?o.brand:o.name)+'</button>').join('')+'</div>';
+  }else if(c.type==='regnum'){h+='<h3>📱 '+T().regAsk+'</h3><div class="digits">__ __ __ __ __</div>'}
+  else if(c.type==='regconf'){h+='<h3>'+T().confNumber+'</h3><div class="digits">'+c.num+'</div><div class="yn"><button class="yes" data-y="1">✔ '+T().yes+'</button><button class="no" data-y="0">✖ '+T().no+'</button></div>'}
+  else if(c.type==='number'){h+='<h3>📞 '+T().askNumber+'</h3><div class="digits">__ __ __ __ __</div>'}
+  else if(c.type==='confnum'){h+='<h3>'+T().confNumber+'</h3><div class="digits">'+c.num+'</div><div class="yn"><button class="yes" data-y="1">✔ '+T().yes+'</button><button class="no" data-y="0">✖ '+T().no+'</button></div>'}
+  else if(c.type==='usesaved'){h+='<h3>'+T().sendTitle+'</h3><div class="digits">'+state.supplier+'</div><div class="yn"><button class="yes" data-y="1">✔ '+T().yes+'</button><button class="no" data-y="0">✖ '+T().no+'</button></div>'}
+  else if(c.type==='newbrand'){h+='<h3>🔤 English</h3><div>'+T().sayEnglish+'</div>'}
+  else h='';
+  el.innerHTML=h?h+'</div>':'';
+  el.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>tapYN(b.dataset.y==='1'));
+  el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>pickOption(+b.dataset.o));
+}
+function renderReg(){
+  const w=weekAgg();const cust=w.reduce((s,x)=>s+x.qty,0);
+  $('regSum').innerHTML='<b style="font-size:20px">₹'+lossTotal(7)+'</b> <span style="color:var(--mut)">'+T().regSum(cust,lossTotal(7)).replace('₹'+lossTotal(7),'').replace(/^ ·/,'·')+'</span>';
+  const mx=Math.max(1,...w.map(x=>x.qty));
+  $('regBars').innerHTML=w.slice(0,6).map(x=>'<div class="card bar"><div class="r"><span>'+x.item+' — '+x.qty+(x.price?' · ₹'+x.price*x.qty:'')+'</span></div><div class="b" style="width:'+Math.max(6,x.qty/mx*100)+'%"></div></div>').join('');
+  const rows=[...state.log].reverse();const d=T().dt;
+  $('regTable').innerHTML=rows.length?'<table><tr>'+d.map(x=>'<th>'+x+'</th>').join('')+'<th></th></tr>'+rows.map(x=>{const [dd,tt]=fmtT(x.ts).split('|');
+    return '<tr><td>'+dd+'<br><small>'+tt+'</small></td><td></td><td><b>'+x.item+'</b>'+(x.verified?' ✔':'')+'</td><td><small>'+x.heard+'</small></td><td>'+x.variant+'</td><td>'+x.qty+'</td><td>'+(x.price?x.price*x.qty:'—')+'</td><td><button class="x" data-del="'+x.id+'">✕</button></td></tr>'}).join('').replace(/<td><\/td>/g,'')+'</table>':'<div style="color:var(--mut)">'+T().empty+'</div>';
+  $('regTable').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{state.log=state.log.filter(x=>x.id!=b.dataset.del);save();render()});
+  $('bShare').textContent='📤 '+T().share;
+}
+function renderOrd(){
+  const w=weekAgg();
+  $('ordList').innerHTML=w.length?w.map(x=>'<div class="ord"><div class="em">'+(CATS[x.cat]?CATS[x.cat][0]:'🛒')+'</div><div class="m"><b>'+x.item+'</b><br><span style="color:var(--mut)">'+x.variant+'</span>'+(x.qty>=3?' <span class="hot">'+T().hot+'</span>':'')+'</div><div class="badge">'+x.qty+'<div style="font-size:11px;font-weight:600">'+T().cust(x.qty).replace(/^\d+\s*/,'')+'</div></div></div>').join(''):'<div style="color:var(--mut)">'+T().noNew+'</div>';
+  $('ordNum').innerHTML='<b>📞 '+T().supNum+'</b><div class="digits">'+(state.supplier||'—')+'</div><div class="ex">'+(state.supplier?T().changeNum:T().notSet)+'</div>';
+  $('bSend2').textContent='💬 '+T().sendBtn;
+}
+function renderPrice(){
+  const open=[...document.querySelectorAll('#priceList details[open]')].map(d=>d.dataset.c);
+  $('priceList').innerHTML=Object.keys(CATS).map(c=>{const ps=P.filter(p=>p.cat===c);if(!ps.length)return'';
+    return '<details data-c="'+c+'"'+(open.includes(c)?' open':'')+'><summary>'+CATS[c][0]+' '+catName(c)+'</summary>'+ps.map(p=>p.variants.map((v,i)=>'<div class="vr"><div class="l"><b>'+(i===0?p.name:'')+'</b>'+(i===0?'<br>':'')+'<small>'+v.l+' · ~₹'+v.p+'</small></div><button class="sw'+(state.stock[v.k]?' on':'')+'" data-k="'+v.k+'" aria-label="keep"></button></div>').join('')).join('')+'</details>'}).join('');
+  document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(state.stock[k])delete state.stock[k];else state.stock[k]=1;save();renderPrice()});
+}
+
+/* ================= GUIDED TOUR (voice-over) ================= */
+const TOUR=[['#mic','🎤'],['#sumCard','💰'],['#sendCard','📲'],['#bHelp','❓'],['#bLang','🌐'],['#bMute','🔊'],['#nav','🧭']];
+let tourOn=false,tourTok=0;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function startTour(i){tourOn=true;wantListen=false;stopRec();if(page!=='home')go('home');showStep(i||0)}
+function endTour(){tourOn=false;tourTok++;if('speechSynthesis' in window)speechSynthesis.cancel();speaking=false;$('tour').style.display='none';state.toured=true;save();wantListen=true;setUI();resumeRec()}
+async function showStep(i){
+  if(i>=TOUR.length)return endTour();
+  const tok=++tourTok,el=document.querySelector(TOUR[i][0]);
+  if(!el||!el.offsetParent){return showStep(i+1)}
+  const t=T().tour[i];$('tour').style.display='block';
+  el.scrollIntoView({block:'center',behavior:'instant'});
+  const r=el.getBoundingClientRect(),pad=8,sp=$('spot');
+  sp.style.left=(r.left-pad)+'px';sp.style.top=(r.top-pad)+'px';sp.style.width=(r.width+pad*2)+'px';sp.style.height=(r.height+pad*2)+'px';
+  const b=$('tbub');
+  b.innerHTML='<div class="dots">'+TOUR.map((_,k)=>'<i class="'+(k===i?'on':'')+'"></i>').join('')+'</div><div class="th"><em>'+TOUR[i][1]+'</em>'+t[0]+'</div><p>'+t[1]+'</p><div class="tb"><button id="tSk">'+T().tSkip+'</button><button class="nx" id="tNx">'+(i===TOUR.length-1?T().tDone:T().tNext)+'</button></div>';
+  b.style.top='';
+  const below=window.innerHeight-r.bottom,h=b.offsetHeight||230;
+  if(below>h+30)b.style.top=(r.bottom+pad+14)+'px';else if(r.top>h+30)b.style.top=(r.top-pad-14-h)+'px';else b.style.top='12px';
+  $('tSk').onclick=endTour;
+  $('tNx').onclick=()=>{tourTok++;if('speechSynthesis' in window)speechSynthesis.cancel();speaking=false;showStep(i+1)};
+  await say(t[1]);
+  if(state.muted)await sleep(Math.min(9000,t[1].length*60));
+  if(tok===tourTok&&tourOn){await sleep(500);if(tok===tourTok&&tourOn)showStep(i+1)}
+}
+function enterApp(){
+  $('welcome').hidden=true;$('app').hidden=false;started=true;wantListen=true;render();
+  if(navigator.permissions)navigator.permissions.query({name:'microphone'}).then(p=>{if(p.state==='denied'){blocked=true;wantListen=false;renderBlocked();setUI()}}).catch(()=>{});
+  if(!state.phone){setCtx({type:'regnum'});say(T().regAsk)}
+  else if(!state.toured){startTour(0)}
+  else say(T().welcome);
+}
+function setLang(l){state.lang=l;srLang=null;save();render();if(listening){stopRec();resumeRec()}}
+
+/* ================= BOOT ================= */
+function init(){
+  const wl=$('wlang');wl.innerHTML=Object.keys(LANGS).map(k=>'<button class="chip'+(state.lang===k?' on':'')+'" data-l="'+k+'">'+LANGS[k].name+'</button>').join('');
+  wl.querySelectorAll('button').forEach(b=>b.onclick=()=>{state.lang=b.dataset.l;save();init()});
+  document.querySelectorAll('#welcome [data-i]').forEach(e=>e.textContent=T()[e.dataset.i]);
+  if(location.protocol==='file:'){const f=$('fileWarn');f.hidden=false;f.textContent=T().fileWarn;f.style.color='#C0392B';f.style.fontWeight='700'}
+}
+$('startBtn').onclick=()=>enterApp();
+$('mic').onclick=()=>{ if(blocked){blocked=false;renderBlocked()} if(listening&&!speaking){wantListen=false;stopRec();setUI();return}
+  if(speaking){speechSynthesis.cancel();speaking=false}wantListen=true;setUI();startRec()};
+$('bHelp').onclick=()=>startTour(0);
+$('bLang').onclick=()=>{const ks=Object.keys(LANGS);setLang(ks[(ks.indexOf(L())+1)%ks.length])};
+$('bMute').onclick=()=>{state.muted=!state.muted;save();if(state.muted&&'speechSynthesis' in window){speechSynthesis.cancel();speaking=false;resumeRec()}render()};
+$('typedGo').onclick=()=>{const v=$('typed').value.trim();if(v){$('typed').value='';$('heard').textContent=T().heard+'“'+v+'”';onSpeech([v])}};
+$('typed').onkeydown=e=>{if(e.key==='Enter')$('typedGo').click()};
+$('bSend2').onclick=()=>{wantListen=true;onSpeech([SENDP[L()]])};
+$('bShare').onclick=()=>{const w=weekAgg();const txt=T().regSum(w.reduce((s,x)=>s+x.qty,0),lossTotal(7))+'\n\n'+w.map((x,i)=>(i+1)+'. '+x.item+' – '+x.variant+' – '+x.qty).join('\n');
+  if(navigator.share)navigator.share({text:txt}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')};
+$('clearData').onclick=e=>{e.preventDefault();if(confirm('Clear all saved data?')){localStorage.removeItem(KEY);location.reload()}};
+init();
+</script>
+</body>
+</html>
