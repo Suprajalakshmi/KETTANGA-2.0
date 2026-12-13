@@ -1,70 +1,81 @@
-KETTANGA
+# KETTANGA
 
 **A multilingual, voice-first missed-demand recording tool for Indian kirana stores.**
 
-When a customer asks for something the shop doesn't stock, the shopkeeper says "nahi hai" and that demand disappears. Sales apps record what sold. Nothing records what customers *wanted and couldn't get*. Kettanga captures it, by voice, in the shopkeeper's own language.
+When a customer asks for something the shop doesn't stock, the shopkeeper says, "Nahi hai," and that demand disappears.
 
-> Built for the Scaler x Wispr "India Runs on Voice" hackathon.
+Sales apps record what sold. Nothing records what customers *wanted but couldn't get*.
+
+Kettanga captures those missed requests through voice, in the shopkeeper's own language, and organises them into useful information for future stocking decisions.
+
+> Built for the Scaler × Wispr "India Runs on Voice" hackathon.
 
 ## Demo
 
-[Watch the demo video](PASTE-YOUR-EXISTING-VIDEO-LINK-HERE)
+**Demo video:** [Watch the demo](PASTE-YOUR-EXISTING-VIDEO-LINK-HERE)
 
-Live app : https://astonishing-starship-a1854c.netlify.app/
+**Live app:** https://astonishing-starship-a1854c.netlify.app/
 
 ---
 
-## 1. The problem
+## 1. The Problem
 
-- A kirana owner hears many requests a day for products that are out of stock.
-- Today those requests live only in memory, or in a paper notebook, if at all.
-- Stocking decisions are made without knowing what customers actually asked for.
-- Typing product names in English is a barrier for many shopkeepers, so most digital tools don't get used for this.
+- A kirana owner hears many requests for products that are out of stock.
+- Today, those requests live only in memory or in a paper notebook, if they are recorded at all.
+- Stocking decisions are often made without a clear record of what customers actually requested.
+- Typing product names in English can be a barrier for many shopkeepers, making digital tools less accessible.
 
-## 2. What Kettanga does today
+## 2. What Kettanga Does Today
 
-Kettanga is a working **client-side prototype** that lets a shopkeeper:
+Kettanga is a working **client-side prototype** that allows a shopkeeper to:
 
-1. **Say or type** a missed request, for example "two packets Sunfeast Mom's Magic".
-2. Have the app **identify the product and quantity** using rule-based matching.
-3. **Confirm** with a yes or no before anything is saved.
-4. **Save** the entry on the device.
-5. **Review** it later through a Today summary, a Missed list, a supplier Order list, and a spoken read-summary.
+1. **Speak or type** a missed request. For example: "Two packets Sunfeast Mom's Magic."
+2. **Identify the product and quantity** using rule-based matching.
+3. **Confirm the result** with a yes-or-no prompt before anything is saved.
+4. **Save the entry** on the device.
+5. **Review the information** through a Today summary, Missed list, Supplier Order list and spoken read-summary.
 
-### The flow
+### The workflow
 
-```
+```text
 Customer asks for an unavailable item
-        |
-        v
-Shopkeeper speaks (or types) the request
-        |
-        v
-Browser speech recognition -> text
-        |
-        v
-Our matching engine:
-  product list + spelling-distance matching
-  + sound matching across scripts + number words
-        |
-        v
-App shows its understanding: "Product, quantity. Correct?"
-        |
-   yes  |  no
-        v     \-> discard / try again
-Saved on the device
-        |
-        v
-Today totals | Missed list | Supplier Order list | Voice read-summary
+                 |
+                 v
+Shopkeeper speaks or types the request
+                 |
+                 v
+Browser speech recognition -> Text
+                 |
+                 v
+          Matching engine
+     - Product list
+     - Spelling-distance matching
+     - Sound matching across scripts
+     - Number-word recognition
+                 |
+                 v
+       App displays its understanding
+          "Product, quantity. Correct?"
+                 |
+           Yes   |   No
+                 |    \
+                 v     -> Discard / try again
+        Saved on the device
+                 |
+                 v
+ Today totals | Missed list | Supplier Order list
+                 |
+                 v
+          Voice read-summary
 ```
 
-## 3. Features
+## 3. Features and Development Status
 
 | Feature | Status |
 |---|---|
 | Voice input | Built |
 | Text input (fallback) | Built |
-| Six languages: Tamil, English, Hindi, Telugu, Kannada, Malayalam | Implemented |
+| Six languages: Tamil, English, Hindi, Telugu, Kannada and Malayalam | Implemented |
 | Product identification (rule-based) | Built |
 | Spelling-distance matching | Built |
 | Sound matching across scripts | Built |
@@ -83,151 +94,176 @@ Today totals | Missed list | Supplier Order list | Voice read-summary
 | Sales tracking | Roadmap |
 | Neighbourhood analytics | Roadmap |
 
-## 4. How it works (what we built ourselves)
+## 4. How It Works
 
-There is **no AI model and no backend**. Everything between the speech engine's output and the saved record is our own logic.
+### What We Built Ourselves
 
-| Layer | What exists |
+There is **no AI model and no backend**. Everything between the speech engine's output and the saved record is handled by our own logic.
+
+| Layer | Implementation |
 |---|---|
 | Application | A single web page (`index.html`) |
-| Speech to text | The browser's built-in speech recognition |
-| Language understanding | Our rule-based matching engine |
+| Speech-to-text | Browser's built-in speech recognition |
+| Language understanding | Rule-based matching engine |
 | Product matching | Product list, spelling distance (edit distance) and phonetic matching across scripts |
-| Quantity | Number-word recognition from natural speech |
+| Quantity recognition | Number-word recognition from natural speech |
 | Error control | Human confirmation (yes/no) before saving |
-| Storage | Browser local storage, on the device |
-| External call | An online brand check |
-| Backend / server DB / AI API | None |
+| Storage | Browser local storage on the device |
+| External call | Online brand check |
+| Backend / server database / AI API | None |
 
-### Why rule-based
+### Why Rule-Based Matching?
 
-- A kirana's product vocabulary is small and closed, which suits matching well.
-- It is fast, predictable, explainable and has no cost per entry.
-- The confirmation step catches mistakes before they are saved.
+- A kirana store's product vocabulary is relatively small and closed, making rule-based matching a practical starting point.
+- It is fast, predictable and explainable.
+- It does not introduce a per-entry AI API cost.
+- The confirmation step helps catch mistakes before records are saved.
 
-### Matching, step by step
+### Matching Process
 
-1. **Normalise** the recognised text.
-2. **Number words** are converted into a quantity.
-3. **Spelling distance** compares the text against the product list to catch near-misses and recognition errors.
-4. **Sound matching** compares words by pronunciation across scripts, so a native-script word and its English spelling can map to the same product.
-5. The best match is **shown to the shopkeeper for confirmation**.
-6. If recognition fails, the app can **switch the recogniser language** and retry, or the shopkeeper can **type instead**.
+1. **Normalisation:** The recognised text is normalised.
+2. **Number recognition:** Number words are converted into quantities.
+3. **Spelling-distance matching:** The text is compared against the product list to identify near-matches and possible recognition errors.
+4. **Sound matching:** Words are compared by pronunciation across scripts, allowing native-script and English product names to map to the same product.
+5. **Confirmation:** The best match is displayed to the shopkeeper for confirmation.
+6. **Retry and fallback:** If recognition fails, the app can switch the recogniser language and retry. The shopkeeper can also use text input.
 
-## 5. Languages
+## 5. Language Support
 
-Tamil, English, Hindi, Telugu, Kannada, Malayalam.
+Kettanga currently supports:
+
+- Tamil
+- English
+- Hindi
+- Telugu
+- Kannada
+- Malayalam
+
+Additional details:
 
 - Product names are matched in English and native scripts.
-- Mixed-language input (for example Hinglish or Tanglish) is **partially** handled.
-- Spoken accuracy depends on the browser's speech engine. See [Testing](#7-testing-and-accuracy).
+- Mixed-language input, such as Hinglish and Tanglish, is partially handled.
+- Spoken accuracy depends on the browser's speech recognition engine and has not yet been measured at scale.
 
-## 6. Run it
+See [Testing and Accuracy](#7-testing-and-accuracy).
+
+## 6. How to Run the Application
 
 ### Requirements
 
-- **Google Chrome or Microsoft Edge** (speech recognition support varies in other browsers)
-- A working **microphone**
-- An **internet connection** (browser speech recognition and the brand check use it)
+- **Google Chrome or Microsoft Edge:** Speech recognition support varies across browsers.
+- **A working microphone.**
+- **An internet connection:** Required for browser speech recognition and the online brand check.
 
-### Option A: Windows (easiest)
+### Option A: Windows (Easiest)
 
 1. Download or clone this repository and unzip it.
 2. Double-click **`START-KETTANGA.bat`**. It starts a small local server and opens `http://localhost:8080`.
-3. When the browser asks for microphone access, click **Allow**.
-4. Keep the black server window open while using the app. Close it to stop.
+3. When the browser requests microphone access, click **Allow**.
+4. Keep the black server window open while using the application. Close it to stop the server.
 
-### Option B: Python (any OS)
+### Option B: Python (Any OS)
+
+Open a terminal in the project directory and run:
 
 ```bash
 cd KETTANGA-2.0
 python -m http.server 8080
 ```
 
-Then open `http://localhost:8080` in Chrome or Edge.
+Then open the following address in Chrome or Edge:
 
-### Why a local server?
+```text
+http://localhost:8080
+```
 
-Browsers only allow microphone access on `localhost` or `https` pages, so opening `index.html` directly from the file system may not allow the mic.
+### Why Use a Local Server?
+
+Browsers generally allow microphone access only on secure contexts, such as `localhost` or HTTPS pages. Opening `index.html` directly from the file system may prevent microphone access.
 
 ### Troubleshooting
 
-| Problem | Fix |
+| Problem | Possible solution |
 |---|---|
-| Mic button does nothing | Allow the microphone in the browser's site settings, and use Chrome or Edge |
-| Nothing is recognised | Check your internet connection and that the right language is selected |
-| Wrong language heard | Switch the language in the app and try again, or use text input |
-| Page won't load | Make sure the server window is still open and the port is `8080` |
-| Entries disappeared | Entries live in browser local storage. Clearing browser data erases them |
+| Microphone button does nothing | Allow microphone access in browser site settings and use Chrome or Edge. |
+| Nothing is recognised | Check your internet connection and selected language. |
+| Wrong language is recognised | Switch the selected language and try again, or use text input. |
+| Page won't load | Ensure the local server is running and port `8080` is available. |
+| Entries disappeared | Entries are stored in browser local storage. Clearing browser data can erase them. |
 
-## 7. Testing and accuracy
+## 7. Testing and Accuracy
 
 We tested the matching engine with spoken and typed phrases.
 
-| Language | Phrases tested | Correct on first attempt | Correct after confirm/retry |
-|---|---|---|---|
-| English | FILL | FILL | FILL |
-| Hindi | FILL | FILL | FILL |
-| Tamil | FILL | FILL | FILL |
-| Telugu | FILL | FILL | FILL |
-| Kannada | FILL | FILL | FILL |
-| Malayalam | FILL | FILL | FILL |
+The following table is intended to record the results of our informal tests:
 
-*These are small, informal tests on the developers' own voices, not a formal accuracy study. Tests in noisy, real-shop conditions and with real shopkeepers are still to be done.*
+| Language | Phrases tested | Correct on first attempt | Correct after confirmation/retry |
+|---|---:|---:|---:|
+| English | To be filled | To be filled | To be filled |
+| Hindi | To be filled | To be filled | To be filled |
+| Tamil | To be filled | To be filled | To be filled |
+| Telugu | To be filled | To be filled | To be filled |
+| Kannada | To be filled | To be filled | To be filled |
+| Malayalam | To be filled | To be filled | To be filled |
 
-## 8. Known limitations
+*These are small, informal tests using the developers' own voices, not a formal accuracy study. Testing in noisy, real-shop conditions and with real shopkeepers is still required.*
 
-1. No AI model. Understanding is rule-based, so unusual phrasing can be missed.
-2. No backend or server database. Data lives on one device and is lost if browser data is cleared.
-3. Spoken accuracy depends on the browser's speech engine and has not been measured at scale.
-4. Mixed-language handling is partial.
-5. Records can be deleted but not edited.
-6. Noisy environments reduce speech recognition quality. Text input is the fallback.
-7. No sales tracking and no neighbourhood analytics yet.
-8. Not yet validated with shopkeepers in real stores.
+## 8. Known Limitations
 
-## 9. Risks and fallbacks
+1. **No AI model:** Understanding is rule-based, so unusual phrasing may not be recognised correctly.
+2. **No backend or server database:** Data is stored on one device and may be lost if browser data is cleared.
+3. **Unmeasured spoken accuracy:** Recognition depends on the browser's speech engine and has not been measured at scale.
+4. **Partial mixed-language handling:** Mixed-language input is not fully supported.
+5. **No record editing:** Records can be deleted, but existing entries cannot currently be edited.
+6. **Noisy environments:** Background noise can reduce speech recognition quality. Text input is available as a fallback.
+7. **No sales tracking or neighbourhood analytics:** These are future development possibilities, not current capabilities.
+8. **No real-shop validation yet:** The product still needs structured testing with shopkeepers in actual store environments.
 
-| Risk | Fallback |
+## 9. Risks and Fallbacks
+
+| Risk | Fallback or mitigation |
 |---|---|
-| Speech recognition fails or is inaccurate | Text input, language switch and retry, yes/no confirmation before saving |
-| No internet | Text entry works for matching; speech and the brand check need a connection |
-| Product not in our list | Saved as entered and flagged for review (see `index.html` behaviour; update if different) |
-| Data loss from clearing the browser | Planned: cloud sync and export |
-| Shopkeeper doesn't keep the habit | To be tested with real shops; the Order list is designed to show the value quickly |
-| Privacy and consent | Only the shopkeeper's own entries are stored, on their own device; no customer identity is recorded |
-| Cost | No cost per entry today. Any paid speech API added later would be a new cost to manage |
+| Speech recognition fails or is inaccurate | Text input, language switching, retry and yes/no confirmation before saving. |
+| No internet connection | Text entry and local matching can still be used; speech recognition and the online brand check require connectivity. |
+| Product is not in the product list | Behaviour depends on the current matching and saving implementation; this should be verified during testing. |
+| Data loss from clearing browser data | Planned improvement: cloud synchronisation and export. |
+| Shopkeeper does not continue using the application | To be tested with real shops. The Supplier Order list is designed to make recorded demand easier to review. |
+| Privacy and consent | Only the shopkeeper's own entries are stored on their device; customer identities are not recorded. |
+| Operating cost | No cost per entry today. Any paid speech API introduced later would add a new cost to manage. |
 
 ## 10. About Wispr
 
-Kettanga currently uses the **browser's own speech recognition**. It is not integrated with Wispr. A workflow where Wispr Flow dictates text into Kettanga's text box is a possible future direction.
+Kettanga currently uses the **browser's built-in speech recognition**.
+
+It is not natively integrated with Wispr Flow.
+
+A workflow in which Wispr Flow dictates text into Kettanga's text input is a possible future direction, but this has not yet been tested.
 
 ## 11. Roadmap
 
-1. Validate with real shopkeepers.
-2. Measure accuracy properly across the six languages, including noisy conditions.
-3. Add record editing.
-4. Optional cloud sync and backup.
-5. Sales tracking, to compare missed demand against what actually sold.
-6. Aggregated demand insights for distributors and neighbourhood retail.
+Our development roadmap focuses on improving reliability, usability and the value of recorded demand.
 
-**Vision:** evolve from a demand-recording tool into a demand-intelligence platform that connects customer requests, stocking decisions and actual sales.
+1. Validate the application with real shopkeepers.
+2. Measure accuracy properly across all six languages, including noisy environments.
+3. Add the ability to edit existing records.
+4. Explore optional cloud synchronisation and backup.
+5. Develop sales tracking to compare missed demand against products subsequently sold.
+6. Explore aggregated demand insights for distributors and neighbourhood retail.
 
-## 12. Repository structure
+### Long-Term Vision
 
-```
+Our vision is to evolve Kettanga from a missed-demand recording tool into a **demand intelligence platform** that connects customer requests, stocking decisions and actual sales.
+
+We believe technology should adapt to people, not the other way around.
+
+Our ambition is to make modern business technology more accessible to small retailers through natural conversation.
+
+## 12. Repository Structure
+
+```text
 KETTANGA-2.0/
 ├── index.html          # The whole application
 ├── START-KETTANGA.bat  # One-click start for Windows
 ├── serve.ps1           # Local server script used by the .bat file
-└── README.md           # This file
+└── README.md           # Project documentation
 ```
-
-## 13. Team
-
-- NAME: ROLE
-- NAME: ROLE
-
-Chennai Institute of Technology
-Contact: EMAIL
-0
