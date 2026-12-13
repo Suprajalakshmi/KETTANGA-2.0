@@ -1,4 +1,4 @@
-KETTANGA 
+KETTANGA
 
 **A multilingual, voice-first missed-demand recording tool for Indian kirana stores.**
 
