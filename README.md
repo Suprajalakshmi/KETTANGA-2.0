@@ -74,7 +74,7 @@ Browser speech recognition -> Text
 |---|---|
 | Voice input | Built |
 | Text input (fallback) | Built |
-| Six languages: Tamil, English, Hindi, Telugu, Kannada and Malayalam | Implemented |
+| Eight languages: Tamil, English, Hindi, Telugu, Kannada, Malayalam, Marathi and Bengali| Implemented |
 | Product identification (rule-based) | Built |
 | Spelling-distance matching | Built |
 | Sound matching across scripts | Built |
@@ -85,6 +85,8 @@ Browser speech recognition -> Text
 | Missed list | Built |
 | Supplier Order list | Built |
 | Voice read-summary command | Built |
+| Send supplier list now or later | Built |
+| Backup and restore | Built |
 | Language switch after a failed recognition attempt | Built |
 | Online brand check (external call) | Built |
 | Editing existing records | Not built |
