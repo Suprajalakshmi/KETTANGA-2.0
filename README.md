@@ -8,13 +8,12 @@ Sales apps record what sold. Nothing records what customers *wanted but couldn't
 
 Kettanga captures those missed requests through voice, in the shopkeeper's own language, and organises them into useful information for future stocking decisions.
 
-> Built for the Scaler × Wispr "India Runs on Voice" hackathon.
 
 ## Demo
 
 **Demo video:** [Watch the demo](PASTE-YOUR-EXISTING-VIDEO-LINK-HERE)
 
-**Live app:** https://astonishing-starship-a1854c.netlify.app/
+**Live app:** https://visionary-cocada-a94547.netlify.app/
 
 ---
 
