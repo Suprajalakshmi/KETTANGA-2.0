@@ -4,14 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14306B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kettanga">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Kettanga: Missed Sales Register</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;800&family=Noto+Sans+Tamil:wght@400;600;800&family=Noto+Sans+Devanagari:wght@400;600;800&family=Noto+Sans+Telugu:wght@400;600;800&family=Noto+Sans+Kannada:wght@400;600;800&family=Noto+Sans+Malayalam:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;800&family=Noto+Sans+Tamil:wght@400;600;800&family=Noto+Sans+Devanagari:wght@400;600;800&family=Noto+Sans+Telugu:wght@400;600;800&family=Noto+Sans+Kannada:wght@400;600;800&family=Noto+Sans+Malayalam:wght@400;600;800&family=Noto+Sans+Bengali:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#14306B;--saf:#FF9933;--green:#138808;--red:#C0392B;--bg:#F2F6FB;--card:#fff;--ink:#14213D;--mut:#5B6B85;--line:#DCE4F0}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans','Noto Sans Tamil','Noto Sans Devanagari','Noto Sans Telugu','Noto Sans Kannada','Noto Sans Malayalam',system-ui,sans-serif;font-size:18px}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans','Noto Sans Tamil','Noto Sans Devanagari','Noto Sans Telugu','Noto Sans Kannada','Noto Sans Malayalam','Noto Sans Bengali',system-ui,sans-serif;font-size:18px}
 body.onboard #sumCard,body.onboard #sendCard,body.onboard #nav,body.onboard #ex{display:none}
 body.onboard #app{padding-bottom:20px}
 .regstep{display:flex;gap:6px;margin-bottom:10px}.regstep i{flex:1;height:8px;border-radius:5px;background:#DCE4F0}.regstep i.on{background:var(--green)}
@@ -123,6 +130,7 @@ nav button{flex:1;border:0;background:#fff;padding:8px 2px 8px;font-size:13px;fo
 nav button b{display:block;font-size:24px}
 nav button.on{background:#EEF3FA;border-top-color:var(--saf)}
 .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--green);color:#fff;border-radius:30px;padding:12px 22px;font-weight:800;z-index:60;font-size:18px;display:none}
+body.big{zoom:1.2}
 </style>
 </head>
 <body>
@@ -139,6 +147,7 @@ nav button.on{background:#EEF3FA;border-top-color:var(--saf)}
   </div>
   <button class="bigbtn" id="startBtn">Start · தொடங்கு · शुरू<br><small style="font-size:15px;font-weight:600">ప్రారంభం · ಶುರು · തുടങ്ങൂ</small></button>
   <div class="chips six" id="wlang"></div>
+  <button class="chip" id="installBtn" hidden style="margin-top:14px;font-size:18px">📲 Install app · ஆப் நிறுவு · ऐप इंस्टॉल</button>
   <div class="note" id="fileWarn" hidden></div>
   <div class="note" data-i="wnote"></div>
 </div>
@@ -170,16 +179,20 @@ nav button.on{background:#EEF3FA;border-top-color:var(--saf)}
       </div>
       <div id="pend"></div>
       <div id="blocked"></div>
+      <div id="waCard"></div>
       <div class="card sendcard" id="sendCard"></div>
       <div class="fall"><input id="typed" data-ph="typePh"><button id="typedGo">➤</button></div>
     </section>
 
     <section class="page" id="p-reg" hidden>
       <div class="card" id="regSum"></div>
+      <div class="card" id="recap"></div>
+      <div class="card" id="trend"></div>
       <div id="regBars"></div>
       <h2 data-i="register"></h2>
       <div class="card" id="regTable" style="overflow-x:auto"></div>
       <button class="ghost" id="bShare"></button>
+      <div class="card" id="moreCard" style="margin-top:14px"></div>
     </section>
 
     <section class="page" id="p-ord" hidden>
@@ -204,8 +217,9 @@ nav button.on{background:#EEF3FA;border-top-color:var(--saf)}
 <script>
 /*CORE-START*/
 const LANGS={ta:{sr:'ta-IN',tts:'ta-IN',name:'தமிழ்'},en:{sr:'en-IN',tts:'en-IN',name:'English'},hi:{sr:'hi-IN',tts:'hi-IN',name:'हिन्दी'},
- te:{sr:'te-IN',tts:'te-IN',name:'తెలుగు'},kn:{sr:'kn-IN',tts:'kn-IN',name:'ಕನ್ನಡ'},ml:{sr:'ml-IN',tts:'ml-IN',name:'മലയാളം'}};
-const LI={en:1,ta:2,hi:3};
+ te:{sr:'te-IN',tts:'te-IN',name:'తెలుగు'},kn:{sr:'kn-IN',tts:'kn-IN',name:'ಕನ್ನಡ'},ml:{sr:'ml-IN',tts:'ml-IN',name:'മലയാളം'},
+ bn:{sr:'bn-IN',tts:'bn-IN',name:'বাংলা'},mr:{sr:'mr-IN',tts:'mr-IN',name:'मराठी'}};
+const LI={en:1,ta:2,hi:3,mr:3};
 
 // id: [emoji, en, ta, hi, spoken words]
 const CATS={
@@ -227,7 +241,9 @@ const CATS={
  spice:['🌶️','Masala','மசாலா','मसाला','masala|chilli powder|மசாலா|மிளகாய் தூள்|मसाला|మసాలా|ಮಸಾಲೆ|മസാല'],
  bread:['🍞','Bread','பிரெட்','ब्रेड','bread|பிரெட்|ப்ரெட்|ब्रेड|బ్రెడ్|ಬ್ರೆಡ್|ബ്രെഡ്'],
 };
-const SUBS={sugarfree:'sugar free|sugarfree|சுகர் ஃப்ரீ|சுகர் பிரீ|சுகர் ப்ரீ|शुगर फ्री|షుగర్ ఫ్రీ|ಶುಗರ್ ಫ್ರೀ|ഷുഗർ ഫ്രീ',cream:'cream|கிரீம்|क्रीम|క్రీమ్|ಕ್ರೀಮ್|ക്രീം'};
+const CAT_BM={milk:'দুধ|दुध',curd:'দই',dairy:'মাখন|ঘি|लोणी|तूप',tea:'চা|কফি|चहा',health:'হেলথ ড্রিংক',biscuit:'বিস্কুট|बिस्कीट|बिस्किट',noodles:'নুডলস',snacks:'চিপস',drinks:'কোল্ড ড্রিংক|কোল্ড ড্রিংকস|शीतपेय',choco:'চকলেট',soap:'সাবান|साबण',wash:'ডিটারজেন্ট|डिटर्जंट|वॉशिंग पावडर',paste:'টুথপেস্ট|পেস্ট',oil:'তেল',grocery:'আটা|নুন|লবণ|पीठ|मीठ',spice:'মসলা',bread:'পাউরুটি|ব্রেড|पाव'};
+for(const k in CAT_BM)CATS[k][4]+='|'+CAT_BM[k];
+const SUBS={sugarfree:'সুগার ফ্রি|शुगर फ्री|sugar free|sugarfree|சுகர் ஃப்ரீ|சுகர் பிரீ|சுகர் ப்ரீ|शुगर फ्री|షుగర్ ఫ్రీ|ಶುಗರ್ ಫ್ರೀ|ഷുഗർ ഫ്രീ',cream:'ক্রিম|cream|கிரீம்|क्रीम|క్రీమ్|ಕ್ರೀಮ್|ക്രീം'};
 
 // [cat, brand, name, spoken aliases (| separated), sub, variants "label:size:unit:approxPrice,..."]
 const RAW=[
@@ -307,21 +323,25 @@ const RAW=[
 ];
 const P=RAW.map((r,i)=>({id:'p'+i,cat:r[0],brand:r[1],name:r[2],al:r[3].split('|'),sub:r[4],
   variants:r[5].split(',').map((s,j)=>{const a=s.split(':');return{k:'p'+i+'|'+j,l:a[0],s:+a[1],u:a[2],p:+a[3]}})}));
+const AL_BM={'Maggi':'মেগি|ম্যাগি|মাগি|मॅगी|मैगी','Pepsi':'পেপসি|पेप्सी|पेप्सी','Amul':'আমুল|अमूल','Aavin':'আভিন|आविन','Tide':'টাইড|टाइड','Lay\'s':'লেজ|লেস|लेज|लेझ','Bru':'ব্রু|ब्रू','Boost':'বুস্ট|बूस्ट','Tata':'টাটা|टाटा','Lux':'লাক্স|लक्स','Parle':'পারলে|पारले','Oreo':'ওরিও|ओरियो','Horlicks':'হরলিক্স|हॉर्लिक्स','Bournvita':'বোর্নভিটা|बॉर्नव्हिटा|बॉर्नविटा','Colgate':'কোলগেট|कोलगेट','Coca-Cola':'কোকা কোলা|কোক|कोका कोला|कोक'};
+for(const p of P){const e=AL_BM[p.brand];if(e)for(const a of e.split('|'))if(!p.al.includes(a))p.al.push(a)}
 const PBYID=Object.fromEntries(P.map(p=>[p.id,p]));
 
-const TD={'౦':0,'౧':1,'౨':2,'౩':3,'౪':4,'౫':5,'౬':6,'౭':7,'౮':8,'౯':9,'೦':0,'೧':1,'೨':2,'೩':3,'೪':4,'೫':5,'೬':6,'೭':7,'೮':8,'೯':9,'൦':0,'൧':1,'൨':2,'൩':3,'൪':4,'൫':5,'൬':6,'൭':7,'൮':8,'൯':9,'௦':0,'௧':1,'௨':2,'௩':3,'௪':4,'௫':5,'௬':6,'௭':7,'௮':8,'௯':9,'०':0,'१':1,'२':2,'३':3,'४':4,'५':5,'६':6,'७':7,'८':8,'९':9};
+const TD={'০':0,'১':1,'২':2,'৩':3,'৪':4,'৫':5,'৬':6,'৭':7,'৮':8,'৯':9,'౦':0,'౧':1,'౨':2,'౩':3,'౪':4,'౫':5,'౬':6,'౭':7,'౮':8,'౯':9,'೦':0,'೧':1,'೨':2,'೩':3,'೪':4,'೫':5,'೬':6,'೭':7,'೮':8,'೯':9,'൦':0,'൧':1,'൨':2,'൩':3,'൪':4,'൫':5,'൬':6,'൭':7,'൮':8,'൯':9,'௦':0,'௧':1,'௨':2,'௩':3,'௪':4,'௫':5,'௬':6,'௭':7,'௮':8,'௯':9,'०':0,'१':1,'२':2,'३':3,'४':4,'५':5,'६':6,'७':7,'८':8,'९':9};
 const NW={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,
 'ஒரு':1,'ஒன்று':1,'ஒன்னு':1,'ஒண்ணு':1,'இரண்டு':2,'ரெண்டு':2,'மூன்று':3,'மூணு':3,'நான்கு':4,'நாலு':4,'ஐந்து':5,'அஞ்சு':5,'ஆறு':6,'ஏழு':7,'எட்டு':8,'ஒன்பது':9,'ஒம்பது':9,'பத்து':10,
 ek:1,do:2,teen:3,char:4,paanch:5,panch:5,chhe:6,saat:7,aath:8,nau:9,das:10,'एक':1,'दो':2,'तीन':3,'चार':4,'पांच':5,'पाँच':5,'छह':6,'सात':7,'आठ':8,'नौ':9,'दस':10,
 'ఒకటి':1,'ఒక':1,'రెండు':2,'ఇద్దరు':2,'మూడు':3,'ముగ్గురు':3,'నాలుగు':4,'నలుగురు':4,'ఐదు':5,'ఆరు':6,'ఏడు':7,'ఎనిమిది':8,'తొమ్మిది':9,'పది':10,
 'ಒಂದು':1,'ಆರು':6,'ಎರಡು':2,'ಇಬ್ಬರು':2,'ಮೂರು':3,'ಮೂವರು':3,'ನಾಲ್ಕು':4,'ಐದು':5,'ಏಳು':7,'ಎಂಟು':8,'ಒಂಬತ್ತು':9,'ಹತ್ತು':10,
 'ഒന്ന്':1,'ഒരു':1,'രണ്ട്':2,'രണ്ടു':2,'മൂന്ന്':3,'നാല്':4,'നാലു':4,'അഞ്ച്':5,'ആറ്':6,'ഏഴ്':7,'എട്ട്':8,'ഒമ്പത്':9,'ഒൻപത്':9,'പത്ത്':10};
-const DW={zero:0,oh:0,'பூஜ்யம்':0,'ஜீரோ':0,'சைபர்':0,shunya:0,'शून्य':0,'जीरो':0,'సున్న':0,'జీరో':0,'ಸೊನ್ನೆ':0,'ಜೀರೋ':0,'പൂജ്യം':0,'സീറോ':0};
+Object.assign(NW,{'এক':1,'একটা':1,'একটি':1,'দুই':2,'দুটো':2,'দুজন':2,'তিন':3,'তিনজন':3,'চার':4,'চারজন':4,'পাঁচ':5,'ছয়':6,'সাত':7,'আট':8,'নয়':9,'দশ':10,
+ 'दोन':2,'पाच':5,'सहा':6,'नऊ':9,'दहा':10});
+const DW={'শূন্য':0,'জিরো':0,zero:0,oh:0,'பூஜ்யம்':0,'ஜீரோ':0,'சைபர்':0,shunya:0,'शून्य':0,'जीरो':0,'సున్న':0,'జీరో':0,'ಸೊನ್ನೆ':0,'ಜೀರೋ':0,'പൂജ്യം':0,'സീറോ':0};
 const STOP='customer customers customer\'s asked ask for wanted want needed need not available no stock none there was were came looking they he she one packet packets pack pouch sachet bottle bottles pcs people persons person of the a an and i don\'t have out sir is in it also please brand item items'.split(' ');
 const STOPTA=['கஸ்டமர்','கேட்ட','வேண்','வேணு','இல்ல','இல்லை','பேர்','பேரு','வந்த','பாக்கெட்','பாட்டில்','ஒரு','கிடையா','சொன்ன','இருக்கா','கடையில','கடைல'];
 const STOPHI=['ग्राहक','माँगा','मांगा','चाहिए','नहीं','था','थी','है','का','की','के','पैकेट','लोग','ने','को','और','एक'];
 
-function norm(s){s=(s||'').toLowerCase();s=s.replace(/[௦-௯०-९]/g,c=>TD[c]);return s.replace(/[’‘`]/g,"'").replace(/[.,!?;:"()]/g,' ').replace(/\s+/g,' ').trim()}
+function norm(s){s=(s||'').toLowerCase();s=s.replace(/[௦-௯०-९౦-౯೦-೯൦-൯০-৯]/g,c=>TD[c]);return s.replace(/[’‘`]/g,"'").replace(/[.,!?;:"()]/g,' ').replace(/\s+/g,' ').trim()}
 function squish(s){return s.replace(/[\s\-'&]/g,'')}
 function numNorm(s){return norm(s).split(' ').map(w=>NW[w]!=null?String(NW[w]):w).join(' ')}
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
@@ -359,7 +379,7 @@ function pkey(str){
       if((cp>=0xB85&&cp<=0xB94)||(cp>=0xBBE&&cp<=0xBCC)){inh=false;out+='.'}
       continue;
     }
-    const base=(cp>=0xD00&&cp<=0xD7F)?0xD00:(cp>=0xC80&&cp<=0xCFF)?0xC80:(cp>=0xC00&&cp<=0xC7F)?0xC00:(cp>=0x900&&cp<=0x97F)?0x900:0;
+    const base=(cp>=0x980&&cp<=0x9FF)?0x980:(cp>=0xD00&&cp<=0xD7F)?0xD00:(cp>=0xC80&&cp<=0xCFF)?0xC80:(cp>=0xC00&&cp<=0xC7F)?0xC00:(cp>=0x900&&cp<=0x97F)?0x900:0;
     if(!base)continue;
     const o=cp-base;
     if(o>=0x15&&o<=0x39){cons(ICL[o-0x15]);continue}
@@ -394,7 +414,8 @@ function scoreP(p,t,tsq){
     if(has(t,tsq,a)){const s=10+squish(norm(a)).length;if(s>best){best=s;al=a}}
   }
   if(best) return {score:best,alias:al};
-  const toks=t.split(' ').filter(w=>w.length>=5&&LAT.test(w));
+  const raw=t.split(' ').filter(w=>w&&!/^\d+$/.test(w)&&LAT.test(w)),toks=[];
+  for(let i=0;i<raw.length;i++){if(raw[i].length>=5)toks.push(raw[i]);if(i+1<raw.length&&(raw[i]+raw[i+1]).length>=6)toks.push(raw[i]+raw[i+1])}
   for(const a of p.al){const n=norm(a);if(!LAT.test(n)||n.includes(' '))continue;const asq=squish(n);if(asq.length<5)continue;
     for(const w of toks){const d=lev(w,asq);if(d<=(asq.length<=6?1:2)){const s=5+asq.length-d*2;if(s>best){best=s;al=a}}}}
   if(best)return {score:best,alias:al};
@@ -449,11 +470,13 @@ function pickVariants(p,e){
   else if(e.rs!=null){const f=vs.filter(v=>v.p===e.rs);if(f.length)vs=f;else return {custom:'₹'+e.rs+' pack'}}
   return {vs};
 }
+const STOPX=['అవును','కాదు','సరే','మంది','ఇద్దరు','ಹೌದು','ಇಲ್ಲ','ಸರಿ','ಜನ','ಇಬ್ಬರು','അതെ','അല്ല','ശരി','പേർ','ആമാ','ஆம','இல்ல','சரி','ஓகே','பேர்','பேரு'];
+const STOPW=/^(yes|no|yeah|yep|nope|ok|okay|haan|han|nahi|ya|hello|hi|please|sorry|again|what|the|to|too|two|for|ask|asking|asks|cancel|stop)$/;
 function candidateOf(raw){
   const t=numNorm(raw);
   const ex=extractSize(t);
   const catw=Object.values(CATS).flatMap(c=>c[4].split('|'));
-  return ex.rest.split(' ').filter(w=>w&&!/^\d+$/.test(w)&&!STOP.includes(w)&&!STOPTA.some(s=>w.startsWith(s))&&!STOPHI.includes(w)&&!catw.includes(w)).join(' ').trim();
+  return ex.rest.split(' ').filter(w=>w&&!/^\d+$/.test(w)&&!STOP.includes(w)&&!STOPW.test(w)&&!STOPX.some(s=>w.startsWith(s))&&!STOPTA.some(s=>w.startsWith(s))&&!STOPHI.includes(w)&&!catw.includes(w)).join(' ').trim();
 }
 /*CORE-END*/
 
@@ -778,6 +801,177 @@ X.ml={regTitle:'രജിസ്ട്രേഷൻ',regAsk:'കെട്ടാങ
  ['ശബ്ദ ബട്ടൺ','ഈ സ്പീക്കർ ബട്ടൺ എന്റെ ശബ്ദം ഓണോ ഓഫോ ആക്കും. ഓഫ് ആയാലും എന്റെ വാക്കുകൾ സ്ക്രീനിൽ വായിക്കാം.'],
  ['താഴത്തെ മെനു','ഈ നാല് ബട്ടണുകൾ പേജുകളാണ്. ഇന്ന് ഹോം ആണ്. ഇല്ലാത്തവ ഉപഭോക്താക്കൾ ചോദിച്ചതെല്ലാം കാണിക്കും. ഓർഡർ സപ്ലയർ ലിസ്റ്റ്. വില നിങ്ങളുടെ കടയിൽ ഇപ്പോൾ തന്നെ ഉള്ളത് കാണിക്കും. ഇവ ഇല്ലാതെയും എല്ലാം ശബ്ദം കൊണ്ട് പ്രവർത്തിക്കും.']]};
 for(const l in X)Object.assign(S[l],X[l]);
+
+/* ---- did-you-mean ---- */
+function suggest(alts){
+  const best=new Map();
+  for(const a of alts){
+    const t=numNorm(a);const toks=t.split(' ').filter(w=>w&&!/^\d+$/.test(w)&&!STOP.includes(w));
+    const wins=[];for(let i=0;i<toks.length;i++){wins.push(toks[i]);if(i+1<toks.length)wins.push(toks[i]+toks[i+1])}
+    for(const w0 of wins){
+      const w=squish(w0);if(w.length<3)continue;const latin=/^[a-z0-9]+$/.test(w);const wk=pkey(w0);
+      for(const p of P){let sc=0;
+        for(const al of p.al){const an=norm(al);const asq=squish(an);if(asq.length<3)continue;
+          if(latin&&/^[a-z0-9 '\-&]+$/.test(an)){
+            if(w.length<4&&asq.length<4)continue;
+            const d=lev(w,asq),thr=asq.length<=6?1:asq.length<=9?2:3;
+            if(d===0||(d<=thr&&pkey(w)[0]===pkey(an)[0]))sc=Math.max(sc,10-d);
+            else if(wk.length>=3&&wk===pkey(an))sc=Math.max(sc,8);
+          }else if(!latin){const ak=pkey(an);if(ak.length>=3&&wk.length>=3&&(wk===ak||(ak.length>=5&&lev(wk,ak)<=1)))sc=Math.max(sc,7)}
+        }
+        if(sc&&sc>(best.get(p)||0))best.set(p,sc);
+      }
+    }
+  }
+  return [...best.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0]).slice(0,4);
+}
+const X2={
+en:{didYouMean:(h,l)=>'I heard '+h+'. Did you mean: '+l+'? Say the number, or say the name again.',whichItem:q=>q+' customers. Which item?',tryEx:'Say like: Boost, 2 customers.'},
+ta:{didYouMean:(h,l)=>'நான் கேட்டது: '+h+'. இதுவா? '+l+'. எண்ணை சொல்லுங்கள், அல்லது பெயரை திரும்பச் சொல்லுங்கள்.',whichItem:q=>q+' பேர். எந்த பொருள்?',tryEx:'இப்படி சொல்லுங்கள்: பூஸ்ட், 2 பேர்.'},
+hi:{didYouMean:(h,l)=>'मैंने सुना: '+h+'. क्या यह है? '+l+'. नंबर बोलिए, या नाम फिर बोलिए।',whichItem:q=>q+' ग्राहक। कौन सा सामान?',tryEx:'ऐसे बोलिए: बूस्ट, 2 ग्राहक।'},
+te:{didYouMean:(h,l)=>'నేను విన్నది: '+h+'. ఇదేనా? '+l+'. నంబర్ చెప్పండి, లేదా పేరు మళ్లీ చెప్పండి.',whichItem:q=>q+' మంది. ఏ వస్తువు?',tryEx:'ఇలా చెప్పండి: బూస్ట్, ఇద్దరు.'},
+kn:{didYouMean:(h,l)=>'ನಾನು ಕೇಳಿದ್ದು: '+h+'. ಇದೇನಾ? '+l+'. ಸಂಖ್ಯೆ ಹೇಳಿ, ಅಥವಾ ಹೆಸರು ಮತ್ತೆ ಹೇಳಿ.',whichItem:q=>q+' ಜನ. ಯಾವ ವಸ್ತು?',tryEx:'ಹೀಗೆ ಹೇಳಿ: ಬೂಸ್ಟ್, ಇಬ್ಬರು.'},
+ml:{didYouMean:(h,l)=>'ഞാൻ കേട്ടത്: '+h+'. ഇതാണോ? '+l+'. നമ്പർ പറയൂ, അല്ലെങ്കിൽ പേര് വീണ്ടും പറയൂ.',whichItem:q=>q+' പേർ. ഏത് സാധനം?',tryEx:'ഇങ്ങനെ പറയൂ: ബൂസ്റ്റ്, രണ്ടു പേർ.'}
+};
+for(const l in X2)Object.assign(S[l],X2[l]);
+let pendingQty=null;
+function flipLang(){srLang=srLang?null:(L()==='en'?LANGS[state.alt&&state.alt!=='en'?state.alt:'ta'].sr:'en-IN')}
+S.bn={...S.en,
+ sub:'মিস হওয়া বিক্রির খাতা · ভয়েস সহকারী',lostLbl:'আনুমানিক ক্ষতি',custLbl:'আজ না কিনে ফিরে যাওয়া ক্রেতা',
+ tabs:['আজ','নেই','অর্ডার','দাম'],
+ w1:'ক্রেতা যা চাইল, আপনার কাছে নেই',w2:'আমাকে বলুন, আমি লিখে রাখব',w3:'তালিকা সাপ্লায়ারকে হোয়াটসঅ্যাপে পাঠাব',
+ wnote:'একবার “শুরু” চাপুন। তারপর শুধু কথা বলুন। যেমন: “হরলিক্স দশ টাকার স্যাশে নেই, দুজন”। শেষে বলুন: “সাপ্লায়ারকে পাঠাও”।',
+ listening:'শুনছি… বলুন',thinking:'বুঝছি…',speaking:'বলছি…',idle:'মাইক একবার চাপুন',appSays:'কেট্টাঙ্গা বলছে',heard:'শুনলাম: ',
+ ex:'এভাবে বলুন: <b>“বুস্ট ৫০০ গ্রাম বোতল, দুজন”</b> · পাঠাতে: <b>“সাপ্লায়ারকে পাঠাও”</b>',
+ pickBrand:'কোন ব্র্যান্ড?',pickVariant:'কোনটা?',pickProduct:'কোনটা?',confirmQ:'ঠিক আছে?',yes:'হ্যাঁ',no:'না',
+ askNumber:'সাপ্লায়ারের ১০ সংখ্যার হোয়াটসঅ্যাপ নম্বর বলুন',confNumber:'এই নম্বরটি ঠিক?',
+ sendTitle:'সাপ্লায়ারকে পাঠান',sendBtn:'হোয়াটসঅ্যাপে পাঠান',sendHint:'বলুন: “সাপ্লায়ারকে পাঠাও”',noNew:'পাঠানোর মতো কিছু নেই। ক্রেতা যা চেয়েছে তা বলুন।',
+ newItems:n=>'এই সপ্তাহে '+n+'টি নতুন জিনিস চাওয়া হয়েছে',
+ regSum:(c,l)=>c+' জন · ₹'+l+' ক্ষতি',register:'খাতা',orderTitle:'সাপ্লায়ারকে জিজ্ঞাসা করার তালিকা',
+ dt:['তারিখ','সময়','জিনিস','শুনেছি','সাইজ','সংখ্যা','₹ ক্ষতি'],share:'ক্ষতির রসিদ পাঠান',empty:'এখনও কিছু লেখা হয়নি।',
+ supNum:'সাপ্লায়ারের হোয়াটসঅ্যাপ',changeNum:'বলুন “নম্বর বদলাও”',notSet:'এখনও সেভ করা হয়নি',hot:'🔥 অনেকে চেয়েছে',cust:n=>n+' জন',
+ stockNote:'এগুলো আপনার দোকানে আগে থেকেই আছে (ON)। ক্রেতা যা চাইল তা OFF থাকলে বা তালিকায় না থাকলেই ক্ষতি হিসেবে লেখা হবে। দাম আনুমানিক।',
+ foot:'ভারতে তৈরি · স্বাধীন ছাত্র প্রোটোটাইপ। সরকারি সেবা নয়।',clear:'সেভ করা ডেটা মুছুন',
+ typePh:'মাইক নেই? এখানে টাইপ করুন…',
+ blocked:'মাইক বন্ধ আছে। অ্যাড্রেস বারের পাশের তালা চিহ্ন → Microphone → Allow, তারপর রিলোড করুন।',
+ nosr:'এই ব্রাউজার শুনতে পারে না। Chrome বা Edge ব্যবহার করুন।',
+ fileWarn:'⚠️ আপনি এটি ফাইল হিসেবে খুলেছেন। ফাইলে মাইক বন্ধ থাকে। START-KETTANGA.bat চালান বা https সাইটে রাখুন।',
+ welcome:'নমস্কার। দোকানে ছিল না বলে ক্রেতা যা চেয়েছে তা বলুন। যেমন: হরলিক্স দশ টাকার স্যাশে, দুজন। শেষ হলে বলুন: সাপ্লায়ারকে পাঠাও।',
+ help:'জিনিসের নাম আর কতজন চেয়েছে তা বলুন। যেমন: বুস্ট পাঁচশো গ্রাম বোতল, দুজন। আমি আবার বলব, আপনি হ্যাঁ বলুন। তালিকা পাঠাতে: সাপ্লায়ারকে পাঠাও। শেষটা মুছতে: শেষটা মুছে দাও।',
+ sPickBrand:(c,l)=>c+' কোন ব্র্যান্ড? '+l+'। ব্র্যান্ডের নাম বলুন, বা জানি না বলুন।',
+ sPickVariant:(n,l)=>n+'। কোনটা? '+l,sPickProduct:l=>'কোনটা? '+l,
+ sConfirm:(d,v,q)=>d+', '+v+'। '+q+' জন চেয়েছে। ঠিক আছে?',
+ saved:(d,q)=>'লিখে নিলাম। '+d+', '+q+' জন।',cancelled:'ঠিক আছে, সেভ করিনি।',
+ notFound:n=>'দুঃখিত। '+n+' নামের কোনো ব্র্যান্ড পাইনি। লিখিনি। আবার বলুন।',
+ notUnder:'বুঝতে পারিনি। জিনিসের নাম আবার বলুন।',
+ sayEnglish:'এই ব্র্যান্ড আমার তালিকায় নেই। দয়া করে ইংরেজিতে নামটা বলুন।',
+ checking:n=>n+' ইন্টারনেটে দেখছি…',needNet:'নতুন ব্র্যান্ড দেখতে ইন্টারনেট লাগবে। লিখিনি।',
+ verified:n=>n+' আসল ব্র্যান্ড হিসেবে পাওয়া গেছে।',
+ inStock:d=>d+' আপনার দোকানে আগে থেকেই আছে, তাই লিখিনি। তবুও লিখতে চাইলে বলুন: নোট করো।',
+ askNum:'সাপ্লায়ারের দশ সংখ্যার হোয়াটসঅ্যাপ নম্বর বলুন। অথবা হোয়াটসঅ্যাপে বেছে নিতে, দরকার নেই বলুন।',
+ badNum:n=>n.length+' সংখ্যা শুনেছি। দশটা সংখ্যাই আবার বলুন।',
+ confNum:n=>'নম্বর: '+n.split('').join(' ')+'। ঠিক আছে?',
+ useSaved:n=>'সেভ করা নম্বর '+n.split('').join(' ')+' এ পাঠাব? হ্যাঁ বলুন, বদলাতে না বলুন।',
+ opening:'হোয়াটসঅ্যাপ খুলছি। ওখানে সেন্ড চাপুন।',noItems:'পাঠানোর মতো কিছু নেই।',
+ deleted:'শেষ এন্ট্রি মুছে দিয়েছি।',nothingDel:'মোছার কিছু নেই।',
+ sum:(c,l,n)=>'এই সপ্তাহে '+c+' জন '+n+'টি নতুন জিনিস চেয়েছে। ক্ষতি প্রায় '+l+' টাকা।',
+ stockOn:d=>d+' দোকানে আছে বলে চিহ্নিত করলাম।',stockOff:d=>d+' নেই বলে চিহ্নিত করলাম।',
+ muted:'শব্দ বন্ধ',langSet:'বাংলা বেছে নেওয়া হয়েছে',micBlocked:'মাইক বন্ধ আছে',
+ msg:{intro:'নমস্কার 🙏 Hello! গত ৭ দিনে আমার দোকানে ক্রেতারা এই জিনিসগুলো চেয়েছেন। এখন আমার কাছে নেই। Please send price & availability:',outro:'ধন্যবাদ / Thank you.',line:(i,n,v,q)=>i+'. '+n+' – '+v+' – '+q+' জন'}
+};
+S.mr={...S.en,
+ sub:'सुटलेली विक्री नोंदवही · आवाज सहाय्यक',lostLbl:'अंदाजे नुकसान',custLbl:'आज न घेता परत गेलेले ग्राहक',
+ tabs:['आज','नसलेले','ऑर्डर','किंमती'],
+ w1:'ग्राहकाने मागितले, पण तुमच्याकडे नाही',w2:'मला सांगा, मी लिहून घेतो',w3:'यादी पुरवठादाराला व्हॉट्सॲपवर पाठवतो',
+ wnote:'एकदा “सुरू करा” दाबा. नंतर फक्त बोला. उदाहरण: “हॉर्लिक्स दहा रुपयांचे पाऊच नव्हते, दोन ग्राहक”. शेवटी म्हणा: “पुरवठादाराला पाठव”.',
+ listening:'ऐकतोय… बोला',thinking:'समजून घेतोय…',speaking:'सांगतोय…',idle:'माइक एकदा दाबा',appSays:'केट्टांगा सांगतो',heard:'ऐकले: ',
+ ex:'असे बोला: <b>“बूस्ट ५०० ग्रॅम बाटली, दोन ग्राहक”</b> · पाठवायला: <b>“पुरवठादाराला पाठव”</b>',
+ pickBrand:'कोणता ब्रँड?',pickVariant:'कोणता?',pickProduct:'कोणता?',confirmQ:'बरोबर आहे?',yes:'होय',no:'नाही',
+ askNumber:'पुरवठादाराचा १० अंकी व्हॉट्सॲप नंबर सांगा',confNumber:'हा नंबर बरोबर आहे?',
+ sendTitle:'पुरवठादाराला पाठवा',sendBtn:'व्हॉट्सॲपवर पाठवा',sendHint:'बोला: “पुरवठादाराला पाठव”',noNew:'पाठवायला अजून काही नाही. ग्राहकाने जे मागितले ते सांगा.',
+ newItems:n=>'या आठवड्यात '+n+' नवीन वस्तू मागितल्या गेल्या',
+ regSum:(c,l)=>c+' ग्राहक · ₹'+l+' नुकसान',register:'नोंदवही',orderTitle:'पुरवठादाराला विचारायची यादी',
+ dt:['तारीख','वेळ','वस्तू','ऐकले','आकार','संख्या','₹ नुकसान'],share:'नुकसान पावती पाठवा',empty:'अजून काही नोंदलेले नाही.',
+ supNum:'पुरवठादार व्हॉट्सॲप',changeNum:'“नंबर बदला” म्हणा',notSet:'अजून सेव्ह नाही',hot:'🔥 अनेकांनी मागितले',cust:n=>n+' ग्राहक',
+ stockNote:'ह्या वस्तू तुमच्या दुकानात आधीपासून आहेत (ON). ग्राहकाने मागितलेली वस्तू OFF असेल किंवा यादीत नसेल तरच नुकसान म्हणून नोंदली जाते. किंमती अंदाजे आहेत.',
+ foot:'भारतात बनवलेले · स्वतंत्र विद्यार्थी प्रोटोटाइप. सरकारी सेवा नाही.',clear:'सेव्ह केलेला डेटा पुसा',
+ typePh:'माइक नाही? इथे टाइप करा…',
+ blocked:'माइक बंद आहे. पत्त्याच्या बाजूचे कुलूप चिन्ह → Microphone → Allow, नंतर रीलोड करा.',
+ nosr:'हा ब्राउझर ऐकू शकत नाही. Chrome किंवा Edge वापरा.',
+ fileWarn:'⚠️ तुम्ही हे फाइल म्हणून उघडले आहे. फाइलमध्ये माइक बंद असतो. START-KETTANGA.bat चालवा किंवा https साइटवर ठेवा.',
+ welcome:'नमस्कार. दुकानात नव्हते म्हणून ग्राहकाने जे मागितले ते सांगा. उदाहरण: हॉर्लिक्स दहा रुपयांचे पाऊच, दोन ग्राहक. झाल्यावर म्हणा: पुरवठादाराला पाठव.',
+ help:'वस्तूचे नाव आणि किती ग्राहकांनी मागितले ते सांगा. उदाहरण: बूस्ट पाचशे ग्रॅम बाटली, दोन ग्राहक. मी पुन्हा सांगेन, तुम्ही होय म्हणा. यादी पाठवायला: पुरवठादाराला पाठव. शेवटचे काढायला: शेवटचे हटव.',
+ sPickBrand:(c,l)=>c+' कोणता ब्रँड? '+l+'. ब्रँडचे नाव सांगा, किंवा माहित नाही म्हणा.',
+ sPickVariant:(n,l)=>n+'. कोणता? '+l,sPickProduct:l=>'कोणता? '+l,
+ sConfirm:(d,v,q)=>d+', '+v+'. '+q+' ग्राहकांनी मागितले. बरोबर आहे?',
+ saved:(d,q)=>'लिहून घेतले. '+d+', '+q+' ग्राहक.',cancelled:'ठीक आहे, सेव्ह केले नाही.',
+ notFound:n=>'माफ करा. '+n+' नावाचा ब्रँड सापडला नाही. नोंद केली नाही. पुन्हा सांगा.',
+ notUnder:'समजले नाही. वस्तूचे नाव पुन्हा सांगा.',
+ sayEnglish:'हा ब्रँड माझ्या यादीत नाही. कृपया त्याचे नाव इंग्रजीत सांगा.',
+ checking:n=>n+' इंटरनेटवर तपासतोय…',needNet:'नवीन ब्रँड तपासायला इंटरनेट हवे. नोंद केली नाही.',
+ verified:n=>n+' खरा ब्रँड म्हणून सापडला.',
+ inStock:d=>d+' तुमच्या दुकानात आधीच आहे, म्हणून नोंद केली नाही. तरीही नोंदवायचे असल्यास म्हणा: नोंद करा.',
+ askNum:'पुरवठादाराचा दहा अंकी व्हॉट्सॲप नंबर सांगा. किंवा व्हॉट्सॲपमध्ये निवडायला, नको म्हणा.',
+ badNum:n=>n.length+' अंक ऐकले. दहाही अंक पुन्हा सांगा.',
+ confNum:n=>'नंबर: '+n.split('').join(' ')+'. बरोबर आहे?',
+ useSaved:n=>'सेव्ह केलेल्या नंबरवर '+n.split('').join(' ')+' पाठवू का? होय म्हणा, बदलायला नाही म्हणा.',
+ opening:'व्हॉट्सॲप उघडतोय. तिथे सेंड दाबा.',noItems:'पाठवायला अजून काही नाही.',
+ deleted:'शेवटची नोंद काढली.',nothingDel:'काढायला काही नाही.',
+ sum:(c,l,n)=>'या आठवड्यात '+c+' ग्राहकांनी '+n+' नवीन वस्तू मागितल्या. नुकसान सुमारे '+l+' रुपये.',
+ stockOn:d=>d+' दुकानात आहे असे नोंदवले.',stockOff:d=>d+' नाही असे नोंदवले.',
+ muted:'आवाज बंद',langSet:'मराठी निवडली',micBlocked:'माइक बंद आहे',
+ msg:{intro:'नमस्कार 🙏 Hello! गेल्या ७ दिवसांत माझ्या दुकानात ग्राहकांनी या वस्तू मागितल्या. सध्या माझ्याकडे नाहीत. Please send price & availability:',outro:'धन्यवाद / Thank you.',line:(i,n,v,q)=>i+'. '+n+' – '+v+' – '+q+' ग्राहक'}
+};
+Object.assign(X,{
+bn:{regTitle:'নিবন্ধন',regAsk:'কেট্টাঙ্গায় স্বাগতম। প্রথমে আপনার দশ সংখ্যার মোবাইল নম্বরটি ধীরে ধীরে বলুন।',regDone:'ধন্যবাদ। নিবন্ধন হয়ে গেছে। এবার আমি সব দেখিয়ে দিচ্ছি।',tNext:'পরের ▶',tSkip:'বাদ দিন',tDone:'শুরু ✔',
+ tour:[['মাইক','আমি সবসময় শুনছি। আপনি শুধু কথা বলুন। এই বড় বোতামে চাপলে আমি থামব, আবার চাপলে শুরু করব। শোনার সময় সবুজ, ভাবার সময় কমলা, আর বলার সময় বেগুনি রঙ।'],
+ ['আজকের ক্ষতি','আজ কতজন না কিনে ফিরে গেছে আর কত টাকার ক্ষতি হয়েছে, তা এখানে দেখা যায়। আপনি কিছু লিখলে এই সংখ্যাগুলো বাড়বে।'],
+ ['সাপ্লায়ারকে পাঠান','তৈরি হলে বলুন: সাপ্লায়ারকে পাঠাও। পুরো তালিকা সহ হোয়াটসঅ্যাপ খুলে যাবে। সেখানে শুধু সেন্ড চাপুন। চাইলে এই সবুজ বোতামও চাপতে পারেন।'],
+ ['সাহায্য বোতাম','এই প্রশ্নচিহ্নের বোতাম সবকিছু আবার বুঝিয়ে দেয়। যখন খুশি চাপুন।'],
+ ['ভাষা বোতাম','এই গ্লোব ভাষা বদলায়। বাংলা, হিন্দি বা ইংরেজি বলেও ভাষা বদলানো যায়।'],
+ ['শব্দ বোতাম','এই স্পিকার বোতাম আমার কণ্ঠ চালু বা বন্ধ করে। বন্ধ থাকলেও আমার কথা পর্দায় পড়তে পারবেন।'],
+ ['নিচের মেনু','এই চারটি বোতাম আলাদা পাতা। আজ হলো হোম। নেই-তে ক্রেতারা যা চেয়েছে সব দেখা যায়। অর্ডার হলো সাপ্লায়ারের তালিকা। দাম-এ আপনার দোকানে যা আগে থেকে আছে তা দেখা যায়। এগুলো ছাড়াও সবকিছু কণ্ঠে চলে।']]},
+mr:{regTitle:'नोंदणी',regAsk:'केट्टांगामध्ये स्वागत. सर्वात आधी तुमचा दहा अंकी मोबाइल नंबर हळूहळू सांगा.',regDone:'धन्यवाद. नोंदणी झाली. आता मी सगळे दाखवतो.',tNext:'पुढे ▶',tSkip:'वगळा',tDone:'सुरू ✔',
+ tour:[['माइक','मी नेहमी ऐकत असतो. तुम्ही फक्त बोला. हे मोठे बटण दाबले की मी थांबतो, पुन्हा दाबले की सुरू होतो. ऐकताना हिरवा, विचार करताना नारिंगी आणि बोलताना जांभळा रंग असतो.'],
+ ['आजचे नुकसान','आज किती ग्राहक न घेता परत गेले आणि किती रुपयांचे नुकसान झाले ते इथे दिसते. तुम्ही नोंद केलीत की हे आकडे वाढतात.'],
+ ['पुरवठादाराला पाठवा','तयार झाल्यावर म्हणा: पुरवठादाराला पाठव. पूर्ण यादीसह व्हॉट्सॲप उघडेल. तिथे फक्त सेंड दाबा. हे हिरवे बटणही दाबता येते.'],
+ ['मदत बटण','हे प्रश्नचिन्हाचे बटण सगळे पुन्हा समजावून सांगते. केव्हाही दाबा.'],
+ ['भाषा बटण','हा गोल भाषा बदलतो. मराठी, हिंदी किंवा इंग्रजी असे नाव सांगूनही भाषा बदलता येते.'],
+ ['आवाज बटण','हे स्पीकर बटण माझा आवाज सुरू किंवा बंद करते. बंद असले तरी माझे शब्द पडद्यावर वाचता येतात.'],
+ ['खालचा मेनू','ही चार बटणे वेगळी पाने आहेत. आज म्हणजे मुख्य पान. नसलेले यात ग्राहकांनी मागितलेले सगळे दिसते. ऑर्डर म्हणजे पुरवठादाराची यादी. किंमती यात तुमच्या दुकानात आधीपासून असलेले दिसते. ही नसली तरी सगळे आवाजाने चालते.']]}
+});
+Object.assign(S.bn,X.bn);Object.assign(S.mr,X.mr);
+Object.assign(S.bn,{didYouMean:(h,l)=>'আমি শুনেছি '+h+'। এটা কি: '+l+'? নম্বর বলুন, বা নামটা আবার বলুন।',whichItem:q=>q+' জন। কোন জিনিস?',tryEx:'এভাবে বলুন: বুস্ট, দুজন।'});
+Object.assign(S.mr,{didYouMean:(h,l)=>'मी ऐकले '+h+'. हे आहे का: '+l+'? नंबर सांगा, किंवा नाव पुन्हा सांगा.',whichItem:q=>q+' ग्राहक. कोणती वस्तू?',tryEx:'असे बोला: बूस्ट, दोन ग्राहक.'});
+const F={
+en:{whenQ:'Send now, or later? Say: now. Or say in how many days, like 3 days.',whenDays:'After how many days? Say a number, like 3.',nowL:'Send now',laterL:'Send later',dN:n=>n+(n==1?' day':' days'),
+ laterSaved:(n,d)=>'Okay. I will remind you in '+n+' days, on '+d+'. Until then new requests keep adding to the list.',dueSay:n=>'Your supplier list is ready: '+n+' items. Say: now, or say: later.',remindOn:d=>'Reminder: '+d,
+ moreT:'More',notesL:'Save to Notes',notesTap:'Tap the button to choose your Notes app.',csvL:'Download register (Excel)',backupL:'Backup',restoreL:'Restore backup',bigL:'Bigger text',trendT:'Last 7 days',recapT:'Recap',sentT:'Already sent',undoL:'Put back',stockedL:'Stocked'},
+ta:{whenQ:'இப்போதே அனுப்பவா, இல்ல அப்புறமா? இப்போது என்று சொல்லுங்கள். அல்லது எத்தனை நாள் கழித்து என்று சொல்லுங்கள், உதாரணம் மூன்று நாள்.',whenDays:'எத்தனை நாள் கழித்து? ஒரு எண்ணை சொல்லுங்கள், உதாரணம் மூன்று.',nowL:'இப்போது அனுப்பு',laterL:'பிறகு அனுப்பு',dN:n=>n+' நாள்',
+ laterSaved:(n,d)=>'சரி. '+n+' நாள் கழித்து, '+d+' அன்று நினைவூட்டுவேன். அதுவரை புதிய கோரிக்கைகள் பட்டியலில் சேரும்.',dueSay:n=>'உங்கள் சப்ளையர் பட்டியல் தயார்: '+n+' பொருட்கள். இப்போது என்று சொல்லுங்கள், அல்லது பிறகு என்று சொல்லுங்கள்.',remindOn:d=>'நினைவூட்டல்: '+d,
+ moreT:'மேலும்',notesL:'நோட்ஸில் சேமி',notesTap:'உங்கள் நோட்ஸ் ஆப்பை தேர்வு செய்ய இந்த பட்டனை தொடுங்கள்.',csvL:'பதிவை பதிவிறக்கு (எக்செல்)',backupL:'காப்பு',restoreL:'காப்பை மீட்டெடு',bigL:'பெரிய எழுத்து',trendT:'கடந்த 7 நாட்கள்',recapT:'சுருக்கம்',sentT:'அனுப்பியவை',undoL:'திரும்ப வை',stockedL:'ஸ்டாக் வந்தது'},
+hi:{whenQ:'अभी भेजूँ या बाद में? बोलिए: अभी। या बोलिए कितने दिन बाद, जैसे तीन दिन।',whenDays:'कितने दिन बाद? एक संख्या बोलिए, जैसे तीन।',nowL:'अभी भेजें',laterL:'बाद में भेजें',dN:n=>n+' दिन',
+ laterSaved:(n,d)=>'ठीक है। मैं '+n+' दिन बाद, '+d+' को याद दिलाऊँगा। तब तक नई माँगें लिस्ट में जुड़ती रहेंगी।',dueSay:n=>'आपकी सप्लायर लिस्ट तैयार है: '+n+' सामान। बोलिए: अभी, या बोलिए: बाद में।',remindOn:d=>'याद दिलाना: '+d,
+ moreT:'और',notesL:'नोट्स में सेव करें',notesTap:'अपना नोट्स ऐप चुनने के लिए बटन दबाइए।',csvL:'रजिस्टर डाउनलोड (एक्सेल)',backupL:'बैकअप',restoreL:'बैकअप वापस लाएँ',bigL:'बड़े अक्षर',trendT:'पिछले 7 दिन',recapT:'सारांश',sentT:'भेजी जा चुकी',undoL:'वापस रखें',stockedL:'स्टॉक आ गया'},
+te:{whenQ:'ఇప్పుడే పంపాలా, తర్వాత పంపాలా? ఇప్పుడు అని చెప్పండి. లేదా ఎన్ని రోజుల తర్వాత అని చెప్పండి, ఉదాహరణకు మూడు రోజులు.',whenDays:'ఎన్ని రోజుల తర్వాత? ఒక సంఖ్య చెప్పండి, ఉదాహరణకు మూడు.',nowL:'ఇప్పుడే పంపు',laterL:'తర్వాత పంపు',dN:n=>n+' రోజులు',
+ laterSaved:(n,d)=>'సరే. '+n+' రోజుల తర్వాత, '+d+' న గుర్తు చేస్తాను. అప్పటివరకు కొత్త అభ్యర్థనలు జాబితాలో చేరుతూనే ఉంటాయి.',dueSay:n=>'మీ సప్లయర్ జాబితా సిద్ధం: '+n+' వస్తువులు. ఇప్పుడు అని చెప్పండి, లేదా తర్వాత అని చెప్పండి.',remindOn:d=>'రిమైండర్: '+d,
+ moreT:'మరిన్ని',notesL:'నోట్స్‌లో సేవ్ చేయి',notesTap:'మీ నోట్స్ యాప్ ఎంచుకోవడానికి బటన్ నొక్కండి.',csvL:'రిజిస్టర్ డౌన్‌లోడ్ (ఎక్సెల్)',backupL:'బ్యాకప్',restoreL:'బ్యాకప్ పునరుద్ధరించు',bigL:'పెద్ద అక్షరాలు',trendT:'గత 7 రోజులు',recapT:'సారాంశం',sentT:'పంపినవి',undoL:'తిరిగి పెట్టు',stockedL:'స్టాక్ వచ్చింది'}
+};
+Object.assign(F,{
+kn:{whenQ:'ಈಗಲೇ ಕಳುಹಿಸಲೇ, ನಂತರವೇ? ಈಗ ಎಂದು ಹೇಳಿ. ಅಥವಾ ಎಷ್ಟು ದಿನ ಆದ ಮೇಲೆ ಎಂದು ಹೇಳಿ, ಉದಾಹರಣೆಗೆ ಮೂರು ದಿನ.',whenDays:'ಎಷ್ಟು ದಿನ ಆದ ಮೇಲೆ? ಒಂದು ಸಂಖ್ಯೆ ಹೇಳಿ, ಉದಾಹರಣೆಗೆ ಮೂರು.',nowL:'ಈಗ ಕಳುಹಿಸಿ',laterL:'ನಂತರ ಕಳುಹಿಸಿ',dN:n=>n+' ದಿನ',
+ laterSaved:(n,d)=>'ಸರಿ. '+n+' ದಿನ ಆದ ಮೇಲೆ, '+d+' ರಂದು ನೆನಪಿಸುತ್ತೇನೆ. ಅಲ್ಲಿಯವರೆಗೆ ಹೊಸ ಬೇಡಿಕೆಗಳು ಪಟ್ಟಿಗೆ ಸೇರುತ್ತಿರುತ್ತವೆ.',dueSay:n=>'ನಿಮ್ಮ ಸಪ್ಲೈಯರ್ ಪಟ್ಟಿ ಸಿದ್ಧ: '+n+' ವಸ್ತುಗಳು. ಈಗ ಎಂದು ಹೇಳಿ, ಅಥವಾ ನಂತರ ಎಂದು ಹೇಳಿ.',remindOn:d=>'ನೆನಪೋಲೆ: '+d,
+ moreT:'ಇನ್ನಷ್ಟು',notesL:'ನೋಟ್ಸ್‌ಗೆ ಉಳಿಸಿ',notesTap:'ನಿಮ್ಮ ನೋಟ್ಸ್ ಆ್ಯಪ್ ಆರಿಸಲು ಬಟನ್ ಒತ್ತಿ.',csvL:'ರಿಜಿಸ್ಟರ್ ಡೌನ್‌ಲೋಡ್ (ಎಕ್ಸೆಲ್)',backupL:'ಬ್ಯಾಕಪ್',restoreL:'ಬ್ಯಾಕಪ್ ಮರುಸ್ಥಾಪಿಸಿ',bigL:'ದೊಡ್ಡ ಅಕ್ಷರ',trendT:'ಕಳೆದ 7 ದಿನ',recapT:'ಸಾರಾಂಶ',sentT:'ಕಳುಹಿಸಿದವು',undoL:'ಮರಳಿ ಇಡಿ',stockedL:'ಸ್ಟಾಕ್ ಬಂದಿದೆ'},
+ml:{whenQ:'ഇപ്പോൾ തന്നെ അയക്കണോ, പിന്നീട് അയക്കണോ? ഇപ്പോൾ എന്ന് പറയൂ. അല്ലെങ്കിൽ എത്ര ദിവസം കഴിഞ്ഞ് എന്ന് പറയൂ, ഉദാഹരണം മൂന്ന് ദിവസം.',whenDays:'എത്ര ദിവസം കഴിഞ്ഞ്? ഒരു സംഖ്യ പറയൂ, ഉദാഹരണം മൂന്ന്.',nowL:'ഇപ്പോൾ അയക്കുക',laterL:'പിന്നീട് അയക്കുക',dN:n=>n+' ദിവസം',
+ laterSaved:(n,d)=>'ശരി. '+n+' ദിവസം കഴിഞ്ഞ്, '+d+' ന് ഓർമ്മിപ്പിക്കാം. അതുവരെ പുതിയ ആവശ്യങ്ങൾ ലിസ്റ്റിൽ ചേർന്നുകൊണ്ടിരിക്കും.',dueSay:n=>'നിങ്ങളുടെ സപ്ലയർ ലിസ്റ്റ് തയ്യാർ: '+n+' സാധനങ്ങൾ. ഇപ്പോൾ എന്ന് പറയൂ, അല്ലെങ്കിൽ പിന്നീട് എന്ന് പറയൂ.',remindOn:d=>'ഓർമ്മപ്പെടുത്തൽ: '+d,
+ moreT:'കൂടുതൽ',notesL:'നോട്ട്സിൽ സേവ് ചെയ്യുക',notesTap:'നിങ്ങളുടെ നോട്ട്സ് ആപ്പ് തിരഞ്ഞെടുക്കാൻ ബട്ടൺ അമർത്തൂ.',csvL:'രജിസ്റ്റർ ഡൗൺലോഡ് (എക്സൽ)',backupL:'ബാക്കപ്പ്',restoreL:'ബാക്കപ്പ് തിരികെയെടുക്കുക',bigL:'വലിയ അക്ഷരം',trendT:'കഴിഞ്ഞ 7 ദിവസം',recapT:'സംഗ്രഹം',sentT:'അയച്ചവ',undoL:'തിരികെ വെക്കുക',stockedL:'സ്റ്റോക്ക് എത്തി'},
+bn:{whenQ:'এখনই পাঠাব, না পরে? এখন বলুন। অথবা কত দিন পরে বলুন, যেমন তিন দিন।',whenDays:'কত দিন পরে? একটা সংখ্যা বলুন, যেমন তিন।',nowL:'এখন পাঠান',laterL:'পরে পাঠান',dN:n=>n+' দিন',
+ laterSaved:(n,d)=>'ঠিক আছে। '+n+' দিন পরে, '+d+' তারিখে মনে করিয়ে দেব। ততদিন নতুন চাহিদা তালিকায় জমতে থাকবে।',dueSay:n=>'আপনার সাপ্লায়ার তালিকা তৈরি: '+n+'টি জিনিস। এখন বলুন, অথবা পরে বলুন।',remindOn:d=>'মনে করিয়ে দেওয়া: '+d,
+ moreT:'আরও',notesL:'নোটসে সেভ করুন',notesTap:'আপনার নোটস অ্যাপ বেছে নিতে বোতামটি চাপুন।',csvL:'খাতা ডাউনলোড (এক্সেল)',backupL:'ব্যাকআপ',restoreL:'ব্যাকআপ ফেরত আনুন',bigL:'বড় অক্ষর',trendT:'গত ৭ দিন',recapT:'সারাংশ',sentT:'পাঠানো হয়েছে',undoL:'ফিরিয়ে রাখুন',stockedL:'মাল এসেছে'},
+mr:{whenQ:'आत्ताच पाठवू की नंतर? आत्ता म्हणा. किंवा किती दिवसांनी ते सांगा, उदाहरण तीन दिवस.',whenDays:'किती दिवसांनी? एक संख्या सांगा, उदाहरण तीन.',nowL:'आत्ता पाठवा',laterL:'नंतर पाठवा',dN:n=>n+' दिवस',
+ laterSaved:(n,d)=>'ठीक आहे. '+n+' दिवसांनी, '+d+' रोजी आठवण करून देईन. तोपर्यंत नवीन मागण्या यादीत जमा होत राहतील.',dueSay:n=>'तुमची पुरवठादार यादी तयार आहे: '+n+' वस्तू. आत्ता म्हणा, किंवा नंतर म्हणा.',remindOn:d=>'आठवण: '+d,
+ moreT:'अधिक',notesL:'नोट्समध्ये सेव्ह करा',notesTap:'तुमचे नोट्स ॲप निवडण्यासाठी बटण दाबा.',csvL:'नोंदवही डाउनलोड (एक्सेल)',backupL:'बॅकअप',restoreL:'बॅकअप परत आणा',bigL:'मोठे अक्षर',trendT:'मागील ७ दिवस',recapT:'सारांश',sentT:'पाठवलेल्या',undoL:'परत ठेवा',stockedL:'माल आला'}
+});
+for(const l in F)Object.assign(S[l],F[l]);
 const T=()=>S[state.lang];
 const L=()=>state.lang;
 const catName=id=>CATS[id][LI[L()]||1];
@@ -798,7 +992,7 @@ function caption(txt){const b=document.getElementById('sayBox');b.hidden=!txt;do
 function startRec(){
   if(!SR||!wantListen||listening||speaking||busy||blocked)return;
   try{
-    rec=new SR();rec.lang=srLang||LANGS[L()].sr;rec.interimResults=true;rec.maxAlternatives=5;rec.continuous=false;
+    rec=new SR();rec.lang=srLang||LANGS[L()].sr;rec.interimResults=true;rec.maxAlternatives=10;rec.continuous=false;
     rec.onstart=()=>{listening=true;setUI()};
     rec.onresult=e=>{const r=e.results[e.results.length-1];
       if(r.isFinal){const alts=[...r].map(a=>a.transcript).filter(Boolean);document.getElementById('heard').textContent=T().heard+'“'+alts[0]+'”';onSpeech(alts)}
@@ -859,8 +1053,24 @@ const REX={
  stockDel:'షాపులో లేదు|ಅಂಗಡಿಯಲ್ಲಿ ಇಲ್ಲ|കടയിൽ ഇല്ല'
 };
 for(const k in REX)RE[k]=new RegExp(RE[k].source+'|'+REX[k],'i');
+const REX2={
+ yes:'হ্যাঁ|হ্যা|ঠিক আছে|ঠিক|होय|बरोबर',
+ no:'(?:^|\\s)না(?:\\s|$)|নয়|ভুল|नाही|नको|चूक',
+ send:'পাঠাও|পাঠান|সাপ্লায়ার|হোয়াটসঅ্যাপ|पाठव|पुरवठादार|सप्लायर|व्हॉट्सॲप|व्हॉट्सअॅप',
+ del:'মুছে|ডিলিট|মুছুন|हटव|काढ|डिलीट',
+ read:'মোট|বলো|एकूण|सांग',
+ help:'সাহায্য|मदत',
+ chnum:'নম্বর বদল|নম্বর পাল্টাও|नंबर बदला',
+ anyway:'নোট করো|नोंद करा',
+ skip:'দরকার নেই|জানি না|नको|माहित नाही|माहीत नाही',
+ noBrand:'জানি না|যেকোনো|माहित नाही|माहीत नाही|कोणताही',
+ stockAdd:'দোকানে আছে|दुकानात आहे',
+ stockDel:'দোকানে নেই|दुकानात नाही'
+};
+for(const k in REX2)RE[k]=new RegExp(RE[k].source+'|'+REX2[k],'i');
+RE.ben=/(^|\s)(bengali|bangla)(\s|$)|বাংলা|বাঙালি/i;RE.mar=/(^|\s)marathi(\s|$)|मराठी/i;
 RE.tel=/(^|\s)telugu(\s|$)|తెలుగు/i;RE.kan=/(^|\s)kannada(\s|$)|ಕನ್ನಡ/i;RE.mal=/(^|\s)malayalam(\s|$)|മലയാളം/i;
-const SENDP={en:'send to supplier',ta:'சப்ளையருக்கு அனுப்பு',hi:'सप्लायर को भेजो',te:'సప్లయర్‌కు పంపు',kn:'ಸಪ್ಲೈಯರ್‌ಗೆ ಕಳುಹಿಸು',ml:'സപ്ലയർക്ക് അയക്കൂ'};
+const SENDP={en:'send to supplier',ta:'சப்ளையருக்கு அனுப்பு',hi:'सप्लायर को भेजो',te:'సప్లయర్‌కు పంపు',kn:'ಸಪ್ಲೈಯರ್‌ಗೆ ಕಳುಹಿಸು',ml:'സപ്ലയർക്ക് അയക്കൂ',bn:'সরবরাহকারীকে পাঠাও',mr:'पुरवठादाराला पाठव'};
 const ORD=[/(^|\s)(1|first|1st)(\s|$)|முதல|पहला|पहली/,/(^|\s)(2|second|2nd)(\s|$)|இரண்டாவ|दूसरा|दूसरी/,/(^|\s)(3|third|3rd)(\s|$)|மூன்றாவ|तीसरा/,/(^|\s)(4|fourth|4th)(\s|$)|நான்காவ|चौथा/,/(^|\s)(5|fifth|5th)(\s|$)|ஐந்தாவ|पांचवा/,/(^|\s)(6|sixth|6th)(\s|$)/];
 
 function yn(alts){for(const a of alts){const t=numNorm(a);if(RE.no.test(t))return false;if(RE.yes.test(t))return true}return null}
@@ -879,13 +1089,14 @@ async function dispatch(alts){
   const a0=numNorm(alts[0]);
   // language switch (short phrases only)
   if(a0.split(' ').length<=4){
-    for(const [re,l] of [[RE.eng,'en'],[RE.tam,'ta'],[RE.hin,'hi'],[RE.tel,'te'],[RE.kan,'kn'],[RE.mal,'ml']]) if(alts.some(a=>re.test(norm(a)))){setLang(l);return say(T().langSet)}
+    for(const [re,l] of [[RE.eng,'en'],[RE.tam,'ta'],[RE.hin,'hi'],[RE.tel,'te'],[RE.kan,'kn'],[RE.mal,'ml'],[RE.ben,'bn'],[RE.mar,'mr']]) if(alts.some(a=>re.test(norm(a)))){setLang(l);return say(T().langSet)}
   }
   if(ctx){const r=await handleCtx(alts);if(r!=='fallthrough')return}
   const any=re=>alts.some(a=>re.test(numNorm(a)));
   if(any(RE.help))return say(T().help);
   if(any(RE.chnum)){return askNumber()}
-  if(any(RE.send)&&!any(RE.stockAdd))return sendFlow();
+  if(any(RX_NOTES)&&a0.split(' ').length<=6)return notesCard();
+  if(any(RE.send)&&!any(RE.stockAdd))return sendFlow(alts);
   if(any(RE.stockAdd)||any(RE.stockDel))return stockCmd(alts,any(RE.stockAdd)&&!any(RE.stockDel));
   if(any(RE.del)&&a0.split(' ').length<=4){if(!state.log.length)return say(T().nothingDel);state.log.pop();save();render();return say(T().deleted)}
   if(any(RE.read)&&a0.split(' ').length<=4){const w=weekAgg();return say(T().sum(w.reduce((s,x)=>s+x.qty,0),'₹'+lossTotal(7),w.length))}
@@ -897,7 +1108,8 @@ async function newItem(alts){
   let best=null;
   for(const a of alts){const r=analyze(a);if(r.cands.length||r.cats.length){best=r;break}}
   const r=best||analyze(alts[0]);
-  const e={heard:alts[0],qty:r.qty||1,size:r.size,rs:r.rs,types:r.types,prod:null,custom:null,variant:null,cat:r.cats[0]||null,sub:r.sub};
+  setTimeout(()=>{pendingQty=null},0);
+  const e={heard:alts[0],qty:r.qty||pendingQty||1,size:r.size,rs:r.rs,types:r.types,prod:null,custom:null,variant:null,cat:r.cats[0]||null,sub:r.sub};
   if(r.cands.length===1){e.prod=r.cands[0];return advance(e)}
   if(r.cands.length>1){const opts=r.cands.slice(0,5);setCtx({type:'product',entry:e,opts});return say(T().sPickProduct(opts.map((p,i)=>(i+1)+', '+p.name).join('. ')))}
   if(r.cats.length){
@@ -906,6 +1118,12 @@ async function newItem(alts){
     e.cat=r.cats[0];e.catOpts=opts;
     setCtx({type:'brand',entry:e,opts});return say(T().sPickBrand(catName(e.cat),opts.map(p=>p.brand).join(', ')));
   }
+  const cand0=candidateOf(alts[0]);
+  if(!cand0||cand0.length<3){flipLang();
+    if(r.qty){setCtx({type:'needitem',qty:r.qty});return say(T().whichItem(r.qty)+' '+T().tryEx)}
+    setCtx(null);return say(T().notUnder+' '+T().tryEx)}
+  const sg=suggest(alts);
+  if(sg.length){setCtx({type:'suggest',entry:e,opts:sg});return say(T().didYouMean(alts[0],sg.map((p,i)=>(i+1)+', '+p.name).join('. ')))}
   return unknownFlow(e,alts);
 }
 async function unknownFlow(e,alts,second){
@@ -961,10 +1179,16 @@ function saveEntry(e){
 }
 async function handleCtx(alts){
   const c=ctx,e=c.entry;
+  if(c.type==='suggest'){
+    const i=optIndex(alts,c.opts,p=>p.name,'product');if(i>=0){e.prod=c.opts[i];setCtx(null);return advance(e)}
+    const y=yn(alts);if(y===true){e.prod=c.opts[0];setCtx(null);return advance(e)}
+    if(y===false){setCtx(null);return say(T().notUnder+' '+T().tryEx)}
+    setCtx(null);return 'fallthrough'}
+  if(c.type==='needitem'){pendingQty=c.qty;setCtx(null);return 'fallthrough'}
   if(c.type==='confirm'){const y=yn(alts);if(y===true)return saveEntry(e);if(y===false){setCtx(null);return say(T().cancelled)}setCtx(null);return 'fallthrough'}
   if(c.type==='force'){const y=yn(alts);if(alts.some(a=>RE.anyway.test(norm(a)))||y===true){e.force=true;setCtx(null);return advance(e)}setCtx(null);return y===false?say(T().cancelled):'fallthrough'}
-  if(c.type==='variant'){const i=optIndex(alts,c.opts,v=>v.l,'variant');if(i>=0){e.variant=c.opts[i];setCtx(null);return advance(e)}return say(T().sPickVariant(e.prod.name,c.opts.map((v,i)=>(i+1)+', '+v.l).join('. ')))}
-  if(c.type==='product'){const i=optIndex(alts,c.opts,p=>p.name,'product');if(i>=0){e.prod=c.opts[i];setCtx(null);return advance(e)}return say(T().sPickProduct(c.opts.map((p,i)=>(i+1)+', '+p.name).join('. ')))}
+  if(c.type==='variant'){const i=optIndex(alts,c.opts,v=>v.l,'variant');if(i>=0){e.variant=c.opts[i];setCtx(null);return advance(e)}c.miss=(c.miss||0)+1;if(c.miss>=2||analyze(alts[0]).cands.length){setCtx(null);return 'fallthrough'}return say(T().sPickVariant(e.prod.name,c.opts.map((v,i)=>(i+1)+', '+v.l).join('. ')))}
+  if(c.type==='product'){const i=optIndex(alts,c.opts,p=>p.name,'product');if(i>=0){e.prod=c.opts[i];setCtx(null);return advance(e)}c.miss=(c.miss||0)+1;if(c.miss>=2||analyze(alts[0]).cands.length){setCtx(null);return 'fallthrough'}return say(T().sPickProduct(c.opts.map((p,i)=>(i+1)+', '+p.name).join('. ')))}
   if(c.type==='brand'){
     if(alts.some(a=>RE.noBrand.test(numNorm(a)))){e.custom={brand:'',name:catName(e.cat)+' ('+({en:'brand not known',ta:'பிராண்ட் தெரியாது',hi:'ब्रांड पता नहीं',te:'బ్రాండ్ తెలియదు',kn:'ಬ್ರಾಂಡ್ ಗೊತ್ತಿಲ್ಲ',ml:'ബ്രാൻഡ് അറിയില്ല'})[L()]+')'};if(e.size)e.custom.size=e.size.v+' '+e.size.u;setCtx(null);return advance(e)}
     for(const a of alts){const r=analyze(a);if(r.cands.length){const pool=r.cands.filter(p=>p.cat===e.cat);const cand=pool.length?pool:r.cands;
@@ -993,6 +1217,11 @@ async function handleCtx(alts){
     return say(T().badNum(digitsFrom(alts[0])));
   }
   if(c.type==='confnum'){const y=yn(alts);if(y===true){state.supplier=c.num;save();setCtx(null);render();return openWA(c.num)}if(y===false){return askNumber()}setCtx(null);return 'fallthrough'}
+  if(c.type==='when'||c.type==='whendays'){const r=parseWhen(alts);
+    if(r.now){setCtx(null);return sendNow()}
+    if(r.days){const t=Date.now()+r.days*86400000;state.remindAt=t;save();setCtx(null);render();return say(T().laterSaved(r.days,fmtD(t)))}
+    if(r.later&&c.type==='when'){setCtx({type:'whendays'});return say(T().whenDays)}
+    c.miss=(c.miss||0)+1;if(c.miss>=2||analyze(alts[0]).cands.length){setCtx(null);return 'fallthrough'}return say(c.type==='when'?T().whenQ:T().whenDays)}
   if(c.type==='usesaved'){const y=yn(alts);if(y===true){setCtx(null);return openWA(state.supplier)}if(y===false)return askNumber();setCtx(null);return 'fallthrough'}
   setCtx(null);return 'fallthrough';
 }
@@ -1003,7 +1232,7 @@ function optIndex(alts,opts,labelFn,kind){
       if(x.size){const i=opts.findIndex(v=>v.u===x.size.u&&v.s===x.size.v);if(i>=0)return i}
       if(x.rs!=null){const i=opts.findIndex(v=>v.p===x.rs);if(i>=0)return i}
       const tw=typeWords(t);if(tw.length){const m=opts.map((v,i)=>[v,i]).filter(([v])=>tw.some(w=>w.some(k=>v.l.toLowerCase().includes(k))));if(m.length===1)return m[0][1]}}
-    for(let i=0;i<opts.length&&i<ORD.length;i++){if(ORD[i].test(t)&&!/\d{2,}/.test(t))return i}
+    if(t.split(' ').length<=3)for(let i=0;i<opts.length&&i<ORD.length;i++){if(ORD[i].test(t)&&!/\d{2,}/.test(t))return i}
     for(let i=0;i<opts.length;i++){const l=norm(labelFn(opts[i]));
       const al=kind==='variant'?[]:[...(opts[i].al||[]),l];
       if(al.some(w=>has(t,tsq,w)))return i}
@@ -1014,7 +1243,7 @@ function optIndex(alts,opts,labelFn,kind){
 function pickOption(i){ // tapped
   if(!ctx)return;const c=ctx,e=c.entry;
   if(c.type==='variant'){e.variant=c.opts[i];setCtx(null);advance(e)}
-  else if(c.type==='product'){e.prod=c.opts[i];setCtx(null);advance(e)}
+  else if(c.type==='product'||c.type==='suggest'){e.prod=c.opts[i];setCtx(null);advance(e)}
   else if(c.type==='brand'){const p=c.opts[i];const same=P.filter(x=>x.brand===p.brand&&x.cat===e.cat);if(same.length===1){e.prod=same[0];setCtx(null);advance(e)}else{setCtx({type:'product',entry:e,opts:same.slice(0,5)});say(T().sPickProduct(same.slice(0,5).map((p,i)=>(i+1)+', '+p.name).join('. ')))}}
 }
 function tapYN(y){if(!ctx)return;const f=alt=>onSpeech([alt]);f(y?'yes':'no')}
@@ -1036,19 +1265,114 @@ function weekAgg(days=7){
 }
 function lossTotal(days){const since=days===1?new Date().setHours(0,0,0,0):Date.now()-days*86400000;return state.log.filter(x=>x.ts>=since&&x.price).reduce((s,x)=>s+x.price*x.qty,0)}
 function buildMsg(){
-  const w=weekAgg(),m=T().msg;
+  const w=pendAgg(),m=T().msg;
   return m.intro+'\n\n'+w.map((x,i)=>m.line(i+1,x.item,x.variant,x.qty)).join('\n')+'\n\n'+m.outro;
 }
-async function sendFlow(){
-  if(!weekAgg().length)return say(T().noItems);
+/* ---- pending list (send now / later) ---- */
+const PEND_DAYS=30;
+function pendEntries(){const since=Date.now()-PEND_DAYS*86400000;return state.log.filter(x=>x.ts>=since&&!x.sent&&!(x.vk&&state.stock[x.vk]))}
+function pendAgg(){const m={};for(const x of pendEntries()){const k=x.item+'|'+x.variant;
+  const o=m[k]||(m[k]={item:x.item,variant:x.variant,cat:x.cat,qty:0,price:x.price,last:0});o.qty+=x.qty;o.last=Math.max(o.last,x.ts)}
+  return Object.values(m).sort((a,b)=>b.qty-a.qty)}
+function stockedN(){const since=Date.now()-PEND_DAYS*86400000;return state.log.filter(x=>x.ts>=since&&!x.sent&&x.vk&&state.stock[x.vk]).length}
+function fmtD(ts){return new Date(ts).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
+function dueNow(){return !!(state.remindAt&&Date.now()>=state.remindAt)}
+const RX_NOW=/\b(now|right now|immediately|instantly)\b|இப்போ|இப்ப|உடனே|அப்போதே|अभी|तुरंत|आत्ता|आता|लगेच|ఇప్పుడు|ఇప్పుడే|ఇప్ప|ಈಗ|ಈಗಲೇ|ഇപ്പോൾ|ഇപ്പൊ|ഇപ്പോള്|এখন|এখনই|এক্ষুনি/i;
+const RX_LATER=/\b(later|after|days?|weeks?)\b|பிறகு|அப்புறம்|அப்பறம்|நாள்|நாட்கள்|வாரம்|बाद|दिन|हफ्ते|हफ़्ता|हफ्ता|नंतर|दिवस|आठवडा|తర్వాత|రోజు|రోజుల|వారం|ನಂತರ|ದಿನ|ವಾರ|പിന്നീട്|ദിവസം|ആഴ്ച|পরে|দিন|সপ্তাহ/i;
+const RX_WEEK=/\bweeks?\b|வாரம்|हफ्ते|हफ़्ता|हफ्ता|आठवडा|వారం|ವಾರ|ആഴ്ച|সপ্তাহ/i;
+function parseWhen(alts){
+  for(const a of alts){const t=numNorm(a);const m=t.match(/(^|\D)(\d{1,2})(\D|$)/);
+    if(m&&!RX_NOW.test(t)){let n=+m[2];if(RX_WEEK.test(t))n*=7;if(n>=1&&n<=60)return {days:n}}
+    else if(!m&&RX_WEEK.test(t))return {days:7}}
+  for(const a of alts){const t=numNorm(a);if(RX_NOW.test(t))return {now:true}}
+  for(const a of alts){if(RX_LATER.test(numNorm(a)))return {later:true}}
+  return {};
+}
+const RX_NOTES=/\bnotes\b|\bnote ?pad\b|நோட்ஸ்|நோட்டு|नोट्स|नोटस|నోట్స్|ನೋಟ್ಸ್|നോട്ട്സ്|নোটস|नोंद/i;
+async function sendFlow(alts){
+  if(!pendAgg().length)return say(T().noItems);
+  setCtx({type:'when'});
+  if(alts){const r=parseWhen(alts);if(r.now||r.days||r.later)return handleCtx(alts)}
+  return say(T().whenQ);
+}
+async function sendNow(){
   if(state.supplier){setCtx({type:'usesaved'});return say(T().useSaved(state.supplier))}
   return askNumber();
+}
+function markSent(){const b=Date.now();pendEntries().forEach(x=>{x.sent=b});state.lastBatch=b;state.remindAt=null;save();render()}
+function undoSent(){if(!state.lastBatch)return;state.log.forEach(x=>{if(x.sent===state.lastBatch)delete x.sent});state.lastBatch=null;save();render();toast('✔')}
+function checkDue(){
+  if(!started||tourOn)return;
+  if(state.remindAt&&Date.now()>=state.remindAt){const n=pendAgg().length;
+    if(!n){state.remindAt=null;save();render();return}
+    if(!ctx||ctx.type==='when'){setCtx({type:'when',due:true});say(T().dueSay(n))}}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();checkDue()}});
+/* ---- notes / export / backup ---- */
+function dl(name,txt,mime){const b=new Blob([txt],{type:mime||'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+function notesText(){
+  const w=pendAgg(),m=T().msg,wk=weekAgg(),cust=wk.reduce((s,x)=>s+x.qty,0);
+  return 'Kettanga / கேட்டாங்க — '+new Date().toLocaleDateString('en-GB')+'\n\n'+(w.length?w.map((x,i)=>m.line(i+1,x.item,x.variant,x.qty)).join('\n'):T().noNew)+'\n\n'+T().regSum(cust,lossTotal(7));
+}
+async function saveNotes(){
+  const txt=notesText();
+  try{if(navigator.share){await navigator.share({title:'Kettanga',text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt)}catch(e){}
+  dl('kettanga-notes-'+new Date().toISOString().slice(0,10)+'.txt',txt);toast('✔ '+T().notesL);
+}
+function notesCard(){
+  const el=$('waCard');el.innerHTML='<div class="card sendcard"><button class="wa" id="bNotes" style="background:var(--navy,#1B3A6B)">📝 '+T().notesL+' ▶</button></div>';
+  $('bNotes').onclick=saveNotes;clearTimeout(showWA.t);showWA.t=setTimeout(()=>{el.innerHTML=''},180000);
+  return say(T().notesTap);
+}
+function exportCSV(){
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const rows=[['Date','Time','Item','Brand','Pack','Customers','Price','Total','Said','Verified online','Sent to supplier']];
+  for(const x of state.log){const d=new Date(x.ts);rows.push([d.toLocaleDateString('en-GB'),d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),x.item,x.brand||'',x.variant,x.qty,x.price||'',x.price?x.price*x.qty:'',x.heard||'',x.verified?'yes':'',x.sent?new Date(x.sent).toLocaleDateString('en-GB'):'']) }
+  dl('kettanga-register-'+new Date().toISOString().slice(0,10)+'.csv','\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv');
+}
+function backupData(){dl('kettanga-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(state),'application/json')}
+function restoreData(file){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||!Array.isArray(o.log))throw 0;localStorage.setItem(KEY,JSON.stringify(o));location.reload()}catch(e){toast('✖ backup?')}};r.readAsText(file)}
+/* ---- recap, trend, more ---- */
+function renderRecap(){
+  const day=86400000,t0=new Date().setHours(0,0,0,0),days=[];
+  for(let i=6;i>=0;i--){const s=t0-i*day;days.push({s,q:state.log.filter(x=>x.ts>=s&&x.ts<s+day).reduce((a,x)=>a+x.qty,0)})}
+  const mx=Math.max(1,...days.map(d=>d.q)),loc=LANGS[L()].sr;
+  $('trend').innerHTML='<b>📊 '+T().trendT+'</b><div style="display:flex;gap:6px;align-items:flex-end;height:96px;margin-top:10px">'+days.map(d=>'<div style="flex:1;text-align:center;font-size:12px"><div style="font-weight:700">'+(d.q||'')+'</div><div style="height:'+Math.max(3,d.q/mx*64)+'px;background:'+(d.q?'var(--red,#C0392B)':'#ddd')+';border-radius:5px 5px 0 0"></div><div style="color:var(--mut)">'+new Date(d.s).toLocaleDateString(loc,{weekday:'short'}).slice(0,3)+'</div></div>').join('')+'</div>';
+  const cur=days.reduce((a,d)=>a+d.q,0),ps=t0-13*day,pe=t0-6*day,prev=state.log.filter(x=>x.ts>=ps&&x.ts<pe).reduce((a,x)=>a+x.qty,0);
+  const w=weekAgg(),top=w[0],busy=days.slice().sort((a,b)=>b.q-a.q)[0];
+  let h='<b>🧾 '+T().recapT+'</b><div style="margin-top:8px;line-height:1.7">';
+  if(!cur)h+='<span style="color:var(--mut)">'+T().noNew+'</span>';
+  else{h+='👥 '+cur+' · 💰 ₹'+lossTotal(7);
+    if(prev)h+=' · '+(cur>=prev?'📈 +':'📉 ')+Math.round((cur-prev)/prev*100)+'%';
+    if(top)h+='<br>🏆 '+top.item+' ('+top.variant+') — '+top.qty;
+    if(busy&&busy.q)h+='<br>🔥 '+new Date(busy.s).toLocaleDateString(loc,{weekday:'long'})+' — '+busy.q}
+  $('recap').innerHTML=h+'</div>';
+}
+function renderMore(){
+  const sent=state.log.filter(x=>x.sent).length,st=stockedN();
+  $('moreCard').innerHTML='<b>⚙️ '+T().moreT+'</b><div class="opts" style="margin-top:10px">'+
+   '<button class="opt" id="mNotes">📝 '+T().notesL+'</button><button class="opt" id="mCsv">📥 '+T().csvL+'</button><button class="opt" id="mBack">💾 '+T().backupL+'</button><button class="opt" id="mRest">♻️ '+T().restoreL+'</button><button class="opt" id="mBig">🔠 '+T().bigL+(state.big?' ✔':'')+'</button></div>'+
+   '<input type="file" id="mFile" accept=".json,application/json" hidden>'+
+   (sent?'<div style="margin-top:10px;color:var(--mut)">✅ '+T().sentT+': '+sent+(state.lastBatch?' · <a href="#" id="mUndo">'+T().undoL+'</a>':'')+'</div>':'')+
+   (st?'<div style="margin-top:6px;color:var(--mut)">📦 '+T().stockedL+': '+st+'</div>':'');
+  $('mNotes').onclick=saveNotes;$('mCsv').onclick=exportCSV;$('mBack').onclick=backupData;$('mRest').onclick=()=>$('mFile').click();
+  $('mFile').onchange=e=>{if(e.target.files[0])restoreData(e.target.files[0])};
+  $('mBig').onclick=()=>{state.big=!state.big;save();render()};
+  const u=$('mUndo');if(u)u.onclick=e=>{e.preventDefault();undoSent()};
 }
 async function askNumber(){setCtx({type:'number'});return say(T().askNum)}
 async function openWA(num){
   const url='https://wa.me/'+(num?'91'+num:'')+'?text='+encodeURIComponent(buildMsg());
+  showWA(url);markSent();
   await say(T().opening);
-  const w=window.open(url,'_blank');if(!w)location.href=url;
+  let w=null;try{w=window.open(url,'_blank')}catch(e){}
+  if(!w)location.href=url;   // popup blocked (voice is not a tap) -> navigate; on phones this hands over to the WhatsApp app
+}
+function showWA(url){
+  const el=$('waCard');if(!el)return;
+  el.innerHTML='<div class="card sendcard"><a class="wa" style="display:block;text-align:center;text-decoration:none" href="'+url+'" target="_blank" rel="noopener">💬 '+T().sendBtn+' ▶</a></div>';
+  clearTimeout(showWA.t);showWA.t=setTimeout(()=>{el.innerHTML=''},180000);
 }
 
 /* ================= RENDER ================= */
@@ -1065,7 +1389,8 @@ function render(){
   ['home','reg','ord','price'].forEach(p=>$('p-'+p).hidden=page!==p);
   const today=new Date().setHours(0,0,0,0);
   $('sLoss').textContent='₹'+lossTotal(1);$('sCust').textContent=state.log.filter(x=>x.ts>=today).reduce((s,x)=>s+x.qty,0);
-  renderSend();renderPending();renderBlocked();renderReg();renderOrd();renderPrice();setUI();
+  document.body.classList.toggle('big',!!state.big);
+  renderSend();renderPending();renderBlocked();renderReg();renderRecap();renderMore();renderOrd();renderPrice();setUI();
 }
 function go(p){page=p;render();window.scrollTo(0,0)}
 function renderBlocked(){
@@ -1075,9 +1400,11 @@ function renderBlocked(){
   $('blocked').innerHTML=h;
 }
 function renderSend(){
-  const w=weekAgg();
+  const w=pendAgg();
   $('sendCard').innerHTML='<b style="font-size:20px">📲 '+T().sendTitle+'</b><div style="color:var(--mut);margin-top:4px">'+(w.length?T().newItems(w.length):T().noNew)+'</div>'+
-   (w.length?'<button class="wa" id="bSend">💬 '+T().sendBtn+'</button>':'')+'<div class="ex">'+T().sendHint+'</div>';
+   (state.remindAt?'<div style="margin-top:8px;font-weight:700;color:'+(dueNow()?'var(--red,#C0392B)':'var(--navy,#1B3A6B)')+'">⏰ '+T().remindOn(fmtD(state.remindAt))+'</div>':'')+
+   (w.length?'<button class="wa" id="bSend">💬 '+T().sendBtn+'</button><div class="opts" style="margin-top:10px"><button class="opt" data-q="now"><i>▶</i>'+T().nowL+'</button>'+[2,3,7].map(n=>'<button class="opt" data-q="'+n+' days"><i>⏰</i>'+T().dN(n)+'</button>').join('')+'</div>':'')+'<div class="ex">'+T().sendHint+'</div>';
+  document.querySelectorAll('#sendCard [data-q]').forEach(b=>b.onclick=()=>{wantListen=true;sendFlow().then(()=>onSpeech([b.dataset.q]))});
   const b=$('bSend');if(b)b.onclick=()=>{wantListen=true;onSpeech([SENDP[L()]])};
 }
 function renderPending(){
@@ -1087,16 +1414,19 @@ function renderPending(){
     h+='<h3>'+T().confirmQ+'</h3><div class="ent"><div class="em">'+emojiOf(e)+'</div><div><b>'+disp(e)+'</b><span>'+vlabel(e)+'</span>'+(e.custom&&e.custom.verified?'<span> ✔ online</span>':'')+'</div><div class="qtyb"><b>'+e.qty+'</b><span>'+T().cust(e.qty).replace(/^\d+\s*/,'')+'</span></div></div>'+
      '<div class="yn"><button class="yes" data-y="1">✔ '+T().yes+'</button><button class="no" data-y="0">✖ '+T().no+'</button></div>';
   }else if(c.type==='force'){h+='<h3>'+disp(e)+'</h3><div>'+T().inStock(disp(e))+'</div><div class="yn"><button class="yes" data-y="1">✔ '+T().yes+'</button><button class="no" data-y="0">✖ '+T().no+'</button></div>'}
-  else if(c.type==='variant'||c.type==='product'||c.type==='brand'){
+  else if(c.type==='needitem'){h+='<h3>'+T().whichItem(c.qty)+'</h3><div>'+T().tryEx+'</div>'}
+  else if(c.type==='variant'||c.type==='product'||c.type==='brand'||c.type==='suggest'){
     h+='<h3>'+(c.type==='brand'?T().pickBrand:c.type==='variant'?T().pickVariant:T().pickProduct)+'</h3><div class="opts">'+c.opts.map((o,i)=>'<button class="opt" data-o="'+i+'"><i>'+(i+1)+'</i>'+(c.type==='variant'?o.l:c.type==='brand'?o.brand:o.name)+'</button>').join('')+'</div>';
   }else if(c.type==='regnum'){h+='<h3>📱 '+T().regAsk+'</h3><div class="digits">__ __ __ __ __</div>'}
   else if(c.type==='regconf'){h+='<h3>'+T().confNumber+'</h3><div class="digits">'+c.num+'</div><div class="yn"><button class="yes" data-y="1">✔ '+T().yes+'</button><button class="no" data-y="0">✖ '+T().no+'</button></div>'}
   else if(c.type==='number'){h+='<h3>📞 '+T().askNumber+'</h3><div class="digits">__ __ __ __ __</div>'}
   else if(c.type==='confnum'){h+='<h3>'+T().confNumber+'</h3><div class="digits">'+c.num+'</div><div class="yn"><button class="yes" data-y="1">✔ '+T().yes+'</button><button class="no" data-y="0">✖ '+T().no+'</button></div>'}
   else if(c.type==='usesaved'){h+='<h3>'+T().sendTitle+'</h3><div class="digits">'+state.supplier+'</div><div class="yn"><button class="yes" data-y="1">✔ '+T().yes+'</button><button class="no" data-y="0">✖ '+T().no+'</button></div>'}
+  else if(c.type==='when'||c.type==='whendays'){h+='<h3>⏰ '+(c.type==='when'?T().sendTitle:T().whenDays)+'</h3><div class="opts">'+(c.type==='when'?'<button class="opt" data-w="now"><i>▶</i>'+T().nowL+'</button>':'')+[1,2,3,5,7].map(n=>'<button class="opt" data-w="'+n+' days"><i>⏰</i>'+T().dN(n)+'</button>').join('')+'</div>'}
   else if(c.type==='newbrand'){h+='<h3>🔤 English</h3><div>'+T().sayEnglish+'</div>'}
   else h='';
   el.innerHTML=h?h+'</div>':'';
+  el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>onSpeech([b.dataset.w]));
   el.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>tapYN(b.dataset.y==='1'));
   el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>pickOption(+b.dataset.o));
 }
@@ -1112,9 +1442,9 @@ function renderReg(){
   $('bShare').textContent='📤 '+T().share;
 }
 function renderOrd(){
-  const w=weekAgg();
+  const w=pendAgg();
   $('ordList').innerHTML=w.length?w.map(x=>'<div class="ord"><div class="em">'+(CATS[x.cat]?CATS[x.cat][0]:'🛒')+'</div><div class="m"><b>'+x.item+'</b><br><span style="color:var(--mut)">'+x.variant+'</span>'+(x.qty>=3?' <span class="hot">'+T().hot+'</span>':'')+'</div><div class="badge">'+x.qty+'<div style="font-size:11px;font-weight:600">'+T().cust(x.qty).replace(/^\d+\s*/,'')+'</div></div></div>').join(''):'<div style="color:var(--mut)">'+T().noNew+'</div>';
-  $('ordNum').innerHTML='<b>📞 '+T().supNum+'</b><div class="digits">'+(state.supplier||'—')+'</div><div class="ex">'+(state.supplier?T().changeNum:T().notSet)+'</div>';
+  $('ordNum').innerHTML='<b>📞 '+T().supNum+'</b><div class="digits">'+(state.supplier||'—')+'</div><div class="ex">'+(state.supplier?T().changeNum:T().notSet)+'</div>'+(state.remindAt?'<div style="margin-top:8px;font-weight:700">⏰ '+T().remindOn(fmtD(state.remindAt))+'</div>':'');
   $('bSend2').textContent='💬 '+T().sendBtn;
 }
 function renderPrice(){
@@ -1154,9 +1484,9 @@ function enterApp(){
   if(navigator.permissions)navigator.permissions.query({name:'microphone'}).then(p=>{if(p.state==='denied'){blocked=true;wantListen=false;renderBlocked();setUI()}}).catch(()=>{});
   if(!state.phone){setCtx({type:'regnum'});say(T().regAsk)}
   else if(!state.toured){startTour(0)}
-  else say(T().welcome);
+  else Promise.resolve(say(T().welcome)).then(checkDue);
 }
-function setLang(l){state.lang=l;srLang=null;save();render();if(listening){stopRec();resumeRec()}}
+function setLang(l){if(l!=='en')state.alt=l;state.lang=l;srLang=null;save();render();if(listening){stopRec();resumeRec()}}
 
 /* ================= BOOT ================= */
 function init(){
@@ -1178,6 +1508,14 @@ $('bShare').onclick=()=>{const w=weekAgg();const txt=T().regSum(w.reduce((s,x)=>
   if(navigator.share)navigator.share({text:txt}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')};
 $('clearData').onclick=e=>{e.preventDefault();if(confirm('Clear all saved data?')){localStorage.removeItem(KEY);location.reload()}};
 init();
+/* ---- installable app (PWA) ---- */
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;const b=$('installBtn');if(b)b.hidden=false});
+$('installBtn').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').hidden=true};
+window.addEventListener('appinstalled',()=>{const b=$('installBtn');if(b)b.hidden=true;toast('✔ Installed')});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
 </script>
 </body>
 </html>
